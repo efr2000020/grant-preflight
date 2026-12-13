@@ -105,8 +105,23 @@ class LLM:
                 wait = min(10 * 2 ** attempt, 120)  # 10s, 20s, 40s, 80s, 120s
                 print(f"    {task}: {type(e).__name__} ({getattr(e, 'status_code', 'network')}), "
                       f"retrying in {wait}s", flush=True)
+                if attempt == 0:  # the provider's own words say which limit was hit (per minute / per day)
+                    print(f"      provider says: {_error_detail(e)}", flush=True)
                 time.sleep(wait)
-        raise RuntimeError(f"{task}: giving up after 6 attempts: {last_err}")
+        raise RuntimeError(f"{task}: giving up after 6 attempts: {_error_detail(last_err)}")
+
+
+def _error_detail(e: Exception | None) -> str:
+    """Short, single-line version of a provider error message."""
+    body = getattr(e, "body", None)
+    if isinstance(body, list) and body:  # Gemini wraps its error in a list
+        body = body[0]
+    if isinstance(body, dict):
+        body = body.get("error", body)
+        msg = body.get("message") if isinstance(body, dict) else None
+        if msg:
+            return " ".join(str(msg).split())[:300]
+    return " ".join(str(e).split())[:300]
 
 
 def parse_json_object(text: str) -> dict:

@@ -71,7 +71,7 @@ uses your system Python, which fails with `No module named 'pydantic'`.
 
 | Provider | Get a key | `.env` settings |
 |---|---|---|
-| **Google Gemini** (recommended: biggest free daily quota) | aistudio.google.com, "Get API key" | `LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/`, `LLM_MODEL=` a Flash model id from AI Studio, `LLM_MIN_INTERVAL_S=12` |
+| **Google Gemini** (recommended: biggest free daily quota) | aistudio.google.com, "Get API key" | `LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/`, `LLM_MODEL=gemini-3.5-flash` (stable; preview models hit 503/429 often), `LLM_MIN_INTERVAL_S=12` |
 | Groq | console.groq.com/keys | `LLM_BASE_URL=https://api.groq.com/openai/v1`, `LLM_MODEL=` a model id from the Groq console, `LLM_MIN_INTERVAL_S=3` |
 
 On a free tier, Google may use prompts to improve its products. That is fine here (public call
