@@ -50,6 +50,21 @@ Keep this test set separate from the team's 40-case end-to-end test set.
 python -m src.finetune.dataset --input data/finetune/seed_examples.jsonl --out data/finetune/splits
 ```
 
+## Setup (Windows PowerShell)
+
+Data generation, splitting and scoring only need three small packages; training packages come later.
+
+```powershell
+cd grant-preflight
+py -3.13 -m venv .venv                     # once; .venv/ is git-ignored
+.venv\Scripts\python -m pip install "pydantic>=2.7" "python-dotenv>=1.0.1" "openai>=1.40"
+Copy-Item .env.example .env                # then put your key in .env (never commit it)
+.venv\Scripts\python -m src.finetune.generate rules --limit 5
+```
+
+Calling `.venv\Scripts\python` directly avoids activating the venv. Running plain `python`
+uses your system Python, which fails with `No module named 'pydantic'`.
+
 ## Generating the dataset (`generate.py`)
 
 A teacher model (the API model in `.env`) writes the bulk of the data; humans check the parts that
