@@ -48,7 +48,8 @@ class Usage:
 
 
 PROVIDER_DEFAULTS = {
-    "groq": {"BASE_URL": "https://api.groq.com/openai/v1", "MIN_INTERVAL_S": "3"},
+    # Groq free tier: ~1,000 requests/day but only ~8,000 tokens/minute; one call uses ~1.5-2.5k tokens.
+    "groq": {"BASE_URL": "https://api.groq.com/openai/v1", "MIN_INTERVAL_S": "20"},
     "gemini": {"BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai/", "MIN_INTERVAL_S": "12"},
 }
 
