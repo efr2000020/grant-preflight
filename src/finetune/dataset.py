@@ -39,9 +39,10 @@ def load_system_prompt(name: str = "eligibility_checker_v1") -> str:
 
 def build_user_message(ex: EligibilityExample) -> str:
     """The user turn. Shared by training and by every model at evaluation time."""
+    context = f"Context: {ex.rule_context}\n" if ex.rule_context else ""
     return (
         f"Rule {ex.rule_id} (from {ex.rule_source.doc_id}, {ex.rule_source.page_label}):\n"
-        f"{ex.rule_text}\n\n"
+        f"{context}{ex.rule_text}\n\n"
         f"Applicant excerpt:\n{ex.applicant_excerpt}"
     )
 

@@ -36,6 +36,9 @@ class EligibilityExample(BaseModel):
     program_id: str = Field(..., description="Used to split train/val/test without leakage")
     rule_id: str
     rule_text: str = Field(..., description="Copied verbatim from the call document")
+    rule_context: str | None = Field(
+        None, description="Verbatim heading or lead-in the rule depends on, e.g. 'The following applicants are NOT eligible:'"
+    )
     rule_source: RuleSource
     applicant_excerpt: str = Field(..., description="Synthetic text only, never real personal data")
     label: Label

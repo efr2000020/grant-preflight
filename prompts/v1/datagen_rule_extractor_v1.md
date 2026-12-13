@@ -14,10 +14,13 @@ A rule is something a specific applicant can PASS or FAIL. Test each candidate: 
 Instructions:
 - Copy each rule WORD FOR WORD from the page. Do not paraphrase, merge or shorten sentences. Rules that are not found verbatim on the page are thrown away.
 - One rule per item. If one sentence holds two separate requirements, copy the sentence once.
+- If a rule only makes sense with the text before it (a list item under a heading such as "The following applicants are NOT eligible:", or a sentence starting "In this case"), copy that heading or lead-in sentence, word for word, into "context". Otherwise leave "context" empty. Context matters most when it reverses the meaning.
+- Skip sentences that only explain or give an example of another rule ("It means that ...").
+- Skip obligations that start only after the scholarship is awarded (courses to attend, reports to send).
 - Skip: descriptions of the programme, benefits, what the scholarship pays, how to submit, instructions to universities or consortia, and contact details.
 - Most pages have 0 to 5 rules. Returning an empty list is normal and correct.
 - Set "checkable" to false if the rule depends on information outside the page (for example "a list of eligible countries" that is not given). Still include it.
 - If the page has no applicant rules, return an empty list.
 
 Reply with JSON only:
-{"rules": [{"rule_text": "<verbatim sentence>", "checkable": true}]}
+{"rules": [{"rule_text": "<verbatim sentence>", "context": "<verbatim heading or lead-in, or empty>", "checkable": true}]}

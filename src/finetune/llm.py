@@ -120,7 +120,13 @@ def _error_detail(e: Exception | None) -> str:
         body = body.get("error", body)
         msg = body.get("message") if isinstance(body, dict) else None
         if msg:
-            return " ".join(str(msg).split())[:300]
+            msg = " ".join(str(msg).split())
+            # Gemini puts the useful part (which quota: per minute or per day) after a long preamble.
+            quotas = re.findall(r"Quota exceeded for metric: \S+?(?:, limit: \d+)?(?:, model: [\w.-]+)?(?=[,*]|$)", msg)
+            retry = re.search(r"retry in [\d.]+s", msg)
+            if quotas:
+                return "; ".join(dict.fromkeys(quotas)) + (f" ({retry.group(0)})" if retry else "")
+            return msg[:300]
     return " ".join(str(e).split())[:300]
 
 
@@ -161,8 +167,12 @@ class FakeLLM:
             sents = [s.strip() for s in re.split(r"(?<=[.;])\s+", page)
                      if re.search(r"\b(must|at least|not eligible|eligible)\b", s, re.I) and 30 < len(s.strip()) < 300]
             rules = [{"rule_text": " ".join(s.split()), "checkable": True} for s in sents[:2]]
-            # one invented rule, to prove the verbatim check throws it away
+            if len(sents) > 2:  # real context (the sentence before), which must be kept
+                rules.append({"rule_text": " ".join(sents[2].split()), "context": " ".join(sents[1].split())})
+            # invented text, to prove the verbatim checks throw it away
             rules.append({"rule_text": "Applicants must own a purple bicycle.", "checkable": True})
+            if sents:
+                rules.append({"rule_text": " ".join(sents[0].split()), "context": "The following people are invisible:"})
             return {"rules": rules}
         if task == "write_excerpts":
             n = int(re.search(r"PER_LABEL: (\d+)", user).group(1))

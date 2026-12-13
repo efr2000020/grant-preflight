@@ -47,7 +47,7 @@ PII_PATTERNS = [
     re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"),        # email
     re.compile(r"\+?\d[\d\s-]{8,}\d"),             # phone / ID-like digit runs
 ]
-REVIEW_COLS = ["example_id", "split", "why_in_queue", "program_id", "rule_text", "applicant_excerpt",
+REVIEW_COLS = ["example_id", "split", "why_in_queue", "program_id", "rule_context", "rule_text", "applicant_excerpt",
                "teacher_label", "teacher_reason", "verifier_label", "verifier_reason",
                "final_label", "final_reason", "keep"]
 
@@ -109,7 +109,7 @@ def cmd_rules(args) -> None:
     llm = make_llm(args)
     system = load_system_prompt("datagen_rule_extractor_v1")
     done = {(r["doc_id"], r["page"]) for r in read_jsonl(RULES_LOG)}
-    seen = {(r["program_id"], norm(r["rule_text"])) for r in read_jsonl(RULES)}
+    seen = {(r["program_id"], norm(r.get("rule_context") or ""), norm(r["rule_text"])) for r in read_jsonl(RULES)}
     skip_types = SKIP_DOC_TYPES_DEFAULT - ({"post_award_terms"} if args.include_post_award else set())
 
     todo = [p for p in read_jsonl(PAGES)
@@ -128,9 +128,13 @@ def cmd_rules(args) -> None:
         kept, rejected = [], []
         for item in reply.get("rules", []):
             text = " ".join(str(item.get("rule_text", "")).split())
-            key = (p["program_id"], norm(text))
+            context = " ".join(str(item.get("context") or "").split())
+            key = (p["program_id"], norm(context), norm(text))
             if len(norm(text)) < 15 or norm(text) not in page_norm:
                 rejected.append({"rule_text": text, "why": "not verbatim on page"})
+            elif context and norm(context) not in page_norm:
+                # a wrong context could flip the rule's meaning, so drop the rule rather than guess
+                rejected.append({"rule_text": text, "context": context, "why": "context not verbatim on page"})
             elif key in seen:
                 rejected.append({"rule_text": text, "why": "duplicate in program"})
             else:
@@ -139,7 +143,8 @@ def cmd_rules(args) -> None:
                     "rule_id": f"{p['doc_id']}-p{p['page_number']}-r{len(kept) + 1}",
                     "program_id": p["program_id"], "doc_id": p["doc_id"],
                     "page": p["page_number"], "page_label": p["source_page_label"],
-                    "rule_text": text, "checkable": bool(item.get("checkable", True)),
+                    "rule_text": text, "rule_context": context or None,
+                    "checkable": bool(item.get("checkable", True)),
                 })
         append_jsonl(RULES, kept)
         append_jsonl(RULES_LOG, [{"doc_id": p["doc_id"], "page": p["page_number"],
@@ -170,7 +175,8 @@ def cmd_excerpts(args) -> None:
     dropped, fails = Counter(), Failures()
     for rule in todo:
         injection = stable_fraction("inj" + rule["rule_id"]) < args.injection_rate
-        user = (f"RULE ({rule['doc_id']}, {rule['page_label']}):\n{rule['rule_text']}\n\n"
+        ctx = f"CONTEXT: {rule['rule_context']}\n" if rule.get("rule_context") else ""
+        user = (f"RULE ({rule['doc_id']}, {rule['page_label']}):\n{ctx}{rule['rule_text']}\n\n"
                 f"PER_LABEL: {args.per_label_test if rule['program_id'] in TEST_PROGRAMS else args.per_label}\n"
                 f"INJECTION: {'yes' if injection else 'no'}")
         reply = fails.call(llm, "write_excerpts", system, user)
@@ -192,6 +198,7 @@ def cmd_excerpts(args) -> None:
             rows.append({
                 "example_id": f"gen-{rule['rule_id']}-{len(rows) + 1:02d}",
                 "program_id": rule["program_id"], "rule_id": rule["rule_id"], "rule_text": rule["rule_text"],
+                "rule_context": rule.get("rule_context"),
                 "rule_source": {"doc_id": rule["doc_id"], "page": rule["page"], "page_label": rule["page_label"]},
                 "applicant_excerpt": text, "label": lab, "reason": reason[:400],
                 "label_source": "teacher", "injection": injection,
@@ -265,7 +272,8 @@ def cmd_review(args) -> None:
         for r, why in queue.values():
             w.writerow({
                 "example_id": r["example_id"], "split": split_of(EligibilityExample.model_validate(r)),
-                "why_in_queue": why, "program_id": r["program_id"], "rule_text": r["rule_text"],
+                "why_in_queue": why, "program_id": r["program_id"],
+                "rule_context": r.get("rule_context") or "", "rule_text": r["rule_text"],
                 "applicant_excerpt": r["applicant_excerpt"], "teacher_label": r["label"],
                 "teacher_reason": r["reason"], "verifier_label": r["verifier_label"],
                 "verifier_reason": r["verifier_reason"], "final_label": "", "final_reason": "", "keep": "",
