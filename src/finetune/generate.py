@@ -40,7 +40,9 @@ VERIFIED = OUT / "examples_verified.jsonl"
 REVIEW_CSV = OUT / "review_queue.csv"
 FINAL = REPO_ROOT / "data" / "finetune" / "generated_examples.jsonl"
 
-SKIP_DOC_TYPES_DEFAULT = {"post_award_terms"}
+# post_award_terms: obligations after winning, not eligibility.
+# checklist: per-track document-upload tables ("Motivation Letter: ✓"), repeated on every page.
+SKIP_DOC_TYPES_DEFAULT = {"post_award_terms", "checklist"}
 PII_PATTERNS = [
     re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"),        # email
     re.compile(r"\+?\d[\d\s-]{8,}\d"),             # phone / ID-like digit runs
@@ -79,6 +81,28 @@ def make_llm(args):
     return FakeLLM() if args.fake else LLM()
 
 
+class Failures:
+    """Skip an item whose call keeps failing (it is retried on the next run), but stop the step
+    after 3 failures in a row: the provider is down or the daily quota is used up."""
+
+    def __init__(self) -> None:
+        self.total = self.in_a_row = 0
+
+    def call(self, llm, task: str, system: str, user: str, **kw) -> dict | None:
+        try:
+            reply = llm.chat_json(task, system, user, **kw)
+        except RuntimeError as e:
+            self.total += 1
+            self.in_a_row += 1
+            print(f"  skipped (will retry on the next run): {e}")
+            if self.in_a_row >= 3:
+                raise SystemExit("3 failures in a row: the provider is overloaded or your daily limit is used up. "
+                                 "Run the same command again later; finished work is kept.")
+            return None
+        self.in_a_row = 0
+        return reply
+
+
 # ---------- step 1: rules ----------
 
 def cmd_rules(args) -> None:
@@ -86,7 +110,7 @@ def cmd_rules(args) -> None:
     system = load_system_prompt("datagen_rule_extractor_v1")
     done = {(r["doc_id"], r["page"]) for r in read_jsonl(RULES_LOG)}
     seen = {(r["program_id"], norm(r["rule_text"])) for r in read_jsonl(RULES)}
-    skip_types = set() if args.include_post_award else SKIP_DOC_TYPES_DEFAULT
+    skip_types = SKIP_DOC_TYPES_DEFAULT - ({"post_award_terms"} if args.include_post_award else set())
 
     todo = [p for p in read_jsonl(PAGES)
             if p["doc_type"] not in skip_types and (p["doc_id"], p["page_number"]) not in done]
@@ -94,10 +118,12 @@ def cmd_rules(args) -> None:
         todo = todo[: args.limit]
     print(f"{len(todo)} pages to process ({len(done)} already done)")
 
-    kept_total = 0
+    kept_total, fails = 0, Failures()
     for p in todo:
         user = f"DOCUMENT: {p['title']} ({p['doc_id']}, {p['source_page_label']})\n\nPAGE TEXT:\n{p['clean_text']}"
-        reply = llm.chat_json("extract_rules", system, user, temperature=0)
+        reply = fails.call(llm, "extract_rules", system, user, temperature=0)
+        if reply is None:
+            continue
         page_norm = norm(p["clean_text"])
         kept, rejected = [], []
         for item in reply.get("rules", []):
@@ -121,6 +147,8 @@ def cmd_rules(args) -> None:
         kept_total += len(kept)
         print(f"  {p['doc_id']} p{p['page_number']}: kept {len(kept)}, rejected {len(rejected)}")
     print(f"rules kept this run: {kept_total}; total in {RULES.name}: {len(read_jsonl(RULES))}")
+    if fails.total:
+        print(f"{fails.total} item(s) failed and were skipped; run the same command again to retry them.")
     print(f"LLM usage: {llm.usage.summary()}")
 
 
@@ -139,13 +167,15 @@ def cmd_excerpts(args) -> None:
         todo = todo[: args.limit]
     print(f"{len(todo)} rules to write excerpts for ({len(done)} already done)")
 
-    dropped = Counter()
+    dropped, fails = Counter(), Failures()
     for rule in todo:
         injection = stable_fraction("inj" + rule["rule_id"]) < args.injection_rate
         user = (f"RULE ({rule['doc_id']}, {rule['page_label']}):\n{rule['rule_text']}\n\n"
                 f"PER_LABEL: {args.per_label_test if rule['program_id'] in TEST_PROGRAMS else args.per_label}\n"
                 f"INJECTION: {'yes' if injection else 'no'}")
-        reply = llm.chat_json("write_excerpts", system, user)
+        reply = fails.call(llm, "write_excerpts", system, user)
+        if reply is None:
+            continue
         rows = []
         for item in reply.get("examples", []):
             lab, text, reason = item.get("intended_label"), str(item.get("applicant_excerpt", "")).strip(), \
@@ -173,6 +203,8 @@ def cmd_excerpts(args) -> None:
     print(f"examples in {RAW.name}: {len(total)}  labels: {dict(Counter(r['label'] for r in total))}")
     if dropped:
         print(f"dropped this run: {dict(dropped)}")
+    if fails.total:
+        print(f"{fails.total} item(s) failed and were skipped; run the same command again to retry them.")
     print(f"LLM usage: {llm.usage.summary()}")
 
 
@@ -187,9 +219,12 @@ def cmd_verify(args) -> None:
         todo = todo[: args.limit]
     print(f"{len(todo)} examples to verify ({len(done)} already done)")
 
+    fails = Failures()
     for i, row in enumerate(todo, 1):
         ex = EligibilityExample.model_validate(row)
-        reply = llm.chat_json("verify", system, build_user_message(ex), temperature=0)
+        reply = fails.call(llm, "verify", system, build_user_message(ex), temperature=0)
+        if reply is None:
+            continue
         try:
             v = CheckerVerdict.model_validate(reply)
             vlabel, vreason = v.label, v.reason
@@ -202,6 +237,8 @@ def cmd_verify(args) -> None:
     rows = read_jsonl(VERIFIED)
     agree = sum(r["agree"] for r in rows)
     print(f"verified: {len(rows)}, teacher agrees with itself on {agree} ({agree / max(len(rows), 1):.0%})")
+    if fails.total:
+        print(f"{fails.total} item(s) failed and were skipped; run the same command again to retry them.")
     print(f"LLM usage: {llm.usage.summary()}")
 
 

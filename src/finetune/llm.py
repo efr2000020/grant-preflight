@@ -94,14 +94,18 @@ class LLM:
                     self.json_mode = False  # provider has no JSON mode; the prompts already ask for JSON
                     continue
                 raise  # wrong model name, prompt too long, ...: retrying will not help
-            except RateLimitError as e:
-                last_err = e
-                time.sleep(min(10 * 2 ** attempt, 120))  # 10s, 20s, 40s, 80s, 120s
-            except (APIConnectionError, APIStatusError) as e:
-                if isinstance(e, APIStatusError) and e.status_code < 500:
+            except (RateLimitError, APIConnectionError, APIStatusError) as e:
+                if isinstance(e, APIStatusError) and not isinstance(e, RateLimitError) and e.status_code < 500:
                     raise  # 401 bad key, 403, 404 model not found: stop and show the message
+                # 429 rate limit, 5xx overloaded (e.g. 503 on preview models), network error:
+                # wait long enough for the provider to recover.
                 last_err = e
-                time.sleep(2 ** attempt)
+                if attempt == 5:
+                    break
+                wait = min(10 * 2 ** attempt, 120)  # 10s, 20s, 40s, 80s, 120s
+                print(f"    {task}: {type(e).__name__} ({getattr(e, 'status_code', 'network')}), "
+                      f"retrying in {wait}s", flush=True)
+                time.sleep(wait)
         raise RuntimeError(f"{task}: giving up after 6 attempts: {last_err}")
 
 

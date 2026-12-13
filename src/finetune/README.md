@@ -98,7 +98,7 @@ python -m src.finetune.dataset --input data/finetune/seed_examples.jsonl \
 
 | Step | Checks built in |
 |---|---|
-| rules | A rule is kept only if its text appears word-for-word on the page (rejections are logged in `rules_log.jsonl`); duplicates within a program are dropped; post-award terms are skipped unless `--include-post-award`. |
+| rules | A rule is kept only if its text appears word-for-word on the page (rejections are logged in `rules_log.jsonl`); duplicates within a program are dropped; the Stipendium document-upload checklist and post-award terms are skipped (`--include-post-award` adds the latter back). |
 | excerpts | 2 excerpts per label per rule (4 for the Chevening test programs); ~15% of rules get one prompt-injection excerpt; excerpts that look like emails, phone or ID numbers are dropped; rules the teacher marks "not checkable" only get `needs_human_review` examples. |
 | verify | The teacher labels each excerpt again, blind, with the real checker prompt at temperature 0. Disagreements are flagged. |
 | review | Queues **every test-split example**, every disagreement, and 40 random agreed ones. |
