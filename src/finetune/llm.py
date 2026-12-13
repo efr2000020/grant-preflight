@@ -53,32 +53,74 @@ class LLM:
         key = os.getenv("LLM_API_KEY")
         if not key or key == "your_api_key_here":
             raise SystemExit("LLM_API_KEY is not set. Copy .env.example to .env and add your key, or use --fake.")
-        self.client = OpenAI(api_key=key, base_url=os.getenv("LLM_BASE_URL") or None)
+        self.client = OpenAI(api_key=key, base_url=os.getenv("LLM_BASE_URL") or None, max_retries=0)
         self.model = model or os.getenv("LLM_MODEL") or "gpt-4o-mini"
         self.temperature = temperature
         self.usage = Usage()
+        # Free tiers allow only a few requests per minute: wait at least this long between calls.
+        self.min_interval = float(os.getenv("LLM_MIN_INTERVAL_S") or 0)
+        self.json_mode = True  # switched off automatically if the provider rejects response_format
+        self._last_call = 0.0
+
+    def _pace(self) -> None:
+        wait = self.min_interval - (time.monotonic() - self._last_call)
+        if wait > 0:
+            time.sleep(wait)
+        self._last_call = time.monotonic()
 
     def chat_json(self, task: str, system: str, user: str, temperature: float | None = None) -> dict:
-        """Return the parsed JSON object. Retries on rate limits / bad JSON with backoff."""
+        """Return the parsed JSON object. Retries rate limits, server errors and bad JSON."""
+        from openai import APIConnectionError, APIStatusError, BadRequestError, RateLimitError
+
         last_err: Exception | None = None
-        for attempt in range(5):
+        for attempt in range(6):
+            self._pace()
             t0 = time.perf_counter()
+            kwargs = {"response_format": {"type": "json_object"}} if self.json_mode else {}
             try:
                 resp = self.client.chat.completions.create(
                     model=self.model,
                     temperature=self.temperature if temperature is None else temperature,
-                    response_format={"type": "json_object"},
                     messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+                    **kwargs,
                 )
                 u = resp.usage
                 self.usage.add(u.prompt_tokens if u else 0, u.completion_tokens if u else 0, time.perf_counter() - t0)
-                return json.loads(resp.choices[0].message.content or "")
-            except json.JSONDecodeError as e:
+                return parse_json_object(resp.choices[0].message.content or "")
+            except ValueError as e:  # model returned something that is not a JSON object
                 last_err = e
-            except Exception as e:  # rate limit, timeout, server error
+            except BadRequestError as e:
+                if self.json_mode and "response_format" in str(e):
+                    self.json_mode = False  # provider has no JSON mode; the prompts already ask for JSON
+                    continue
+                raise  # wrong model name, prompt too long, ...: retrying will not help
+            except RateLimitError as e:
+                last_err = e
+                time.sleep(min(10 * 2 ** attempt, 120))  # 10s, 20s, 40s, 80s, 120s
+            except (APIConnectionError, APIStatusError) as e:
+                if isinstance(e, APIStatusError) and e.status_code < 500:
+                    raise  # 401 bad key, 403, 404 model not found: stop and show the message
                 last_err = e
                 time.sleep(2 ** attempt)
-        raise RuntimeError(f"{task}: giving up after 5 attempts: {last_err}")
+        raise RuntimeError(f"{task}: giving up after 6 attempts: {last_err}")
+
+
+def parse_json_object(text: str) -> dict:
+    """Parse a JSON object, tolerating ```json fences or a sentence around it."""
+    text = text.strip()
+    try:
+        obj = json.loads(text)
+    except json.JSONDecodeError:
+        start, end = text.find("{"), text.rfind("}")
+        if start < 0 or end <= start:
+            raise ValueError(f"no JSON object in model output: {text[:200]!r}")
+        try:
+            obj = json.loads(text[start : end + 1])
+        except json.JSONDecodeError as e:
+            raise ValueError(f"bad JSON in model output: {e}") from e
+    if not isinstance(obj, dict):
+        raise ValueError(f"expected a JSON object, got {type(obj).__name__}")
+    return obj
 
 
 class FakeLLM:

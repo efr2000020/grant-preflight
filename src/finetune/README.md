@@ -65,6 +65,19 @@ Copy-Item .env.example .env                # then put your key in .env (never co
 Calling `.venv\Scripts\python` directly avoids activating the venv. Running plain `python`
 uses your system Python, which fails with `No module named 'pydantic'`.
 
+### Free API keys
+
+`llm.py` works with any OpenAI-compatible provider. Free options (limits change, so check each console):
+
+| Provider | Get a key | `.env` settings |
+|---|---|---|
+| **Google Gemini** (recommended: biggest free daily quota) | aistudio.google.com, "Get API key" | `LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/`, `LLM_MODEL=` a Flash model id from AI Studio, `LLM_MIN_INTERVAL_S=12` |
+| Groq | console.groq.com/keys | `LLM_BASE_URL=https://api.groq.com/openai/v1`, `LLM_MODEL=` a model id from the Groq console, `LLM_MIN_INTERVAL_S=3` |
+
+On a free tier, Google may use prompts to improve its products. That is fine here (public call
+documents and invented applicants), but never send real applicant data through a free key.
+If a daily limit runs out mid-step, just run the same step again the next day: it resumes.
+
 ## Generating the dataset (`generate.py`)
 
 A teacher model (the API model in `.env`) writes the bulk of the data; humans check the parts that
