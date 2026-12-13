@@ -78,7 +78,9 @@ def stable_fraction(key: str) -> float:
 
 
 def make_llm(args):
-    return FakeLLM() if args.fake else LLM()
+    llm = FakeLLM() if args.fake else LLM(provider=args.provider)
+    print(f"model: {llm.model}" + (f" (provider: {args.provider})" if args.provider else ""))
+    return llm
 
 
 class Failures:
@@ -144,7 +146,7 @@ def cmd_rules(args) -> None:
                     "program_id": p["program_id"], "doc_id": p["doc_id"],
                     "page": p["page_number"], "page_label": p["source_page_label"],
                     "rule_text": text, "rule_context": context or None,
-                    "checkable": bool(item.get("checkable", True)),
+                    "checkable": bool(item.get("checkable", True)), "teacher_model": llm.model,
                 })
         append_jsonl(RULES, kept)
         append_jsonl(RULES_LOG, [{"doc_id": p["doc_id"], "page": p["page_number"],
@@ -201,7 +203,7 @@ def cmd_excerpts(args) -> None:
                 "rule_context": rule.get("rule_context"),
                 "rule_source": {"doc_id": rule["doc_id"], "page": rule["page"], "page_label": rule["page_label"]},
                 "applicant_excerpt": text, "label": lab, "reason": reason[:400],
-                "label_source": "teacher", "injection": injection,
+                "label_source": "teacher", "injection": injection, "teacher_model": llm.model,
             })
         if not rows:  # keep a marker so the rule is not retried forever
             rows = [{"example_id": None, "rule_id": rule["rule_id"]}]
@@ -238,6 +240,7 @@ def cmd_verify(args) -> None:
         except Exception:
             vlabel, vreason = "invalid", json.dumps(reply)[:400]
         append_jsonl(VERIFIED, [{**row, "verifier_label": vlabel, "verifier_reason": vreason,
+                                 "verifier_model": llm.model,
                                  "agree": vlabel == row["label"]}])
         if i % 50 == 0:
             print(f"  {i}/{len(todo)}")
@@ -335,6 +338,8 @@ def main(argv: list[str] | None = None) -> None:
         p = sub.add_parser(name, help=help_)
         p.add_argument("--fake", action="store_true", help="use canned answers, no API key, no cost")
         p.add_argument("--limit", type=int, default=0, help="only process the first N items (trial run)")
+        p.add_argument("--provider", default=None,
+                       help="read <PROVIDER>_API_KEY / _MODEL from .env instead of LLM_*, e.g. --provider groq")
         p.set_defaults(fn=fn)
         return p
 

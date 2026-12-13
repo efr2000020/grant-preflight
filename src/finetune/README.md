@@ -78,6 +78,17 @@ On a free tier, Google may use prompts to improve its products. That is fine her
 documents and invented applicants), but never send real applicant data through a free key.
 If a daily limit runs out mid-step, just run the same step again the next day: it resumes.
 
+**Two providers at once.** Keep your main provider in the `LLM_*` lines and a backup under its own
+prefix, for example `GROQ_API_KEY` and `GROQ_MODEL`. Then add `--provider groq` to any step to use the
+backup, e.g. when Gemini's daily quota is used up:
+
+```powershell
+.venv\Scripts\python -m src.finetune.generate excerpts --provider groq
+```
+
+Every generated row records `teacher_model` (and `verifier_model` after `verify`), so the report can
+say which model produced which part of the dataset.
+
 ## Generating the dataset (`generate.py`)
 
 A teacher model (the API model in `.env`) writes the bulk of the data; humans check the parts that

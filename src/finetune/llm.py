@@ -4,7 +4,12 @@ Reads from .env (see .env.example):
     LLM_API_KEY     required for real calls
     LLM_MODEL       default gpt-4o-mini
     LLM_BASE_URL    optional: any OpenAI-compatible endpoint (Groq, Together, OpenRouter, a local server, ...)
+    LLM_MIN_INTERVAL_S   optional seconds between calls (free tiers)
     LLM_PRICE_IN_PER_1M / LLM_PRICE_OUT_PER_1M   optional USD prices, only used to print a cost estimate
+
+Several providers can live side by side: with provider="groq" (or --provider groq on the command
+line) the same settings are read with a GROQ_ prefix instead of LLM_ (GROQ_API_KEY, GROQ_MODEL, ...).
+Known providers get a default base URL and pacing, so only the key and model are needed.
 
 FakeLLM returns deterministic canned answers so the whole pipeline can be tested
 without a key and without spending money (pass --fake to the generator).
@@ -42,23 +47,40 @@ class Usage:
                 f"{self.seconds:.1f}s{cost}")
 
 
+PROVIDER_DEFAULTS = {
+    "groq": {"BASE_URL": "https://api.groq.com/openai/v1", "MIN_INTERVAL_S": "3"},
+    "gemini": {"BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai/", "MIN_INTERVAL_S": "12"},
+}
+
+
 class LLM:
     """OpenAI-compatible chat client that asks for a JSON object back."""
 
-    def __init__(self, model: str | None = None, temperature: float = 0.7):
+    def __init__(self, model: str | None = None, temperature: float = 0.7, provider: str | None = None):
         from dotenv import load_dotenv
         from openai import OpenAI
 
         load_dotenv()
-        key = os.getenv("LLM_API_KEY")
+        provider = (provider or "").strip().lower()
+        prefix = f"{provider.upper()}_" if provider else "LLM_"
+        defaults = PROVIDER_DEFAULTS.get(provider, {})
+
+        def setting(name: str, fallback: str | None = None) -> str | None:
+            return os.getenv(prefix + name) or defaults.get(name) or fallback
+
+        key = setting("API_KEY")
         if not key or key == "your_api_key_here":
-            raise SystemExit("LLM_API_KEY is not set. Copy .env.example to .env and add your key, or use --fake.")
-        self.client = OpenAI(api_key=key, base_url=os.getenv("LLM_BASE_URL") or None, max_retries=0)
-        self.model = model or os.getenv("LLM_MODEL") or "gpt-4o-mini"
+            raise SystemExit(f"{prefix}API_KEY is not set. Add it to .env (see .env.example), or use --fake.")
+        model = model or setting("MODEL", None if provider else "gpt-4o-mini")
+        if not model:
+            raise SystemExit(f"{prefix}MODEL is not set. Add the model id to .env.")
+        self.provider = provider or "default"
+        self.client = OpenAI(api_key=key, base_url=setting("BASE_URL"), max_retries=0)
+        self.model = model
         self.temperature = temperature
         self.usage = Usage()
         # Free tiers allow only a few requests per minute: wait at least this long between calls.
-        self.min_interval = float(os.getenv("LLM_MIN_INTERVAL_S") or 0)
+        self.min_interval = float(setting("MIN_INTERVAL_S") or 0)
         self.json_mode = True  # switched off automatically if the provider rejects response_format
         self._last_call = 0.0
 
