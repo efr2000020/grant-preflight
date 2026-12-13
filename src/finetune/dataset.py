@@ -20,15 +20,16 @@ from pathlib import Path
 from src.finetune.schema import LABELS, EligibilityExample
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PROMPT_PATH = REPO_ROOT / "prompts" / "v1" / "eligibility_checker_v1.md"
+PROMPT_DIR = REPO_ROOT / "prompts" / "v1"
 
 # Whole programs held out. Change these here (and say so in the report) if the team agrees.
 TEST_PROGRAMS = {"chevening_scholarship", "chevening_fellowship"}
 VAL_PROGRAMS = {"france_eiffel"}
 
 
-def load_system_prompt(path: Path = PROMPT_PATH) -> str:
-    """Everything after the first '---' line of the prompt file."""
+def load_system_prompt(name: str = "eligibility_checker_v1") -> str:
+    """Everything after the first '---' line of prompts/v1/<name>.md."""
+    path = PROMPT_DIR / f"{name}.md"
     text = path.read_text(encoding="utf-8")
     _, sep, body = text.partition("\n---\n")
     if not sep:

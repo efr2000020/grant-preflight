@@ -15,6 +15,8 @@ cost/latency. All three use the same prompt: [`prompts/v1/eligibility_checker_v1
 | `schema.py` | `EligibilityExample` (one labelled example), `CheckerVerdict` (the model's output) |
 | `dataset.py` | Validates examples, splits them by program, writes chat-format JSONL for training |
 | `evaluate.py` | Scores any model's predictions; prints the comparison table |
+| `generate.py` | Builds the dataset with a teacher model, plus a human review step |
+| `llm.py` | OpenAI-compatible client (reads `.env`) and a fake client for tests |
 | `../../data/finetune/seed_examples.jsonl` | 13 hand-written examples using real rules from the corpus |
 
 ## Example format (`data/finetune/*.jsonl`, one JSON object per line)
@@ -48,6 +50,43 @@ Keep this test set separate from the team's 40-case end-to-end test set.
 python -m src.finetune.dataset --input data/finetune/seed_examples.jsonl --out data/finetune/splits
 ```
 
+## Generating the dataset (`generate.py`)
+
+A teacher model (the API model in `.env`) writes the bulk of the data; humans check the parts that
+matter. Run each step from the repo root. Every step resumes where it stopped and never pays for
+the same call twice. Add `--limit 5` to try a step on a few items first, or `--fake` to test the
+whole pipeline with no API key and no cost.
+
+```bash
+python -m src.finetune.generate rules      # 1. pull rules from corpus pages, word for word
+python -m src.finetune.generate excerpts   # 2. synthetic applicant excerpts per rule and label
+python -m src.finetune.generate verify     # 3. teacher re-labels each excerpt without the answer
+python -m src.finetune.generate review     # 4. export review_queue.csv for humans
+# ... fill in review_queue.csv (Excel is fine) ...
+python -m src.finetune.generate merge      # 5. -> data/finetune/generated_examples.jsonl
+python -m src.finetune.dataset --input data/finetune/seed_examples.jsonl \
+    data/finetune/generated_examples.jsonl --out data/finetune/splits
+```
+
+| Step | Checks built in |
+|---|---|
+| rules | A rule is kept only if its text appears word-for-word on the page (rejections are logged in `rules_log.jsonl`); duplicates within a program are dropped; post-award terms are skipped unless `--include-post-award`. |
+| excerpts | 2 excerpts per label per rule (4 for the Chevening test programs); ~15% of rules get one prompt-injection excerpt; excerpts that look like emails, phone or ID numbers are dropped; rules the teacher marks "not checkable" only get `needs_human_review` examples. |
+| verify | The teacher labels each excerpt again, blind, with the real checker prompt at temperature 0. Disagreements are flagged. |
+| review | Queues **every test-split example**, every disagreement, and 40 random agreed ones. |
+| merge | Train/val examples the teacher agreed on are kept as `teacher`; reviewed rows become `teacher_human_checked`; anything still unreviewed is left out. |
+
+**Why every test example is human-checked:** the large API model is also one of the three models we
+compare. If it wrote the test labels, it would be graded against its own answers.
+
+**Reviewing the CSV:** for each row fill `final_label` (`met` / `not_met` / `needs_human_review`), and
+`final_reason` if you changed the label. Put `no` in `keep` to drop a bad example (wrong rule,
+unrealistic excerpt, label impossible to decide). The review work can be shared across the team.
+
+A full run is about 110 + 90 + ~550 API calls. With the fake run's token counts as a guide, that is
+roughly 0.35M input and 0.15M output tokens; set `LLM_PRICE_IN_PER_1M` / `LLM_PRICE_OUT_PER_1M`
+in `.env` to have each step print its cost.
+
 ## Scoring
 
 ```bash
@@ -64,8 +103,7 @@ flips**, latency mean/p95, and cost per 1,000 calls.
 ## Plan
 
 1. ~~Format, prompt, split and scoring~~ (this folder)
-2. Grow the dataset to ~300–1,000 examples: extract rules from the corpus, write synthetic
-   excerpts, label with a teacher model, hand-check a sample. Keep the three labels balanced.
+2. ~~Dataset generator~~ (`generate.py`). Still to do: run it with a real key, review the CSV.
 3. Run the two baselines (base small model, `gpt-4o-mini`) on the test split.
 4. QLoRA-train a ~1.5–3B instruct model on `train_chat.jsonl`, tune on `val`.
 5. Score all three with `evaluate.py`; add the row to the team's ablation table.
