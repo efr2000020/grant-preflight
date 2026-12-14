@@ -53,6 +53,13 @@ PROVIDER_DEFAULTS = {
     "gemini": {"BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai/", "MIN_INTERVAL_S": "12"},
 }
 
+# Per-model settings that beat the provider defaults (an explicit <PREFIX>MIN_INTERVAL_S / MAX_TOKENS in .env
+# still wins). Groq's qwen3.8-27b allows only 1,000 output tokens per minute and refuses any request that
+# could produce more, so cap the reply and space the calls out.
+MODEL_DEFAULTS = {
+    "qwen/qwen3.8-27b": {"MIN_INTERVAL_S": "45", "MAX_TOKENS": "950"},
+}
+
 
 class LLM:
     """OpenAI-compatible chat client that asks for a JSON object back."""
@@ -81,7 +88,12 @@ class LLM:
         self.temperature = temperature
         self.usage = Usage()
         # Free tiers allow only a few requests per minute: wait at least this long between calls.
-        self.min_interval = float(setting("MIN_INTERVAL_S") or 0)
+        per_model = MODEL_DEFAULTS.get(model, {})
+        self.min_interval = float(os.getenv(prefix + "MIN_INTERVAL_S") or per_model.get("MIN_INTERVAL_S")
+                                  or setting("MIN_INTERVAL_S") or 0)
+        # Cap on reply length; some free tiers refuse a request whose possible output exceeds their limit.
+        max_tokens = os.getenv(prefix + "MAX_TOKENS") or per_model.get("MAX_TOKENS")
+        self.max_tokens = int(max_tokens) if max_tokens else None
         self.json_mode = True  # switched off automatically if the provider rejects response_format
         self._last_call = 0.0
 
@@ -100,6 +112,8 @@ class LLM:
             self._pace()
             t0 = time.perf_counter()
             kwargs = {"response_format": {"type": "json_object"}} if self.json_mode else {}
+            if self.max_tokens:
+                kwargs["max_tokens"] = self.max_tokens
             try:
                 resp = self.client.chat.completions.create(
                     model=self.model,
@@ -124,6 +138,10 @@ class LLM:
                 # wait long enough for the provider to recover.
                 last_err = e
                 detail = _error_detail(e)
+                if isinstance(e, RateLimitError) and "request too large" in detail.lower():
+                    raise SystemExit(f"{task}: one request is bigger than {self.model}'s per-minute limit.\n"
+                                     f"  provider says: {detail}\n"
+                                     "Set a lower <PREFIX>MAX_TOKENS in .env or use another model.")
                 if isinstance(e, RateLimitError) and ("per day" in detail.lower() or "PerDay" in detail):
                     # A daily cap (Groq TPD/RPD, Gemini per-day quota) frees up only slowly: waiting minutes
                     # wastes time. Stop now; finished work is kept and the next run resumes.
