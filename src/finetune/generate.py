@@ -78,7 +78,7 @@ def stable_fraction(key: str) -> float:
 
 
 def make_llm(args):
-    llm = FakeLLM() if args.fake else LLM(provider=args.provider)
+    llm = FakeLLM() if args.fake else LLM(model=args.model, provider=args.provider)
     print(f"model: {llm.model}" + (f" (provider: {args.provider})" if args.provider else ""))
     return llm
 
@@ -169,7 +169,22 @@ def cmd_excerpts(args) -> None:
     llm = make_llm(args)
     system = load_system_prompt("datagen_excerpt_writer_v1")
     done = {r["rule_id"] for r in read_jsonl(RAW)}
-    todo = [r for r in read_jsonl(RULES) if r["rule_id"] not in done]
+    rules = read_jsonl(RULES)
+    if args.max_rules_per_program:
+        # Keep a stable random subset per program, so one long call (e.g. Stipendium Hungaricum)
+        # does not dominate the training set and the request budget.
+        by_prog: dict[str, list[dict]] = {}
+        for r in rules:
+            by_prog.setdefault(r["program_id"], []).append(r)
+        keep = set()
+        for prog_rules in by_prog.values():
+            prog_rules.sort(key=lambda r: (r["rule_id"] not in done, stable_fraction("pick" + r["rule_id"])))
+            keep.update(r["rule_id"] for r in prog_rules[: args.max_rules_per_program])
+        skipped = len(rules) - len(keep)
+        rules = [r for r in rules if r["rule_id"] in keep]
+        if skipped:
+            print(f"capped at {args.max_rules_per_program} rules per program: {skipped} rules left out")
+    todo = [r for r in rules if r["rule_id"] not in done]
     if args.limit:
         todo = todo[: args.limit]
     print(f"{len(todo)} rules to write excerpts for ({len(done)} already done)")
@@ -340,6 +355,7 @@ def main(argv: list[str] | None = None) -> None:
         p.add_argument("--limit", type=int, default=0, help="only process the first N items (trial run)")
         p.add_argument("--provider", default=None,
                        help="read <PROVIDER>_API_KEY / _MODEL from .env instead of LLM_*, e.g. --provider groq")
+        p.add_argument("--model", default=None, help="override the model from .env for this run")
         p.set_defaults(fn=fn)
         return p
 
@@ -348,8 +364,10 @@ def main(argv: list[str] | None = None) -> None:
                    help="also read post-award terms (obligations after winning, mostly not eligibility)")
     p = paid("excerpts", cmd_excerpts, "write synthetic excerpts per rule")
     p.add_argument("--per-label", type=int, default=2, help="excerpts per label per rule (default 2)")
-    p.add_argument("--per-label-test", type=int, default=4,
-                   help="excerpts per label for rules in the test programs, which have few pages (default 4)")
+    p.add_argument("--per-label-test", type=int, default=1,
+                   help="excerpts per label for rules in the test programs; every test row is hand-checked (default 1)")
+    p.add_argument("--max-rules-per-program", type=int, default=50,
+                   help="use at most N rules per program, a stable random pick (default 50; 0 = all)")
     p.add_argument("--injection-rate", type=float, default=0.15,
                    help="share of rules that get one prompt-injection excerpt (default 0.15)")
     paid("verify", cmd_verify, "teacher re-labels each excerpt without seeing the intended label")
