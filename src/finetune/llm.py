@@ -123,6 +123,13 @@ class LLM:
                 # 429 rate limit, 5xx overloaded (e.g. 503 on preview models), network error:
                 # wait long enough for the provider to recover.
                 last_err = e
+                detail = _error_detail(e)
+                if isinstance(e, RateLimitError) and ("per day" in detail.lower() or "PerDay" in detail):
+                    # A daily cap (Groq TPD/RPD, Gemini per-day quota) frees up only slowly: waiting minutes
+                    # wastes time. Stop now; finished work is kept and the next run resumes.
+                    raise SystemExit(f"{task}: daily limit reached for {self.model}.\n  provider says: {detail}\n"
+                                     "Switch model with --model (each model has its own quota) "
+                                     "or run the same command again tomorrow.")
                 if attempt == 5:
                     break
                 wait = min(10 * 2 ** attempt, 120)  # 10s, 20s, 40s, 80s, 120s
