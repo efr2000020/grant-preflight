@@ -43,7 +43,7 @@ class EligibilityExample(BaseModel):
     applicant_excerpt: str = Field(..., description="Synthetic text only, never real personal data")
     label: Label
     reason: str = Field(..., min_length=1, max_length=400)
-    label_source: Literal["human", "teacher", "teacher_human_checked"] = "human"
+    label_source: Literal["human", "teacher", "teacher_human_checked", "teacher_llm_checked"] = "human"
 
     def verdict(self) -> CheckerVerdict:
         return CheckerVerdict(label=self.label, reason=self.reason)
