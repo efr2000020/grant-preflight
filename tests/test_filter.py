@@ -297,3 +297,20 @@ def test_window_labels():
     upcoming = window_of(cards["turkiye_burslari"], today)
     assert upcoming[0] == "closed_next_window" and "2027-01-10" in upcoming[1]
     assert window_of(cards["turkiye_burslari"], date(2027, 1, 15))[0] == "open"
+
+
+@pytest.mark.parametrize(
+    "fields, expected",
+    [
+        (["Guidance and counselling"], "fail"),
+        (["Abundance economics"], "fail"),
+        (["Computer science"], "fail"),
+        (["Dance"], "unknown"),
+        (["Contemporary dance"], "unknown"),
+    ],
+)
+def test_except_fields_match_whole_words(fields, expected):
+    # Stipendium Hungaricum: under 18 on 31 Aug 2027 is excluded, except for Dance programmes.
+    p = profile(goal__target_program_id="stipendium_hungaricum", goal__target_level="bachelor",
+                goal__target_fields=fields, personal__date_of_birth="2010-01-01")
+    assert outcome(p, "stipendium_hungaricum", "min-age") == expected

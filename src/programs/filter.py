@@ -9,6 +9,7 @@ Model and human requirements are not checked here; the full check handles them. 
 judged against the rule's own `as_of` date and the profile's `submitted_on`, never the clock.
 """
 
+import re
 from datetime import date
 
 from src.schemas.applicant import ApplicantProfile, Degree
@@ -53,7 +54,8 @@ def _countries(codes: list[str]) -> str:
 def _age(p: ApplicantProfile, r: AgeRule) -> Outcome:
     fields = ["personal.date_of_birth"]
     targets = " ".join(p.goal.target_fields).lower()
-    hit = next((k for k in r.except_fields if k.lower() in targets), None)
+    # Whole words only: "Guidance" or "Abundance" must not count as "dance".
+    hit = next((k for k in r.except_fields if re.search(rf"\b{re.escape(k.lower())}\b", targets)), None)
     if hit:
         return (
             "unknown",
