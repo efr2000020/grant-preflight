@@ -105,6 +105,12 @@ def build(name: str, chunks, cache: dict):
     raise ValueError(f"unknown retriever {name!r}")
 
 
+def display_path(path: Path) -> str:
+    """Repo-relative when the file is inside the repo, absolute otherwise."""
+    path = path.resolve()
+    return path.relative_to(REPO_ROOT).as_posix() if path.is_relative_to(REPO_ROOT) else path.as_posix()
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument(
@@ -151,7 +157,7 @@ def main(argv: list[str] | None = None) -> None:
         )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
-    print(f"\nresults -> {args.out.relative_to(REPO_ROOT).as_posix()}")
+    print(f"\nresults -> {display_path(args.out)}")
 
 
 if __name__ == "__main__":

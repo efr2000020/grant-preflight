@@ -33,7 +33,10 @@ Bump `SCHEMA_VERSION` in `src/schemas/common.py` when a field changes.
   key fails validation and goes to the repair step instead of being silently dropped.
 - **Two citation namespaces.** `CorpusCitation` points at a retrieved chunk; `FormCitation` points at a form
   field by path, such as `education[0].grade_percent`. `check_citations` reports any citation that does not
-  resolve against the retrieved chunks or the submitted form.
+  resolve against the retrieved chunks or the submitted form. The hard filter cites program cards rather than
+  retrieved chunks (no `chunk_id`); pass `card_pages=card_citation_pages()` so those resolve against the
+  pages of verified cards. A form citation must point at a field that holds a value, so an `unknown` caused by
+  missing data cites only the rule.
 
 ## Machine-checkable rules
 

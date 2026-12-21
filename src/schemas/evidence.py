@@ -5,6 +5,7 @@ check the brief asks for: a corpus citation must point at a chunk that was actua
 form citation must point at a field the applicant actually filled in.
 """
 
+from collections.abc import Collection
 from typing import Annotated, Literal, Union
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -39,16 +40,24 @@ def check_citations(
     cited: list[CorpusCitation | FormCitation],
     retrieved_chunk_ids: set[str],
     profile=None,
+    *,
+    card_pages: Collection[tuple[str, int]] = (),
 ) -> list[str]:
     """Return one problem per citation that does not resolve; an empty list means all resolve.
 
     `profile` is an ApplicantProfile; it is needed only when form citations are present.
+    `card_pages` holds the (doc_id, page) pairs cited by verified program cards
+    (src.programs.cards.card_citation_pages()); a corpus citation without a chunk_id resolves only if it is one.
     """
     problems = []
     for c in cited:
         if isinstance(c, CorpusCitation):
             if c.chunk_id is None:
-                problems.append(f"corpus citation to {c.doc_id} {c.page_label} has no chunk_id")
+                if (c.doc_id, c.page) not in card_pages:
+                    problems.append(
+                        f"corpus citation to {c.doc_id} {c.page_label} has no chunk_id "
+                        "and is not a verified program-card page"
+                    )
             elif c.chunk_id not in retrieved_chunk_ids:
                 problems.append(f"chunk {c.chunk_id} ({c.doc_id} {c.page_label}) was not in the retrieved set")
         else:

@@ -25,6 +25,21 @@ def load_cards(directory: Path = CARDS_DIR) -> dict[str, ProgramCard]:
     return cards
 
 
+@lru_cache(maxsize=1)
+def card_citation_pages() -> frozenset[tuple[str, int]]:
+    """(doc_id, page) of every requirement on a verified card: the pages a person checked against the PDF.
+
+    Pass it to check_citations(card_pages=...) so the hard filter's citations, which come from cards rather than
+    from retrieval, are accepted; citations from draft cards are not.
+    """
+    return frozenset(
+        (r.source.doc_id, r.source.page)
+        for c in load_cards().values()
+        if c.review_status == "verified"
+        for r in c.requirements
+    )
+
+
 def get_card(program_id: str) -> ProgramCard:
     cards = load_cards()
     if program_id not in cards:

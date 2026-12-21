@@ -158,3 +158,10 @@ def test_citations_from_retrieved_chunks_resolve(chunks):
     assert check_citations(cited, ids) == []
     made_up = CorpusCitation(doc_id="X", chunk_id="X-p1-s9", page=1, page_label="p. 1")
     assert len(check_citations(cited + [made_up], ids)) == 1
+
+
+def test_eval_output_path_outside_repo_is_printable(tmp_path):
+    from src.rag.eval_retrieval import REPO_ROOT, display_path
+
+    assert display_path(REPO_ROOT / "eval" / "results" / "x.json") == "eval/results/x.json"
+    assert display_path(tmp_path / "x.json") == (tmp_path / "x.json").as_posix()

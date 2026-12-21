@@ -356,7 +356,9 @@ def check_requirement(profile: ApplicantProfile, req: Requirement, past_cycle: b
         # The dates belong to a cycle that has closed; the next cycle's dates move, so this cannot exclude.
         outcome = "unknown"
         reason = f"Against the closed cycle's dates: {reason} The next cycle's dates will be later; recheck then."
-    evidence = [req.source] + [FormCitation(field_path=f) for f in fields]
+    # Cite only fields that hold a value: a missing value is the reason for an 'unknown', not evidence.
+    # (A 'fail' always rests on present data; RuleCheck rejects a fail left without a form citation.)
+    evidence = [req.source] + [FormCitation(field_path=f) for f in fields if profile.has_field(f)]
     return RuleCheck(requirement_id=req.requirement_id, outcome=outcome, reason=reason, evidence=evidence)
 
 

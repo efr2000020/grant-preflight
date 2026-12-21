@@ -10,7 +10,9 @@ from pathlib import Path
 
 import pytest
 
+from src.programs.cards import card_citation_pages
 from src.programs.preflight import run_preflight
+from src.schemas.evidence import check_citations
 from src.schemas.run import RUN_STATUSES
 
 CASES = sorted((Path(__file__).resolve().parent.parent / "eval" / "test_set" / "cases").glob("TC-*.json"))
@@ -69,3 +71,17 @@ def test_case(path: Path):
 
 def _reason(f, req_id):
     return next((c.reason for c in f.checks if c.requirement_id == req_id), "not checked")
+
+
+@pytest.mark.parametrize("path", CASES, ids=[p.stem for p in CASES])
+def test_every_filter_citation_passes_the_citation_check(path: Path):
+    # The verifier runs check_citations over the final report; the filter's own evidence must pass it.
+    result = run_preflight(load(path)["input"])
+    if result.status == "refused":
+        return
+    r = result.recommendation
+    filters = [result.filter] if result.filter else [i.filter for i in r.items] + r.excluded
+    pages = card_citation_pages()
+    for f in filters:
+        for c in f.checks:
+            assert check_citations(c.evidence, set(), result.profile, card_pages=pages) == [], c.requirement_id
