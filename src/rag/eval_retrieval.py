@@ -79,17 +79,29 @@ def evaluate(retriever, queries: list[dict], by_program: bool) -> dict:
     return {"n": n, **{f"recall@{k}": recall[k] / n for k in KS}, "mrr@10": rr / n}
 
 
+def _scorer(cache: dict):
+    if "scorer" not in cache:
+        from src.rag.retrieval import cross_encoder_scorer
+
+        cache["scorer"] = cross_encoder_scorer()
+    return cache["scorer"]
+
+
 def build(name: str, chunks, cache: dict):
     if name == "bm25":
         return BM25Retriever(chunks)
     if name == "dense":
-        return DenseRetriever(chunks, cache.setdefault("embed", None))
+        if "embedders" not in cache:
+            from src.rag.retrieval import default_embedders
+
+            cache["embedders"] = default_embedders()
+        return DenseRetriever(chunks, *cache["embedders"])
     if name == "hybrid":
         return HybridRetriever([build("bm25", chunks, cache), build("dense", chunks, cache)])
     if name == "hybrid+rerank":
-        return Reranked(build("hybrid", chunks, cache), cache.setdefault("scorer", None))
+        return Reranked(build("hybrid", chunks, cache), _scorer(cache), depth=cache["rerank_depth"])
     if name == "bm25+rerank":
-        return Reranked(build("bm25", chunks, cache), cache.setdefault("scorer", None))
+        return Reranked(build("bm25", chunks, cache), _scorer(cache), depth=cache["rerank_depth"])
     raise ValueError(f"unknown retriever {name!r}")
 
 
@@ -99,20 +111,24 @@ def main(argv: list[str] | None = None) -> None:
         "--retrievers", nargs="+", default=["bm25"], choices=["bm25", "dense", "hybrid", "bm25+rerank", "hybrid+rerank"]
     )
     ap.add_argument("--out", type=Path, default=REPO_ROOT / "eval" / "results" / "retrieval_eval.json")
+    ap.add_argument("--query-sets", nargs="+", default=["excerpt", "rule"], choices=["excerpt", "rule"])
+    ap.add_argument("--rerank-depth", type=int, default=20, help="candidates the cross-encoder rescores per query")
     args = ap.parse_args(argv)
+    args.out = args.out.resolve()
 
     pages = load_pages()
     page_text = {(p["doc_id"], p["page_number"]): p["clean_text"] for p in pages}
-    query_sets = {kind: gold_queries(kind, page_text) for kind in ("excerpt", "rule")}
+    query_sets = {kind: gold_queries(kind, page_text) for kind in args.query_sets}
     rows = []
     for strategy in STRATEGIES:
         chunks = chunk_pages(pages, strategy)
-        cache: dict = {}
+        cache: dict = {"rerank_depth": args.rerank_depth}
         for name in args.retrievers:
             retriever = build(name, chunks, cache)
             for kind, queries in query_sets.items():
                 for by_program in (True, False):
                     m = evaluate(retriever, queries, by_program)
+                    print(f"  done: {strategy} {name} {kind} filter={by_program}", flush=True)
                     rows.append(
                         {
                             "chunking": strategy,

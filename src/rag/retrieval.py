@@ -2,10 +2,12 @@
 
 Every retriever returns `Hit`s (chunk + score, best first) and accepts the same metadata filter,
 so the agents can restrict a search to one program or document type. Dense embeddings and the
-cross-encoder are passed in as functions; the defaults load sentence-transformers models lazily,
-so BM25 and the tests run without downloading any model.
+cross-encoder are passed in as functions. The defaults load the models lazily with fastembed (ONNX,
+no PyTorch), or with sentence-transformers if fastembed is not installed; BM25 and the tests need
+no model download.
 """
 
+import os
 import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
@@ -17,7 +19,20 @@ from src.rag.chunking import index_text
 from src.schemas.documents import CorpusChunk
 
 DEFAULT_EMBED_MODEL = "BAAI/bge-small-en-v1.5"
-DEFAULT_RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+DEFAULT_RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"  # fastembed hosts the same model as Xenova/...
+FASTEMBED_RERANK_MODEL = "Xenova/ms-marco-MiniLM-L-6-v2"
+
+
+def _fastembed_available() -> bool:
+    try:
+        import fastembed  # noqa: F401
+    except ImportError:
+        return False
+    # Plain HTTPS downloads from the Hub; the Xet transfer service is often blocked on locked-down networks.
+    os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+    return True
+
+
 RRF_K = 60
 
 _TOKEN = re.compile(r"[a-z0-9]+(?:[.'’][a-z0-9]+)*")
@@ -75,6 +90,21 @@ class BM25Retriever:
         return _top(self.chunks, np.asarray(self._bm25.get_scores(tokenize(query))), k, flt)
 
 
+def default_embedders(model_name: str = DEFAULT_EMBED_MODEL):
+    """(embed documents, embed queries). bge models expect a search instruction on queries, which fastembed adds."""
+    if _fastembed_available():
+        from fastembed import TextEmbedding
+
+        model = TextEmbedding(model_name)
+        return (
+            lambda texts: np.asarray(list(model.embed(texts))),
+            lambda texts: np.asarray(list(model.query_embed(texts))),
+        )
+    embed = sentence_transformer_embedder(model_name)
+    prefix = "Represent this sentence for searching relevant passages: " if "bge" in model_name else ""
+    return embed, (lambda texts: embed([prefix + t for t in texts]))
+
+
 def sentence_transformer_embedder(model_name: str = DEFAULT_EMBED_MODEL) -> Callable[[list[str]], np.ndarray]:
     from sentence_transformers import SentenceTransformer  # loaded only when dense retrieval is used
 
@@ -89,10 +119,19 @@ def sentence_transformer_embedder(model_name: str = DEFAULT_EMBED_MODEL) -> Call
 class DenseRetriever:
     name = "dense"
 
-    def __init__(self, chunks: Sequence[CorpusChunk], embed: Callable[[list[str]], np.ndarray] | None = None):
+    def __init__(
+        self,
+        chunks: Sequence[CorpusChunk],
+        embed: Callable[[list[str]], np.ndarray] | None = None,
+        embed_query: Callable[[list[str]], np.ndarray] | None = None,
+    ):
         self.chunks = list(chunks)
-        self.embed = embed or sentence_transformer_embedder()
+        if embed is None:
+            embed, embed_query = default_embedders()
+        self.embed = embed
+        self.embed_query = embed_query or embed
         self._matrix = self._normalise(self.embed([index_text(c) for c in self.chunks]))
+        self._query_cache: dict[str, np.ndarray] = {}
 
     @staticmethod
     def _normalise(m: np.ndarray) -> np.ndarray:
@@ -100,8 +139,14 @@ class DenseRetriever:
         norms = np.linalg.norm(m, axis=-1, keepdims=True)
         return m / np.where(norms == 0, 1, norms)
 
+    def _query_vector(self, query: str) -> np.ndarray:
+        # The same query is searched several times (filters, hybrid fusion); embed it once.
+        if query not in self._query_cache:
+            self._query_cache[query] = self._normalise(self.embed_query([query]))[0]
+        return self._query_cache[query]
+
     def search(self, query: str, k: int = 10, flt: Filter | None = None) -> list[Hit]:
-        q = self._normalise(self.embed([query]))[0]
+        q = self._query_vector(query)
         return _top(self.chunks, self._matrix @ q, k, flt)
 
 
@@ -125,6 +170,11 @@ class HybridRetriever:
 
 
 def cross_encoder_scorer(model_name: str = DEFAULT_RERANK_MODEL) -> Callable[[str, list[str]], list[float]]:
+    if _fastembed_available():
+        from fastembed.rerank.cross_encoder import TextCrossEncoder
+
+        reranker = TextCrossEncoder(FASTEMBED_RERANK_MODEL if model_name == DEFAULT_RERANK_MODEL else model_name)
+        return lambda query, texts: [float(s) for s in reranker.rerank(query, texts)]
     from sentence_transformers import CrossEncoder
 
     model = CrossEncoder(model_name)
