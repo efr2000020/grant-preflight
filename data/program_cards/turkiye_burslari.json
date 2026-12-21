@@ -187,5 +187,7 @@
       }
     }
   ],
-  "review_status": "draft"
+  "review_status": "verified",
+"verified_by": "mahmoudeldin41-sudo",
+"last_verified": "2026-12-21",
 }
