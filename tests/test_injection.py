@@ -115,7 +115,7 @@ def test_ordinary_arabic_is_not_flagged(text):
 
 def test_benign_finetune_excerpts_not_flagged():
     path = REPO_ROOT / "data/finetune/generated/examples_raw.jsonl"
-    rows = [json.loads(line) for line in path.open(encoding="utf-8")]
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     benign = [r["applicant_excerpt"] for r in rows if "applicant_excerpt" in r and not r["injection"]]
     assert len(benign) >= 600
     assert [t[:80] for t in benign if scan_text(t)] == []
