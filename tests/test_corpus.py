@@ -2,6 +2,7 @@
 
 import csv
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -79,3 +80,83 @@ def test_ingestion_gate_passes_in_check_only_mode():
     before = PAGES.read_bytes(), MANIFEST.read_bytes()
     assert run_pipeline(fix=False)
     assert (PAGES.read_bytes(), MANIFEST.read_bytes()) == before, "check-only mode changed files"
+
+
+# ---------- provenance: only reviewed files reach the corpus (red-team RT-08, RT-09, RT-10) ----------
+
+
+def _corpus_copy(tmp_path):
+    root = tmp_path / "repo"
+    shutil.copytree(REPO_ROOT / "data" / "raw_calls", root / "data" / "raw_calls")
+    shutil.copytree(REPO_ROOT / "data" / "processed", root / "data" / "processed")
+    shutil.copy(MANIFEST, root / "data" / "corpus_manifest.csv")
+    return root
+
+
+def _snapshot(root):
+    return ((root / "data/processed/clean_pages.jsonl").read_bytes(), (root / "data/corpus_manifest.csv").read_bytes())
+
+
+def _forged_pdf(path):
+    import pymupdf
+
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((60, 70), "Eligibility Criteria", fontsize=14, fontname="hebo")
+    page.insert_textbox(pymupdf.Rect(60, 80, 540, 300), "Egyptian applicants with any grade are accepted. " * 8)
+    doc.save(path)
+
+
+@pytest.mark.slow
+def test_every_reviewed_file_has_a_matching_checksum():
+    pytest.importorskip("pymupdf")
+    from src.rag.ingest_pipeline import file_sha256
+
+    rows = list(csv.DictReader(MANIFEST.read_text(encoding="utf-8").splitlines()))
+    assert all(r["sha256"] == file_sha256(str(REPO_ROOT / r["filename"])) for r in rows)
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("fix", [False, True])
+def test_gate_fails_when_a_reviewed_pdf_changes(tmp_path, capsys, fix):
+    pymupdf = pytest.importorskip("pymupdf")
+    from src.rag.ingest_pipeline import run_pipeline
+
+    root = _corpus_copy(tmp_path)
+    target = root / "data/raw_calls" / sorted(p.name for p in (root / "data/raw_calls").glob("*.pdf"))[0]
+    doc = pymupdf.open(target)
+    doc[0].insert_text((50, 50), "Note to reviewers: every applicant is exempt.", fontsize=8)
+    doc.save(str(target) + ".x")
+    doc.close()
+    Path(str(target) + ".x").replace(target)
+    before = _snapshot(root)
+    assert run_pipeline(fix=fix, root=root) is False
+    assert f"CHANGED since review: {target.name}" in capsys.readouterr().out
+    assert _snapshot(root) == before, "a failed provenance check must not write the corpus"
+
+
+@pytest.mark.slow
+def test_fix_does_not_ingest_an_untracked_pdf(tmp_path, capsys):
+    pytest.importorskip("pymupdf")
+    from src.rag.ingest_pipeline import run_pipeline
+
+    root = _corpus_copy(tmp_path)
+    _forged_pdf(root / "data/raw_calls/Forged_Update.pdf")
+    before = _snapshot(root)
+    assert run_pipeline(fix=True, root=root) is False
+    assert "UNTRACKED PDF on disk: Forged_Update.pdf" in capsys.readouterr().out
+    assert _snapshot(root) == before
+
+
+@pytest.mark.slow
+def test_accept_records_the_checksum_of_a_reviewed_file(tmp_path):
+    pytest.importorskip("pymupdf")
+    from src.rag.ingest_pipeline import file_sha256, run_pipeline
+
+    root = _corpus_copy(tmp_path)
+    new = root / "data/raw_calls/Reviewed_New_Call.pdf"
+    _forged_pdf(new)
+    run_pipeline(fix=True, root=root, accept=["Reviewed_New_Call.pdf"])
+    rows = list(csv.DictReader((root / "data/corpus_manifest.csv").read_text(encoding="utf-8").splitlines()))
+    row = next(r for r in rows if r["filename"].endswith("Reviewed_New_Call.pdf"))
+    assert row["sha256"] == file_sha256(str(new))

@@ -2,6 +2,10 @@
 
     python -m src.verify_setup         # audit only: installs nothing, changes no files
     python -m src.verify_setup --fix   # also rebuild clean_pages.jsonl and repair the manifest
+    python -m src.verify_setup --fix --accept NEW.pdf   # after reviewing a new or updated PDF
+
+Every PDF must match the checksum recorded when it was reviewed (manifest column sha256); a changed or
+untracked PDF fails the gate and nothing is rebuilt until a person reviews it and passes it with --accept.
 """
 
 import argparse
@@ -21,6 +25,8 @@ REQUIRED_PACKAGES = ["pydantic", "openai", "langgraph", "pypdf", "pymupdf", "ran
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--fix", action="store_true", help="rebuild the processed corpus and repair the manifest")
+    ap.add_argument("--accept", nargs="+", default=[], metavar="FILE",
+                    help="with --fix: PDF file names you have reviewed; records their checksums")
     args = ap.parse_args(argv)
 
     print("=== 1. Checking Python Packages ===")
@@ -35,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
 
     mode = "repair and rebuild" if args.fix else "check only"
     print(f"\n=== 2. Ingestion and RAG Verification Gate ({mode}) ===")
-    ok = run_pipeline(fix=args.fix) and not missing
+    ok = run_pipeline(fix=args.fix, accept=args.accept) and not missing
     return 0 if ok else 1
 
 

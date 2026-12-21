@@ -2,16 +2,22 @@
 
     python -m src.rag.ingest_pipeline              # rebuild data/processed/clean_pages.jsonl (and fix the manifest)
     python -m src.rag.ingest_pipeline --check-only # audit only, change nothing
+    python -m src.rag.ingest_pipeline --accept NEW.pdf  # record a reviewed new or updated PDF
+
+Provenance: each manifest row records the sha256 of the file a person reviewed. A changed file or an untracked
+PDF fails the gate and nothing is written, so a tampered or planted document cannot reach retrieval.
 
 Paths are resolved from the repo root, so the command works from any working directory.
 """
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import re
 from collections import Counter
+from collections.abc import Sequence
 from pathlib import Path
 
 import pymupdf
@@ -26,7 +32,7 @@ MANIFEST_COLS = [
     "doc_id", "program_id", "country_region", "application_cycle", "cycle_status",
     "deadline_date", "doc_type", "title", "source_url", "publication_date",
     "date_source", "license", "is_2026", "filename",
-    "access_date", "date_basis", "audience", "intake_level",
+    "access_date", "date_basis", "audience", "intake_level", "sha256",
 ]
 
 # Table-of-contents lines end in dot leaders and a page number. They match every query in BM25
@@ -133,7 +139,19 @@ def infer_program_metadata(filename: str, doc: pymupdf.Document) -> dict:
     }
 
 
-def sync_manifest_with_disk(manifest_rows: list[dict], fix: bool) -> tuple[list[dict], list[str]]:
+def file_sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def sync_manifest_with_disk(
+    manifest_rows: list[dict], fix: bool, accept: Sequence[str] = ()
+) -> tuple[list[dict], list[str]]:
+    """Report PDFs on disk that the manifest does not list. Only files a person has reviewed and passed with
+    --accept are added (a planted PDF must never reach the corpus on a routine --fix)."""
     notes = []
     by_file = {os.path.basename(r["filename"]): r for r in manifest_rows}
     disk_pdfs = sorted(f for f in os.listdir(RAW_DIR) if f.lower().endswith(".pdf") and not f.startswith("."))
@@ -141,15 +159,17 @@ def sync_manifest_with_disk(manifest_rows: list[dict], fix: bool) -> tuple[list[
     for fname in disk_pdfs:
         if fname not in by_file:
             full_path = os.path.join(RAW_DIR, fname)
-            doc = pymupdf.open(full_path)
-            new_row = infer_program_metadata(full_path, doc)
-            doc.close()
-            if fix:
+            if fix and fname in accept:
+                for c_note in compress_bloated_pdf(full_path, fix=True):  # before hashing: compression rewrites
+                    notes.append(c_note)
+                doc = pymupdf.open(full_path)
+                new_row = infer_program_metadata(full_path, doc)
+                doc.close()
                 manifest_rows.append(new_row)
                 by_file[fname] = new_row
-                notes.append(f"ADDED untracked PDF to manifest: {fname} (doc_id={new_row['doc_id']})")
+                notes.append(f"ADDED reviewed PDF to manifest: {fname} (doc_id={new_row['doc_id']})")
             else:
-                notes.append(f"UNTRACKED PDF on disk: {fname} (run with --fix to add to manifest)")
+                notes.append(f"UNTRACKED PDF on disk: {fname} (review it, then run with --fix --accept {fname})")
 
     for r in manifest_rows:
         if not os.path.exists(r["filename"]):
@@ -598,26 +618,50 @@ def extract_standard_pages(doc: pymupdf.Document, doc_id: str) -> list[tuple[int
     return pages_out
 
 
-def run_pipeline(fix: bool = True) -> bool:
-    """Run from the repo root (manifest rows store repo-relative paths), then restore the caller's cwd."""
+def run_pipeline(fix: bool = True, root: Path = REPO_ROOT, accept: Sequence[str] = ()) -> bool:
+    """Run from the repo root (manifest rows store repo-relative paths), then restore the caller's cwd.
+
+    `accept` lists PDF file names a person has reviewed: an untracked one is added to the manifest and a changed
+    one gets its new checksum recorded (fix mode only). Every other file must match its recorded checksum.
+    """
     previous = os.getcwd()
-    os.chdir(REPO_ROOT)
+    os.chdir(root)
     try:
-        return _run_pipeline(fix)
+        return _run_pipeline(fix, tuple(accept))
     finally:
         os.chdir(previous)
 
 
-def _run_pipeline(fix: bool) -> bool:
+def check_provenance(manifest_rows: list[dict], fix: bool, accept: Sequence[str]) -> list[str]:
+    """Each listed file must match the checksum recorded when it was reviewed."""
+    failures = []
+    for row in manifest_rows:
+        path, fname = row["filename"], os.path.basename(row["filename"])
+        if not os.path.exists(path):
+            continue  # reported as a missing file
+        actual = file_sha256(path)
+        if fix and fname in accept:
+            row["sha256"] = actual
+        elif not row.get("sha256"):
+            failures.append(f"no recorded checksum: {fname} (review it, then run with --fix --accept {fname})")
+        elif row["sha256"] != actual:
+            failures.append(f"CHANGED since review: {fname} (review it, then run with --fix --accept {fname})")
+    return failures
+
+
+def _run_pipeline(fix: bool, accept: tuple[str, ...] = ()) -> bool:
     os.makedirs(RAW_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(CLEAN_JSONL_PATH), exist_ok=True)
 
     with open(MANIFEST_PATH, newline="", encoding="utf-8") as f:
         manifest_rows = list(csv.DictReader(f))
 
-    manifest_rows, sync_notes = sync_manifest_with_disk(manifest_rows, fix=fix)
+    manifest_rows, sync_notes = sync_manifest_with_disk(manifest_rows, fix=fix, accept=accept)
     for n in sync_notes:
         print(f"  [SYNC] {n}")
+    provenance_failures = check_provenance(manifest_rows, fix, accept)
+    for n in provenance_failures:
+        print(f"  [PROVENANCE] {n}")
 
     total_pages = 0
     ready_docs = 0
@@ -631,7 +675,9 @@ def _run_pipeline(fix: bool) -> bool:
             print(f"  [ERROR] Missing file for {row['doc_id']}: {path}")
             continue
 
-        for c_note in compress_bloated_pdf(path, fix=fix):
+        # Reviewed files are never rewritten here (that would change their checksum); new files are compressed
+        # when accepted.
+        for c_note in compress_bloated_pdf(path, fix=False):
             print(f"  [MEDIA] {c_note}")
 
         doc = pymupdf.open(path)
@@ -672,7 +718,7 @@ def _run_pipeline(fix: bool) -> bool:
                 "clean_text": text,
             })
 
-    if fix:
+    if fix and not provenance_failures:
         with open(MANIFEST_PATH, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=MANIFEST_COLS)
             w.writeheader()
@@ -719,6 +765,7 @@ def _run_pipeline(fix: bool) -> bool:
         and glued_caps == 0
         and weird_glyphs == 0
         and not low_hd_docs
+        and not provenance_failures
     )
     print(f"  GATE RESULT        : {'PASSED' if passed else 'FAILED'}")
     return passed
@@ -727,8 +774,10 @@ def _run_pipeline(fix: bool) -> bool:
 def main():
     parser = argparse.ArgumentParser(description="Unified PDF ingestion, auto-repair, and RAG verification pipeline")
     parser.add_argument("--check-only", action="store_true", help="Audit without modifying files or rewriting outputs")
+    parser.add_argument("--accept", nargs="+", default=[], metavar="FILE",
+                        help="PDF file names you have reviewed: record their checksums (and add untracked ones)")
     args = parser.parse_args()
-    ok = run_pipeline(fix=not args.check_only)
+    ok = run_pipeline(fix=not args.check_only, accept=args.accept)
     raise SystemExit(0 if ok else 1)
 
 
