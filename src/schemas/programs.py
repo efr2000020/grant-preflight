@@ -109,11 +109,13 @@ class GradeRule(_Strict):
     level: DegreeLevel
     min_percent: float | None = Field(None, ge=0, le=100)
     min_classification: EgyptianClassification | None = None
+    min_gpa_4: float | None = Field(
+        None, gt=0, le=4, description="Alternative minimum on a 4.0 GPA scale ('75% / GPA 3')")
 
     @model_validator(mode="after")
     def _one_threshold(self):
-        if self.min_percent is None and self.min_classification is None:
-            raise ValueError("a grade rule needs min_percent or min_classification")
+        if self.min_percent is None and self.min_classification is None and self.min_gpa_4 is None:
+            raise ValueError("a grade rule needs min_percent, min_classification or min_gpa_4")
         return self
 
 

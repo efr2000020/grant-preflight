@@ -83,7 +83,8 @@
       "rule": {
         "kind": "min_grade",
         "level": "bachelor",
-        "min_percent": 75.0
+        "min_percent": 75.0,
+        "min_gpa_4": 3.0
       },
       "source": {
         "kind": "corpus",

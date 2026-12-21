@@ -255,6 +255,39 @@ def test_new_program_rules():
     assert outcome(profile(goal__target_program_id="turkiye_burslari"), "turkiye_burslari", "grade-master") == "pass"
 
 
+def test_review_fixes_for_new_cards():
+    # MEXT research: '75% / GPA 3 out of 4' - either one qualifies.
+    gpa_ok = profile(
+        goal__target_program_id="mext_japan",
+        education__0__grade_percent=74,
+        education__0__gpa=3.2,
+        education__0__gpa_scale=4.0,
+    )
+    assert outcome(gpa_ok, "mext_japan", "research-grade") == "pass"
+    both_low = profile(
+        goal__target_program_id="mext_japan",
+        education__0__grade_percent=70,
+        education__0__gpa=2.6,
+        education__0__gpa_scale=4.0,
+    )
+    assert outcome(both_low, "mext_japan", "research-grade") == "fail"
+    # TOEFL iBT from 2026 uses a 1-6 scale: never compared with an old 0-120 minimum.
+    new_scale = profile(
+        goal__target_program_id="fulbright_egypt_masters",
+        language_tests__0__test="toefl_ibt",
+        language_tests__0__overall_score=5.0,
+    )
+    assert outcome(new_scale, "fulbright_egypt_masters", "english") == "unknown"
+    # Italy: living abroad temporarily is not checked in code (permanent residence may still be Egypt).
+    abroad = profile(
+        goal__target_program_id="invest_your_talent_italy",
+        personal__country_of_residence="DE",
+        personal__status_in_residence_country="temporary_visa",
+    )
+    ids = [c.requirement_id for c in filter_program(abroad, get_card("invest_your_talent_italy")).checks]
+    assert "invest_your_talent_italy-permanent-residence" not in ids
+
+
 def test_window_labels():
     cards, today = load_cards(), date(2026, 12, 21)
     assert window_of(cards["stipendium_hungaricum"], today)[0] == "open"

@@ -185,21 +185,46 @@ def _min_grade(p: ApplicantProfile, r: GradeRule) -> Outcome:
     if not at_level:
         return "unknown", f"No completed {r.level} degree is listed.", ["education"]
     i, d = max(at_level, key=lambda x: x[1].end_date)
+    # Each threshold the rule gives is an alternative: meeting any one passes; failing needs every
+    # threshold the form can be compared with to be missed.
+    results: list[tuple[bool, str, str]] = []
     if r.min_percent is not None and d.grade_percent is not None:
-        ok = d.grade_percent >= r.min_percent
-        return (
-            ("pass" if ok else "fail"),
-            f"Grade {d.grade_percent:g}% against a minimum of {r.min_percent:g}%.",
-            [f"education[{i}].grade_percent"],
+        results.append(
+            (
+                d.grade_percent >= r.min_percent,
+                f"grade {d.grade_percent:g}% (minimum {r.min_percent:g}%)",
+                f"education[{i}].grade_percent",
+            )
+        )
+    if r.min_gpa_4 is not None and d.gpa is not None:
+        on_4 = d.gpa / d.gpa_scale * 4
+        results.append(
+            (
+                on_4 >= r.min_gpa_4,
+                f"GPA {d.gpa:g}/{d.gpa_scale:g} = {on_4:.2f}/4 (minimum {r.min_gpa_4:g}/4)",
+                f"education[{i}].gpa",
+            )
         )
     if r.min_classification is not None and d.egyptian_classification is not None:
         ok = CLASSIFICATION_ORDER[d.egyptian_classification] >= CLASSIFICATION_ORDER[r.min_classification]
-        return (
-            ("pass" if ok else "fail"),
-            f"Classification '{d.egyptian_classification}' against a minimum of '{r.min_classification}'.",
-            [f"education[{i}].egyptian_classification"],
+        results.append(
+            (
+                ok,
+                f"classification '{d.egyptian_classification}' (minimum '{r.min_classification}')",
+                f"education[{i}].egyptian_classification",
+            )
         )
-    return "unknown", "The form does not give the grade in the form this rule uses.", [f"education[{i}]"]
+    if not results:
+        return "unknown", "The form does not give the grade in the form this rule uses.", [f"education[{i}]"]
+    passed = [x for x in results if x[0]]
+    if passed:
+        return "pass", f"Meets the minimum: {passed[0][1]}.", [passed[0][2]]
+    return "fail", "Below the minimum: " + "; ".join(x[1] for x in results) + ".", [x[2] for x in results]
+
+
+def _new_toefl_scale(t) -> bool:
+    """TOEFL iBT tests from 21 Jan 2026 report a 1-6 band score, not 0-120 (GKS-U 2027 guidelines, p. 20)."""
+    return t.test == "toefl_ibt" and t.overall_score <= 6
 
 
 def _language(p: ApplicantProfile, r: LanguageRule) -> Outcome:
@@ -209,7 +234,7 @@ def _language(p: ApplicantProfile, r: LanguageRule) -> Outcome:
     valid = [
         (i, t)
         for i, t in enumerate(p.language_tests)
-        if r.max_age_years is None or years_between(t.test_date, as_of) <= r.max_age_years
+        if (r.max_age_years is None or years_between(t.test_date, as_of) <= r.max_age_years) and not _new_toefl_scale(t)
     ]
     for opt in r.any_of:
         for i, t in valid:
@@ -228,6 +253,15 @@ def _language(p: ApplicantProfile, r: LanguageRule) -> Outcome:
             "fail",
             f"{t.test} {t.overall_score:g} is below the minimum of {need:g}.",
             [f"language_tests[{i}].overall_score"],
+        )
+    if any(_new_toefl_scale(t) for t in p.language_tests):
+        return (
+            "unknown",
+            (
+                "The TOEFL iBT score is on the new 1-6 scale; the call states a 0-120 score, so it must "
+                "be converted before it can be compared."
+            ),
+            ["language_tests"],
         )
     return "unknown", "None of the listed tests is on the form (or still valid).", ["language_tests"]
 

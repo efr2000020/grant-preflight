@@ -302,6 +302,21 @@
           ],
           "default": null,
           "title": "Min Classification"
+        },
+        "min_gpa_4": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 4,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Alternative minimum on a 4.0 GPA scale ('75% / GPA 3')",
+          "title": "Min Gpa 4"
         }
       },
       "required": [
