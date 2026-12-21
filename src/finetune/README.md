@@ -32,7 +32,7 @@ cost/latency. All three use the same prompt: [`prompts/v1/eligibility_checker_v1
 
 - `rule_text` is copied word-for-word from `data/processed/clean_pages.jsonl`.
 - `applicant_excerpt` is **synthetic** — invented people (`APP-SYN-xxx`), never real data.
-- `label_source`: `human`, `teacher` (labelled by a large model), or `teacher_human_checked`.
+- `label_source`: `human`, `teacher` (labelled by a large model), `teacher_human_checked` (relabelled by a person in `review_queue.csv`), or `teacher_llm_checked` (relabelled in the same file by another large model instead of a person, marked `llm` in its `reviewed_by` column).
 
 ## Splits — by program, never random
 

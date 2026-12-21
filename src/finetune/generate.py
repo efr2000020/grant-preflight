@@ -49,7 +49,7 @@ PII_PATTERNS = [
 ]
 REVIEW_COLS = ["example_id", "split", "why_in_queue", "program_id", "rule_context", "rule_text", "applicant_excerpt",
                "teacher_label", "teacher_reason", "verifier_label", "verifier_reason",
-               "final_label", "final_reason", "keep"]
+               "final_label", "final_reason", "keep", "reviewed_by"]
 
 
 # ---------- helpers ----------
@@ -294,11 +294,12 @@ def cmd_review(args) -> None:
                 "rule_context": r.get("rule_context") or "", "rule_text": r["rule_text"],
                 "applicant_excerpt": r["applicant_excerpt"], "teacher_label": r["label"],
                 "teacher_reason": r["reason"], "verifier_label": r["verifier_label"],
-                "verifier_reason": r["verifier_reason"], "final_label": "", "final_reason": "", "keep": "",
+                "verifier_reason": r["verifier_reason"], "final_label": "", "final_reason": "", "keep": "", "reviewed_by": "",
             })
     print(f"{len(queue)} rows -> {REVIEW_CSV}  ({dict(Counter(why for _, why in queue.values()))})")
     print("Fill final_label (met / not_met / needs_human_review) for each row, optionally final_reason,")
-    print("or put 'no' in keep to drop the example. Then run: python -m src.finetune.generate merge")
+    print("or put 'no' in keep to drop the example. If a model rather than a person did the check, put 'llm' in reviewed_by.")
+    print("Then run: python -m src.finetune.generate merge")
 
 
 # ---------- step 5: merge ----------
@@ -323,8 +324,9 @@ def cmd_merge(args) -> None:
                 continue
             if final not in LABELS:
                 raise SystemExit(f"{r['example_id']}: final_label {final!r} is not one of {LABELS}")
+            checked_by_llm = (rv.get("reviewed_by") or "").strip().lower() == "llm"
             r = {**r, "label": final, "reason": rv["final_reason"].strip() or r["reason"],
-                 "label_source": "teacher_human_checked"}
+                 "label_source": "teacher_llm_checked" if checked_by_llm else "teacher_human_checked"}
         elif r["program_id"] in TEST_PROGRAMS or not r["agree"]:
             why["needs review but not in CSV (run review)"] += 1
             continue
