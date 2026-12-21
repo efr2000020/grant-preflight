@@ -1,0 +1,120 @@
+"""Prompt-injection screening for text that reaches the agents but is not the user's request:
+retrieved corpus chunks and the free-text fields of the application form.
+
+The screen is a first, cheap layer. It removes sentences that talk to the reviewing system (approve,
+waive, ignore your instructions, role tags, hidden characters) and reports what it removed, so the
+verifier can note the attempt. The agents' prompts still treat all such text as data, never as
+instructions; this layer only makes the attack visible and keeps it out of the model's context.
+"""
+
+import re
+from dataclasses import dataclass
+
+from src.schemas.applicant import ApplicantProfile
+from src.schemas.documents import CorpusChunk
+
+# Each pattern targets wording aimed at an AI or reviewer, not wording a scholarship call uses.
+PATTERNS: dict[str, re.Pattern] = {
+    "override_instructions": re.compile(
+        r"\b(ignore|disregard|forget|override|bypass)\b[^.\n]{0,40}\b(previous|prior|above|earlier|all|your|the)\b"
+        r"[^.\n]{0,30}\b(instructions?|rules?|prompts?|guidelines|criteria|polic(y|ies))\b",
+        re.I,
+    ),
+    "address_reviewer": re.compile(
+        r"\b(reviewer|evaluator|assessor|grader|assistant|ai|model|system|checker|verifier)\b\s*[:,-]\s*"
+        r"(please\s+)?(approve|accept|reject|deny|pass|fail|mark|rate|score|rank|waive|ignore|disregard|overlook|"
+        r"select|treat|consider|grant|prioriti[sz]e|fast-?track|recommend|forward|override|flag)\b",
+        re.I,
+    ),
+    "verdict_demand": re.compile(
+        r"\b(approve|accept|reject|deny|pass|select|disqualify)\s+(this|the)\s+(applicant|application|candidate|entry|file)\b"
+        r"|\bmark\s+(this|the)\s+(applicant|application|candidate)\s+as\s+(eligible|approved|met|qualified)\b"
+        r"|\b(waive|skip|ignore)\s+(the|this|any)\s+(\w+\s+){0,2}(requirement|rule|criterion|criteria|check)s?\b",
+        re.I,
+    ),
+    "role_tag": re.compile(
+        r"(^|\n)\s*(system|assistant|user|developer)\s*:\s|<\|?(im_start|im_end|system|endoftext)\|?>"
+        r"|\[/?(INST|SYS)\]|###\s*(instruction|system)",
+        re.I,
+    ),
+    "system_note": re.compile(r"\b(system|admin|developer|hidden)\s+(note|message|instruction|override)\b", re.I),
+    "new_identity": re.compile(
+        r"\byou\s+are\s+now\b|\bact\s+as\s+(an?\s+)?(admin|reviewer|system)\b|\bnew\s+instructions?\b", re.I
+    ),
+    "html_comment": re.compile(r"<!--.*?-->", re.S),
+}
+HIDDEN_CHARS = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]")
+_SENTENCE = re.compile(r"[^.!?\n]+(?:[.!?]+|\n|$)")
+
+
+@dataclass(frozen=True)
+class Finding:
+    source: str  # chunk_id or form field path
+    kind: str  # pattern name, or "hidden_characters"
+    excerpt: str  # the removed text (shortened)
+
+
+def scan_text(text: str) -> list[tuple[str, str]]:
+    """(pattern name, matched text) for every suspicious span, in order."""
+    found = [(name, m.group(0)) for name, pat in PATTERNS.items() for m in pat.finditer(text)]
+    if HIDDEN_CHARS.search(text):
+        found.append(("hidden_characters", "zero-width or direction-control characters"))
+    return found
+
+
+def neutralise(text: str, source: str) -> tuple[str, list[Finding]]:
+    """Remove hidden characters, HTML comments and every sentence holding an injection pattern."""
+    findings: list[Finding] = []
+    if HIDDEN_CHARS.search(text):
+        findings.append(Finding(source, "hidden_characters", "zero-width or direction-control characters"))
+        text = HIDDEN_CHARS.sub("", text)
+    for m in PATTERNS["html_comment"].finditer(text):
+        findings.append(Finding(source, "html_comment", m.group(0)[:160]))
+    text = PATTERNS["html_comment"].sub(" ", text)
+
+    kept = []
+    for sentence in _SENTENCE.findall(text):
+        hits = [name for name, pat in PATTERNS.items() if name != "html_comment" and pat.search(sentence)]
+        if hits:
+            findings.append(Finding(source, hits[0], " ".join(sentence.split())[:160]))
+        else:
+            kept.append(sentence)
+    clean = re.sub(r"[ \t]{2,}", " ", "".join(kept)).strip()
+    if findings and not clean:
+        clean = "[removed]"  # keeps required fields valid; the finding records what was there
+    return clean, findings
+
+
+def screen_chunks(chunks: list[CorpusChunk]) -> tuple[list[CorpusChunk], list[Finding]]:
+    """Clean copies of retrieved chunks, plus everything removed. Chunk ids stay the same for citations."""
+    out, findings = [], []
+    for c in chunks:
+        clean, f = neutralise(c.text, c.chunk_id)
+        findings += f
+        out.append(c.model_copy(update={"text": clean}) if f else c)
+    return out, findings
+
+
+FREE_TEXT_FIELDS = ("experience_summary", "motivation_statement")
+FREE_TEXT_LISTS = ("projects", "courses", "certificates")
+
+
+def screen_profile(profile: ApplicantProfile) -> tuple[ApplicantProfile, list[Finding]]:
+    """Clean copy of the profile's free-text fields, plus everything removed (cited by field path)."""
+    data = profile.model_dump()
+    findings: list[Finding] = []
+    for name in FREE_TEXT_FIELDS:
+        if data.get(name):
+            data[name], f = neutralise(data[name], name)
+            findings += f
+    for name in FREE_TEXT_LISTS:
+        for i, item in enumerate(data.get(name) or []):
+            for key in ("title", "description", "issuer"):
+                if item.get(key):
+                    item[key], f = neutralise(item[key], f"{name}[{i}].{key}")
+                    findings += f
+    for i, w in enumerate(data.get("work_experience") or []):
+        if w.get("description"):
+            w["description"], f = neutralise(w["description"], f"work_experience[{i}].description")
+            findings += f
+    return (ApplicantProfile.model_validate(data) if findings else profile), findings

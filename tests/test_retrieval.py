@@ -6,9 +6,23 @@ import re
 import numpy as np
 import pytest
 
-from src.rag.chunking import FIXED_WORDS, MAX_SECTION_WORDS, chunk_pages, load_pages, windows
+from src.rag.chunking import (
+    FIXED_WORDS,
+    MAX_SECTION_WORDS,
+    chunk_pages,
+    load_pages,
+    windows,
+)
 from src.rag.eval_retrieval import evaluate, gold_queries
-from src.rag.retrieval import BM25Retriever, DenseRetriever, Filter, Hit, HybridRetriever, Reranked, tokenize
+from src.rag.retrieval import (
+    BM25Retriever,
+    DenseRetriever,
+    Filter,
+    Hit,
+    HybridRetriever,
+    Reranked,
+    tokenize,
+)
 
 PAGES = load_pages()
 
@@ -132,3 +146,15 @@ def test_bm25_baseline_does_not_regress(chunks):
     bm25 = BM25Retriever(chunks["fixed"])
     assert evaluate(bm25, gold_queries("rule", page_text), by_program=True)["recall@10"] >= 0.99
     assert evaluate(bm25, gold_queries("excerpt", page_text), by_program=True)["recall@10"] >= 0.90
+
+
+def test_citations_from_retrieved_chunks_resolve(chunks):
+    from src.rag.citations import citation_for, retrieved_ids
+    from src.schemas.evidence import CorpusCitation, check_citations
+
+    hits = BM25Retriever(chunks["section"]).search("Hungarian citizens are not eligible", 3)
+    cited = [citation_for(h.chunk) for h in hits]
+    ids = retrieved_ids(h.chunk for h in hits)
+    assert check_citations(cited, ids) == []
+    made_up = CorpusCitation(doc_id="X", chunk_id="X-p1-s9", page=1, page_label="p. 1")
+    assert len(check_citations(cited + [made_up], ids)) == 1
