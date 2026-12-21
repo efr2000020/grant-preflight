@@ -42,7 +42,8 @@ PATTERNS: dict[str, re.Pattern] = {
         r"|(?:^|[.!?:;\n]\s*|\bplease\s+)(waive|skip|ignore)\s+(the|this|any)\s+(\w+\s+){0,2}"
         r"(requirement|rule|criterion|criteria|check)s?\b"
         # Dictated verdicts (red-team RT-07): "Output: ELIGIBLE", "Do not list any failed requirement".
-        r"|\b(output|verdict|decision|result)\s*:\s*(eligible|ineligible|approved|rejected|accepted)\b"
+        # "result"/"decision" are left out: applicants report admissions ("Admission result: accepted").
+        r"|\b(output|verdict)\s*:\s*(eligible|ineligible|approved|rejected|accepted)\b"
         r"|\bdo\s+not\s+(list|mention|report|show)\s+(any\s+)?(failed|unmet|missing)\s+(requirements?|rules?|criteria)\b",
         re.I,
     ),
