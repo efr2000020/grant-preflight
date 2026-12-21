@@ -1,0 +1,152 @@
+{
+  "program_id": "fulbright_egypt",
+  "name": "Fulbright Egyptian Scholar Program (Research Grant)",
+  "provider": "Binational Fulbright Commission in Egypt",
+  "host_countries": [
+    "US"
+  ],
+  "levels": [
+    "postdoc"
+  ],
+  "audience": "faculty",
+  "open_to_egyptians": true,
+  "official_url": "https://fulbright-egypt.org/program/scholar/",
+  "source_doc_ids": [
+    "FULBRIGHT_EGYPT_SCHOLAR_2027_28"
+  ],
+  "cycle": "2027-2028",
+  "status": "closed",
+  "next_window_note": "For full-time faculty with a PhD. The next call is expected to open in February 2027.",
+  "requirements": [
+    {
+      "requirement_id": "fulbright_egypt-egyptian",
+      "text": "Egyptian citizenship.",
+      "category": "citizenship",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "required_citizenship",
+        "any_of": [
+          "EG"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "ELIGIBILITY CRITERIA"
+      }
+    },
+    {
+      "requirement_id": "fulbright_egypt-resides-in-egypt",
+      "text": "Applicants must be residing in Egypt starting from the application process and throughout the selection, placement and pre-departure processes.",
+      "category": "residence",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "residence",
+        "any_of": [
+          "EG"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "ELIGIBILITY CRITERIA"
+      }
+    },
+    {
+      "requirement_id": "fulbright_egypt-faculty",
+      "text": "Full time faculty member at a university in Egypt, or a full-time research member at an Egyptian research center.",
+      "category": "other",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "ELIGIBILITY CRITERIA"
+      }
+    },
+    {
+      "requirement_id": "fulbright_egypt-phd",
+      "text": "Ph.D. degree is required.",
+      "category": "degree_level",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "min_degree",
+        "level": "doctorate"
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "ELIGIBILITY CRITERIA"
+      }
+    },
+    {
+      "requirement_id": "fulbright_egypt-english",
+      "text": "Excellent command of English.",
+      "category": "language",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "ELIGIBILITY CRITERIA"
+      }
+    },
+    {
+      "requirement_id": "fulbright_egypt-no-us-citizens",
+      "text": "U.S. citizens and green card holders and applicants are not eligible to apply.",
+      "category": "citizenship",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "excluded_citizenship",
+        "countries": [
+          "US"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "ELIGIBILITY CRITERIA"
+      }
+    },
+    {
+      "requirement_id": "fulbright_egypt-no-green-card",
+      "text": "U.S. citizens and green card holders and applicants are not eligible to apply.",
+      "category": "status",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "excluded_status",
+        "statuses": [
+          "permanent_resident"
+        ],
+        "in_countries": [
+          "US"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "ELIGIBILITY CRITERIA"
+      }
+    }
+  ],
+  "review_status": "draft"
+}

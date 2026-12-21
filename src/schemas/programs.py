@@ -33,6 +33,9 @@ class AgeRule(_Strict):
     as_of: date
     min_age: int | None = Field(None, ge=0, le=100)
     max_age: int | None = Field(None, ge=0, le=100, description="Inclusive: 35 means 'not over 35'")
+    except_fields: list[str] = Field(
+        default_factory=list,
+        description="Lower-case keywords; if any target field contains one, the rule cannot exclude (e.g. 'dance')")
 
     @model_validator(mode="after")
     def _bounds(self):
@@ -66,8 +69,19 @@ class ResidenceRule(_Strict):
     any_of: list[CountryCode] = Field(..., min_length=1)
 
 
+class ExcludedResidenceRule(_Strict):
+    """Living in any of these countries at the time of application excludes the applicant."""
+
+    kind: Literal["excluded_residence"] = "excluded_residence"
+    countries: list[CountryCode] = Field(..., min_length=1)
+
+
 class MinDegreeRule(_Strict):
-    """A completed degree at this level or higher (or one expected by `completed_by`)."""
+    """A degree at this level or higher.
+
+    `completed_by` None: the degree must already be completed on the submission date.
+    `completed_by` a date: a completed degree, or one whose expected end_date is on or before that date.
+    """
 
     kind: Literal["min_degree"] = "min_degree"
     level: DegreeLevel
@@ -119,7 +133,7 @@ class WorkExperienceRule(_Strict):
 
 CodeRule = Annotated[
     Union[AgeRule, RequiredCitizenshipRule, ExcludedCitizenshipRule, ExcludedStatusRule, ResidenceRule,
-          MinDegreeRule, DegreeRecencyRule, GradeRule, LanguageRule, WorkExperienceRule],
+          ExcludedResidenceRule, MinDegreeRule, DegreeRecencyRule, GradeRule, LanguageRule, WorkExperienceRule],
     Field(discriminator="kind"),
 ]
 
@@ -169,11 +183,15 @@ class ProgramCard(_Strict):
     deadline: date | None = None
     next_window_note: str | None = Field(None, description="For closed programs, e.g. 'usually opens in August'")
     requirements: list[Requirement] = Field(default_factory=list)
-    last_verified: date
-    verified_by: str = Field(..., min_length=2, description="Team member who checked every citation")
+    review_status: Literal["draft", "verified"] = Field(
+        "draft", description="'verified' only after a person has checked every citation against the PDF")
+    last_verified: date | None = None
+    verified_by: str | None = Field(None, min_length=2, description="Team member who checked every citation")
 
     @model_validator(mode="after")
     def _consistent(self):
+        if self.review_status == "verified" and (not self.verified_by or not self.last_verified):
+            raise ValueError(f"{self.program_id}: a verified card needs verified_by and last_verified")
         if self.opens_on and self.deadline and self.opens_on > self.deadline:
             raise ValueError(f"{self.program_id}: opens_on is after deadline")
         ids = [r.requirement_id for r in self.requirements]

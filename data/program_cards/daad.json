@@ -1,0 +1,96 @@
+{
+  "program_id": "daad",
+  "name": "DAAD scholarships for Egyptian applicants",
+  "provider": "German Academic Exchange Service (DAAD)",
+  "host_countries": [
+    "DE"
+  ],
+  "levels": [
+    "master",
+    "doctorate",
+    "postdoc"
+  ],
+  "audience": "students",
+  "open_to_egyptians": true,
+  "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database.pdf?status=&origin=176&subjectGrps=&daad=&intention=&q=&page=1&detail=50026200",
+  "source_doc_ids": [
+    "DAAD_MASTERS_ALL_2026",
+    "DAAD_RESEARCH_2026"
+  ],
+  "cycle": "2026-2027",
+  "status": "varies",
+  "next_window_note": "Deadlines differ by programme; check the DAAD database entry for Egypt.",
+  "requirements": [
+    {
+      "requirement_id": "daad-first-degree",
+      "text": "You can apply if you have completed your first degree (e.g. Bachelor’s or Diplom) at the latest by the time the funding period begins.",
+      "category": "degree_level",
+      "applies_to_levels": [
+        "master"
+      ],
+      "check_kind": "code",
+      "rule": {
+        "kind": "min_degree",
+        "level": "bachelor",
+        "completed_by": "2027-10-01"
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "DAAD_MASTERS_ALL_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Duration of the funding"
+      }
+    },
+    {
+      "requirement_id": "daad-degree-recency",
+      "text": "As a rule, your most recent university degree should not date back more than 6 years at the time of the application deadline.",
+      "category": "degree_recency",
+      "applies_to_levels": [
+        "master"
+      ],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "DAAD_MASTERS_ALL_2026",
+        "page": 3,
+        "page_label": "p. 3",
+        "section": "What requirements must be met?"
+      }
+    },
+    {
+      "requirement_id": "daad-research-who",
+      "text": "are doing your doctorate at a university or research institution outside Germany or have already completed your doctorate (post-doc, up to 4 years after completing your doctorate)",
+      "category": "degree_level",
+      "applies_to_levels": [
+        "doctorate",
+        "postdoc"
+      ],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "DAAD_RESEARCH_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Value"
+      }
+    },
+    {
+      "requirement_id": "daad-research-not-in-germany",
+      "text": "You cannot apply if you are doing your entire doctorate at a German university.",
+      "category": "other",
+      "applies_to_levels": [
+        "doctorate"
+      ],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "DAAD_RESEARCH_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Value"
+      }
+    }
+  ],
+  "review_status": "draft"
+}

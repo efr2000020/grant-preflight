@@ -1,0 +1,82 @@
+{
+  "program_id": "erasmus_mundus",
+  "name": "Erasmus Mundus Joint Masters scholarships",
+  "provider": "European Commission (via each consortium)",
+  "host_countries": [
+    "EU"
+  ],
+  "levels": [
+    "master"
+  ],
+  "audience": "students",
+  "open_to_egyptians": true,
+  "official_url": "https://erasmus-plus.ec.europa.eu/sites/default/files/2026-11/programme-guide-erasmus-27_en.pdf",
+  "source_doc_ids": [
+    "ERASMUS_MUNDUS_2027"
+  ],
+  "cycle": "2027",
+  "status": "varies",
+  "next_window_note": "Each joint master's programme sets its own deadline.",
+  "requirements": [
+    {
+      "requirement_id": "erasmus_mundus-first-degree",
+      "text": "An EMJM enrols students at Master level who have obtained a first higher education degree or demonstrate a recognised equivalent level of learning according to national legislation and practices in the degree-awarding countries/institutions.",
+      "category": "degree_level",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "ERASMUS_MUNDUS_2027",
+        "page": 4,
+        "page_label": "p. 293"
+      }
+    },
+    {
+      "requirement_id": "erasmus_mundus-not-resident-in-russia",
+      "text": "EMJM scholarships are open to students from all over the world, except for individuals residing in the Russian Federation, who are not eligible for selection regardless of their nationality,",
+      "category": "residence",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "excluded_residence",
+        "countries": [
+          "RU"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "ERASMUS_MUNDUS_2027",
+        "page": 4,
+        "page_label": "p. 293"
+      }
+    },
+    {
+      "requirement_id": "erasmus_mundus-no-previous-emjm",
+      "text": "Students who have previously obtained an EMJM scholarship are not eligible to apply for an additional scholarship under the EMJM.",
+      "category": "other",
+      "applies_to_levels": [],
+      "check_kind": "human",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "ERASMUS_MUNDUS_2027",
+        "page": 9,
+        "page_label": "p. 298",
+        "section": "Student scholarships"
+      }
+    },
+    {
+      "requirement_id": "erasmus_mundus-mobility",
+      "text": "These two countries must be different from the country of residence of the student at enrolment stage.",
+      "category": "residence",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "ERASMUS_MUNDUS_2027",
+        "page": 4,
+        "page_label": "p. 293"
+      }
+    }
+  ],
+  "review_status": "draft"
+}

@@ -43,6 +43,14 @@
           "default": null,
           "description": "Inclusive: 35 means 'not over 35'",
           "title": "Max Age"
+        },
+        "except_fields": {
+          "description": "Lower-case keywords; if any target field contains one, the rule cannot exclude (e.g. 'dance')",
+          "items": {
+            "type": "string"
+          },
+          "title": "Except Fields",
+          "type": "array"
         }
       },
       "required": [
@@ -176,6 +184,31 @@
         "countries"
       ],
       "title": "ExcludedCitizenshipRule",
+      "type": "object"
+    },
+    "ExcludedResidenceRule": {
+      "additionalProperties": false,
+      "description": "Living in any of these countries at the time of application excludes the applicant.",
+      "properties": {
+        "kind": {
+          "const": "excluded_residence",
+          "default": "excluded_residence",
+          "title": "Kind",
+          "type": "string"
+        },
+        "countries": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Countries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "countries"
+      ],
+      "title": "ExcludedResidenceRule",
       "type": "object"
     },
     "ExcludedStatusRule": {
@@ -367,7 +400,7 @@
     },
     "MinDegreeRule": {
       "additionalProperties": false,
-      "description": "A completed degree at this level or higher (or one expected by `completed_by`).",
+      "description": "A degree at this level or higher.\n\n`completed_by` None: the degree must already be completed on the submission date.\n`completed_by` a date: a completed degree, or one whose expected end_date is on or before that date.",
       "properties": {
         "kind": {
           "const": "min_degree",
@@ -512,6 +545,7 @@
                   "age": "#/$defs/AgeRule",
                   "degree_recency": "#/$defs/DegreeRecencyRule",
                   "excluded_citizenship": "#/$defs/ExcludedCitizenshipRule",
+                  "excluded_residence": "#/$defs/ExcludedResidenceRule",
                   "excluded_status": "#/$defs/ExcludedStatusRule",
                   "language_min": "#/$defs/LanguageRule",
                   "min_degree": "#/$defs/MinDegreeRule",
@@ -537,6 +571,9 @@
                 },
                 {
                   "$ref": "#/$defs/ResidenceRule"
+                },
+                {
+                  "$ref": "#/$defs/ExcludedResidenceRule"
                 },
                 {
                   "$ref": "#/$defs/MinDegreeRule"
@@ -764,16 +801,42 @@
       "title": "Requirements",
       "type": "array"
     },
-    "last_verified": {
-      "format": "date",
-      "title": "Last Verified",
+    "review_status": {
+      "default": "draft",
+      "description": "'verified' only after a person has checked every citation against the PDF",
+      "enum": [
+        "draft",
+        "verified"
+      ],
+      "title": "Review Status",
       "type": "string"
     },
+    "last_verified": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Verified"
+    },
     "verified_by": {
+      "anyOf": [
+        {
+          "minLength": 2,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
       "description": "Team member who checked every citation",
-      "minLength": 2,
-      "title": "Verified By",
-      "type": "string"
+      "title": "Verified By"
     }
   },
   "required": [
@@ -787,9 +850,7 @@
     "official_url",
     "source_doc_ids",
     "cycle",
-    "status",
-    "last_verified",
-    "verified_by"
+    "status"
   ],
   "title": "ProgramCard",
   "type": "object"

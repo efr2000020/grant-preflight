@@ -1,0 +1,152 @@
+{
+  "program_id": "stipendium_hungaricum",
+  "name": "Stipendium Hungaricum",
+  "provider": "Tempus Public Foundation (Hungary)",
+  "host_countries": [
+    "HU"
+  ],
+  "levels": [
+    "bachelor",
+    "master",
+    "doctorate"
+  ],
+  "audience": "students",
+  "open_to_egyptians": true,
+  "official_url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+  "source_doc_ids": [
+    "STIP_HUNG_BA_MA_CALL_2027_28",
+    "STIP_HUNG_PHD_CALL_2027_28",
+    "STIP_HUNG_CHECKLIST_2027_28"
+  ],
+  "cycle": "2027-2028",
+  "status": "open",
+  "deadline": "2027-01-15",
+  "requirements": [
+    {
+      "requirement_id": "stipendium_hungaricum-egypt-sending-partner",
+      "text": "For full time programmes, students can apply from the following Sending Partners: Arab Republic of Egypt",
+      "category": "citizenship",
+      "applies_to_levels": [],
+      "check_kind": "human",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+        "page": 7,
+        "page_label": "p. 7",
+        "section": "2.1. Eligible Sending Partners"
+      }
+    },
+    {
+      "requirement_id": "stipendium_hungaricum-same-citizenship",
+      "text": "Applicants with citizenship different from the sending country/territory. For example, only Algerian citizens can apply through the Algerian Sending Partner,",
+      "context": "Applications will not be considered in the following cases:",
+      "category": "citizenship",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "required_citizenship",
+        "any_of": [
+          "EG"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+        "page": 8,
+        "page_label": "p. 8",
+        "section": "2.2. Non-eligibility"
+      }
+    },
+    {
+      "requirement_id": "stipendium_hungaricum-no-hungarian-citizenship",
+      "text": "Hungarian citizens (including those with dual citizenships), stateless persons, refugees, protected individuals, asylum-seekers, admitted individuals, or persons who have a long-term residence status",
+      "context": "Applications will not be considered in the following cases:",
+      "category": "citizenship",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "excluded_citizenship",
+        "countries": [
+          "HU"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+        "page": 8,
+        "page_label": "p. 8",
+        "section": "2.2. Non-eligibility"
+      }
+    },
+    {
+      "requirement_id": "stipendium_hungaricum-no-protected-status",
+      "text": "Hungarian citizens (including those with dual citizenships), stateless persons, refugees, protected individuals, asylum-seekers, admitted individuals, or persons who have a long-term residence status",
+      "context": "Applications will not be considered in the following cases:",
+      "category": "status",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "excluded_status",
+        "statuses": [
+          "refugee_or_protected",
+          "asylum_seeker",
+          "permanent_resident"
+        ],
+        "in_countries": [
+          "HU"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+        "page": 8,
+        "page_label": "p. 8",
+        "section": "2.2. Non-eligibility"
+      }
+    },
+    {
+      "requirement_id": "stipendium_hungaricum-min-age",
+      "text": "Applicants born after 31 August 2009 (= applicants under 18 years old as of 31 August 2027 except applicants applying for Dance study programmes,",
+      "context": "Applications will not be considered in the following cases:",
+      "category": "age",
+      "applies_to_levels": [
+        "bachelor",
+        "master"
+      ],
+      "check_kind": "code",
+      "rule": {
+        "kind": "age",
+        "as_of": "2027-08-31",
+        "min_age": 18,
+        "except_fields": [
+          "dance"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+        "page": 8,
+        "page_label": "p. 8",
+        "section": "2.2. Non-eligibility"
+      }
+    },
+    {
+      "requirement_id": "stipendium_hungaricum-phd-same-round",
+      "text": "Applicants applying for bachelor’s, master’s, one-tier master’s and non-degree programmes within the SH programme in the same application round,",
+      "context": "Applications will not be considered in the following cases:",
+      "category": "other",
+      "applies_to_levels": [
+        "doctorate"
+      ],
+      "check_kind": "human",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "STIP_HUNG_PHD_CALL_2027_28",
+        "page": 8,
+        "page_label": "p. 8",
+        "section": "2.2. Non-eligibility"
+      }
+    }
+  ],
+  "review_status": "draft"
+}

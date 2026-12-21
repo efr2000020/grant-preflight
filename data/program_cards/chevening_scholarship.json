@@ -1,0 +1,164 @@
+{
+  "program_id": "chevening_scholarship",
+  "name": "Chevening Scholarship",
+  "provider": "UK Foreign, Commonwealth and Development Office",
+  "host_countries": [
+    "GB"
+  ],
+  "levels": [
+    "master"
+  ],
+  "audience": "students",
+  "open_to_egyptians": true,
+  "official_url": "https://www.chevening.org/resource-hub/guidance/eligibility/",
+  "source_doc_ids": [
+    "CHEVENING_ELIGIBILITY_2026",
+    "CHEVENING_WORK_EXPERIENCE_2026",
+    "CHEVENING_SCHOLARSHIPS_2026"
+  ],
+  "cycle": "2027-2028",
+  "status": "closed",
+  "deadline": "2026-10-06",
+  "next_window_note": "Closed. The dates in these rules are for the 2027-2028 cycle (deadline 6 October 2026); the next cycle's dates will be later.",
+  "requirements": [
+    {
+      "requirement_id": "chevening_scholarship-eligible-country",
+      "text": "Be a citizen of a Chevening-eligible country or territory.",
+      "category": "citizenship",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "CHEVENING_ELIGIBILITY_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "You are not eligible for a Chevening Scholarship if you:"
+      }
+    },
+    {
+      "requirement_id": "chevening_scholarship-return-home",
+      "text": "Commit to returning to your home country (country of award) for at least two years after your scholarship ends.",
+      "category": "commitment",
+      "applies_to_levels": [],
+      "check_kind": "human",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "CHEVENING_ELIGIBILITY_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "You are not eligible for a Chevening Scholarship if you:"
+      }
+    },
+    {
+      "requirement_id": "chevening_scholarship-work-experience",
+      "text": "Have at least two years’ work experience, acquired after completing your undergraduate degree, equivalent to 2,800 hours.",
+      "category": "work_experience",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "work_experience_min",
+        "min_hours": 2800.0,
+        "as_of": "2026-10-06",
+        "after_first_degree": true
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "CHEVENING_ELIGIBILITY_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "You are not eligible for a Chevening Scholarship if you:"
+      }
+    },
+    {
+      "requirement_id": "chevening_scholarship-degree-two-years",
+      "text": "You must have finished your undergraduate studies at least two years before our application deadline, even if you have not yet received your certificate.",
+      "category": "degree_level",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "min_degree",
+        "level": "bachelor",
+        "completed_by": "2024-10-06"
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "CHEVENING_ELIGIBILITY_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "You are not eligible for a Chevening Scholarship if you:"
+      }
+    },
+    {
+      "requirement_id": "chevening_scholarship-three-courses",
+      "text": "Apply to three different and eligible UK university courses. You must have received an unconditional offer from at least one of these course choices by the deadline listed on the application timeline.",
+      "category": "documents",
+      "applies_to_levels": [],
+      "check_kind": "human",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "CHEVENING_ELIGIBILITY_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "You are not eligible for a Chevening Scholarship if you:"
+      }
+    },
+    {
+      "requirement_id": "chevening_scholarship-no-british-citizenship",
+      "text": "Hold British or dual British citizenship (unless you are a citizen of a British Overseas Territory or hold BN(O) and are applying from Hong Kong).",
+      "context": "You are not eligible for a Chevening Scholarship if you:",
+      "category": "citizenship",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "excluded_citizenship",
+        "countries": [
+          "GB"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "CHEVENING_ELIGIBILITY_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "You are not eligible for a Chevening Scholarship if you:"
+      }
+    },
+    {
+      "requirement_id": "chevening_scholarship-not-uk-resident",
+      "text": "Are resident in the UK at the time of application (excluding the British Overseas Territories).",
+      "context": "You are not eligible for a Chevening Scholarship if you:",
+      "category": "residence",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "excluded_residence",
+        "countries": [
+          "GB"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "CHEVENING_ELIGIBILITY_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "You are not eligible for a Chevening Scholarship if you:"
+      }
+    },
+    {
+      "requirement_id": "chevening_scholarship-no-previous-uk-scholarship",
+      "text": "Have previously studied in the UK on a UK government-funded scholarship",
+      "context": "You are not eligible for a Chevening Scholarship if you:",
+      "category": "other",
+      "applies_to_levels": [],
+      "check_kind": "human",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "CHEVENING_ELIGIBILITY_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "You are not eligible for a Chevening Scholarship if you:"
+      }
+    }
+  ],
+  "review_status": "draft"
+}

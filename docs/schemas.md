@@ -39,12 +39,13 @@ Bump `SCHEMA_VERSION` in `src/schemas/common.py` when a field changes.
 
 | `kind` | Checks | Example |
 |---|---|---|
-| `age` | Whole years on `as_of`, with optional min and max | Stipendium Hungaricum: at least 18 on 31 Aug 2027 |
+| `age` | Whole years on `as_of`, with optional min and max; `except_fields` lists fields the rule does not cover | Stipendium Hungaricum: at least 18 on 31 Aug 2027, except Dance |
 | `required_citizenship` | Holds one of the listed citizenships | MEXT via the Cairo embassy: `EG` |
 | `excluded_citizenship` | Holds none of them, even as a dual citizen | Fulbright: `US` |
 | `excluded_status` | Not refugee, asylum-seeker and so on, optionally only in some countries | Stipendium Hungaricum |
 | `residence` | Lives in one of the listed countries | Fulbright Egyptian Student Program: `EG` |
-| `min_degree` | Has completed (or will complete by a date) this level or higher | Master's programs: `bachelor` |
+| `excluded_residence` | Does not live in any listed country | Chevening: not resident in `GB` |
+| `min_degree` | Has completed this level or higher; with `completed_by`, an expected degree ending by then also counts | Chevening: bachelor's finished by 6 Oct 2024 |
 | `degree_recency` | Latest degree at a level is at most N years old on `as_of` | DAAD Master's: 6 years |
 | `min_grade` | Percentage or Egyptian classification at a level | MEXT research: 75% |
 | `language_min` | Any one listed test at or above its score | Fulbright: TOEFL iBT 80 or IELTS 6.5 |

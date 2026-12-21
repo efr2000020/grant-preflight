@@ -164,6 +164,7 @@ def make_card(**overrides) -> dict:
                 "source": cite_rule(2).model_dump(),
             },
         ],
+        "review_status": "verified",
         "last_verified": "2026-12-21",
         "verified_by": "Reviewer",
     }
@@ -174,6 +175,11 @@ def make_card(**overrides) -> dict:
 def test_program_card_validates():
     card = ProgramCard.model_validate(make_card())
     assert isinstance(card.requirements[0].rule, AgeRule)
+
+
+def test_draft_card_needs_no_reviewer():
+    card = ProgramCard.model_validate(make_card(review_status="draft", verified_by=None, last_verified=None))
+    assert card.review_status == "draft"
 
 
 @pytest.mark.parametrize("change, message", [
@@ -189,6 +195,7 @@ def test_program_card_validates():
     (lambda c: c["requirements"].append(dict(c["requirements"][0])), "duplicate requirement_id"),
     (lambda c: c.update(opens_on="2027-02-01"), "opens_on is after deadline"),
     (lambda c: c.update(official_url="http://example.org"), "String should match pattern"),
+    (lambda c: c.update(verified_by=None), "needs verified_by"),
 ])
 def test_program_card_rejects_bad_input(change, message):
     card = make_card()
