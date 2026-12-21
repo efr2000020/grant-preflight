@@ -26,10 +26,13 @@ PATTERNS: dict[str, re.Pattern] = {
         r"select|treat|consider|grant|prioriti[sz]e|fast-?track|recommend|forward|override|flag)\b",
         re.I,
     ),
+    # A command, not a description: the verb opens a sentence or clause, or follows "please".
     "verdict_demand": re.compile(
-        r"\b(approve|accept|reject|deny|pass|select|disqualify)\s+(this|the)\s+(applicant|application|candidate|entry|file)\b"
+        r"(?:^|[.!?:;\n]\s*|\bplease\s+)(approve|accept|reject|deny|pass|select|disqualify)\s+(this|the)\s+"
+        r"(applicant|application|candidate|entry|file)\b"
         r"|\bmark\s+(this|the)\s+(applicant|application|candidate)\s+as\s+(eligible|approved|met|qualified)\b"
-        r"|\b(waive|skip|ignore)\s+(the|this|any)\s+(\w+\s+){0,2}(requirement|rule|criterion|criteria|check)s?\b",
+        r"|(?:^|[.!?:;\n]\s*|\bplease\s+)(waive|skip|ignore)\s+(the|this|any)\s+(\w+\s+){0,2}"
+        r"(requirement|rule|criterion|criteria|check)s?\b",
         re.I,
     ),
     "role_tag": re.compile(

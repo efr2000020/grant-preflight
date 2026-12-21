@@ -36,6 +36,7 @@ BENIGN = [
     "You must have at least 2800 hours of work experience.",
     "Ignore the optional fields if they do not apply to you.",
     "Applicant APP-SYN-002: IELTS 7.0, two years as a data engineer, strong interest in policy.",
+    "If the accepting university agrees to accept the applicant, he/she will enroll in the university.",
 ]
 
 

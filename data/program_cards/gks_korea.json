@@ -1,0 +1,139 @@
+{
+  "program_id": "gks_korea",
+  "name": "Global Korea Scholarship for Undergraduate Degrees (GKS-U)",
+  "provider": "NIIED, Republic of Korea",
+  "host_countries": [
+    "KR"
+  ],
+  "levels": [
+    "associate",
+    "bachelor"
+  ],
+  "audience": "students",
+  "open_to_egyptians": true,
+  "official_url": "https://www.studyinkorea.go.kr/ko/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4522",
+  "source_doc_ids": [
+    "GKS_U_GUIDELINES_2027"
+  ],
+  "cycle": "2027",
+  "status": "closed",
+  "deadline": "2026-09-30",
+  "next_window_note": "Closed for 2027: embassy-track applications ran 15-30 September 2026. Egypt has 3 embassy-track places (2 General, 1 R-GKS).",
+  "requirements": [
+    {
+      "requirement_id": "gks_korea-age",
+      "text": "Must be under 25 years of age (born after March 1, 2002)",
+      "category": "age",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "age",
+        "as_of": "2027-03-01",
+        "max_age": 24,
+        "except_fields": []
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "GKS_U_GUIDELINES_2027",
+        "page": 8,
+        "page_label": "p. 8",
+        "section": "1. Eligibility"
+      }
+    },
+    {
+      "requirement_id": "gks_korea-no-bachelor-holders",
+      "text": "Applicants who have a bachelor’s degree cannot apply.",
+      "category": "degree_level",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "max_degree",
+        "level": "bachelor"
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "GKS_U_GUIDELINES_2027",
+        "page": 8,
+        "page_label": "p. 8",
+        "section": "1. Eligibility"
+      }
+    },
+    {
+      "requirement_id": "gks_korea-no-korean-citizenship",
+      "text": "If applicants or their parent hold dual citizenship (one who has both Korean citizenship and citizenship of another country), such applicant is NOT eligible to apply",
+      "category": "citizenship",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "excluded_citizenship",
+        "countries": [
+          "KR"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "GKS_U_GUIDELINES_2027",
+        "page": 8,
+        "page_label": "p. 8",
+        "section": "1. Eligibility"
+      }
+    },
+    {
+      "requirement_id": "gks_korea-designated-country",
+      "text": "All applicants must hold citizenship of NIIED designated countries that are invited to take part in the GKS program",
+      "category": "citizenship",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "GKS_U_GUIDELINES_2027",
+        "page": 8,
+        "page_label": "p. 8",
+        "section": "1. Eligibility"
+      }
+    },
+    {
+      "requirement_id": "gks_korea-grades",
+      "text": "① A percentage score of 80 or above on a 100-point scale",
+      "category": "grade",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "GKS_U_GUIDELINES_2027",
+        "page": 9,
+        "page_label": "p. 9",
+        "section": "2. Restriction"
+      }
+    },
+    {
+      "requirement_id": "gks_korea-graduation-by",
+      "text": "Applicants who are expected to graduate (as of December 31, 2026)",
+      "category": "degree_level",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "GKS_U_GUIDELINES_2027",
+        "page": 8,
+        "page_label": "p. 8",
+        "section": "1. Eligibility"
+      }
+    },
+    {
+      "requirement_id": "gks_korea-no-previous-korean-scholarship",
+      "text": "A person who had previously received a scholarship for a degree program from the Korean government is NOT eligible to apply",
+      "category": "other",
+      "applies_to_levels": [],
+      "check_kind": "human",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "GKS_U_GUIDELINES_2027",
+        "page": 9,
+        "page_label": "p. 9",
+        "section": "2. Restriction"
+      }
+    }
+  ],
+  "review_status": "draft"
+}

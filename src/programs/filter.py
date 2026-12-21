@@ -22,6 +22,7 @@ from src.schemas.programs import (
     ExcludedStatusRule,
     GradeRule,
     LanguageRule,
+    MaxDegreeRule,
     MinDegreeRule,
     ProgramCard,
     RequiredCitizenshipRule,
@@ -146,6 +147,23 @@ def _min_degree(p: ApplicantProfile, r: MinDegreeRule) -> Outcome:
     return "fail", f"A {r.level} degree (or higher) finished by {r.completed_by} is required; none is.", ["education"]
 
 
+def _max_degree(p: ApplicantProfile, r: MaxDegreeRule) -> Outcome:
+    held = [(i, d) for i, d in _at_or_above(r.level, p.education) if d.completed]
+    if held:
+        i, d = held[0]
+        return (
+            "fail",
+            f"Already holds a completed {d.level} degree; the call excludes {r.level} holders.",
+            [
+                f"education[{i}].level",
+                f"education[{i}].completed",
+            ],
+        )
+    if not p.education:
+        return "unknown", "No education is listed on the form.", ["education"]
+    return "pass", f"Holds no completed {r.level} degree (or higher).", ["education"]
+
+
 def _degree_recency(p: ApplicantProfile, r: DegreeRecencyRule) -> Outcome:
     at_level = [(i, d) for i, d in enumerate(p.education) if d.level == r.level and d.completed]
     if not at_level:
@@ -265,6 +283,7 @@ CHECKS = {
     "residence": _residence,
     "excluded_residence": _excluded_residence,
     "min_degree": _min_degree,
+    "max_degree": _max_degree,
     "degree_recency": _degree_recency,
     "min_grade": _min_grade,
     "language_min": _language,

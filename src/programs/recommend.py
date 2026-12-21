@@ -23,6 +23,9 @@ def window_of(card: ProgramCard, on: date) -> tuple[str, str | None]:
     if card.audience in NOT_FOR_APPLICANTS:
         return "not_for_students", f"This document is for {card.audience.replace('_', ' ')}."
     if card.status == "open":
+        if card.opens_on and card.opens_on > on:
+            close = f", closes {card.deadline}" if card.deadline else ""
+            return "closed_next_window", f"Opens {card.opens_on}{close}."
         if card.deadline and card.deadline < on:
             return "closed_next_window", card.next_window_note or f"The deadline ({card.deadline}) has passed."
         return "open", f"Open; deadline {card.deadline}." if card.deadline else "Open."

@@ -51,5 +51,5 @@ def test_code_rules_only_where_wording_is_absolute():
     # Hedged wording must stay with the model, never exclude in code.
     for _, req in REQUIREMENTS:
         if req.check_kind == "code":
-            hedged = ("as a rule", "normally", "should", "desirable")
+            hedged = ("as a rule", "normally", "should", "desirable", "in principle")
             assert not any(w in req.text.lower() for w in hedged), req.requirement_id

@@ -88,6 +88,13 @@ class MinDegreeRule(_Strict):
     completed_by: date | None = Field(None, description="Degree must be completed (or expected) by this date")
 
 
+class MaxDegreeRule(_Strict):
+    """Holding a completed degree at this level or higher excludes the applicant (e.g. GKS-U: no bachelor's holders)."""
+
+    kind: Literal["max_degree"] = "max_degree"
+    level: DegreeLevel
+
+
 class DegreeRecencyRule(_Strict):
     """The most recent degree at `level` was completed at most `max_years` before `as_of`."""
 
@@ -133,7 +140,8 @@ class WorkExperienceRule(_Strict):
 
 CodeRule = Annotated[
     Union[AgeRule, RequiredCitizenshipRule, ExcludedCitizenshipRule, ExcludedStatusRule, ResidenceRule,
-          ExcludedResidenceRule, MinDegreeRule, DegreeRecencyRule, GradeRule, LanguageRule, WorkExperienceRule],
+          ExcludedResidenceRule, MinDegreeRule, MaxDegreeRule, DegreeRecencyRule, GradeRule, LanguageRule,
+          WorkExperienceRule],
     Field(discriminator="kind"),
 ]
 

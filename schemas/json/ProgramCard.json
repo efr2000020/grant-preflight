@@ -398,6 +398,35 @@
       "title": "LanguageRule",
       "type": "object"
     },
+    "MaxDegreeRule": {
+      "additionalProperties": false,
+      "description": "Holding a completed degree at this level or higher excludes the applicant (e.g. GKS-U: no bachelor's holders).",
+      "properties": {
+        "kind": {
+          "const": "max_degree",
+          "default": "max_degree",
+          "title": "Kind",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "secondary",
+            "associate",
+            "bachelor",
+            "master",
+            "doctorate",
+            "postdoc"
+          ],
+          "title": "Level",
+          "type": "string"
+        }
+      },
+      "required": [
+        "level"
+      ],
+      "title": "MaxDegreeRule",
+      "type": "object"
+    },
     "MinDegreeRule": {
       "additionalProperties": false,
       "description": "A degree at this level or higher.\n\n`completed_by` None: the degree must already be completed on the submission date.\n`completed_by` a date: a completed degree, or one whose expected end_date is on or before that date.",
@@ -548,6 +577,7 @@
                   "excluded_residence": "#/$defs/ExcludedResidenceRule",
                   "excluded_status": "#/$defs/ExcludedStatusRule",
                   "language_min": "#/$defs/LanguageRule",
+                  "max_degree": "#/$defs/MaxDegreeRule",
                   "min_degree": "#/$defs/MinDegreeRule",
                   "min_grade": "#/$defs/GradeRule",
                   "required_citizenship": "#/$defs/RequiredCitizenshipRule",
@@ -577,6 +607,9 @@
                 },
                 {
                   "$ref": "#/$defs/MinDegreeRule"
+                },
+                {
+                  "$ref": "#/$defs/MaxDegreeRule"
                 },
                 {
                   "$ref": "#/$defs/DegreeRecencyRule"

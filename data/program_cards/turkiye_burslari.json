@@ -1,0 +1,191 @@
+{
+  "program_id": "turkiye_burslari",
+  "name": "Türkiye Scholarships (Türkiye Bursları)",
+  "provider": "YTB, Republic of Türkiye",
+  "host_countries": [
+    "TR"
+  ],
+  "levels": [
+    "associate",
+    "bachelor",
+    "master",
+    "doctorate"
+  ],
+  "audience": "students",
+  "open_to_egyptians": true,
+  "official_url": "https://turkiyeburslari.gov.tr/scholarshipsprograms",
+  "source_doc_ids": [
+    "TURKIYE_BURSLARI_CRITERIA_2026"
+  ],
+  "cycle": "2027",
+  "status": "open",
+  "opens_on": "2027-01-10",
+  "deadline": "2027-02-20",
+  "next_window_note": "The general application period runs from 10 January to 20 February each year (standing calendar).",
+  "requirements": [
+    {
+      "requirement_id": "turkiye_burslari-grade-undergraduate",
+      "text": "For associate and bachelor's degree candidates %70",
+      "category": "grade",
+      "applies_to_levels": [
+        "associate",
+        "bachelor"
+      ],
+      "check_kind": "code",
+      "rule": {
+        "kind": "min_grade",
+        "level": "secondary",
+        "min_percent": 70.0
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility"
+      }
+    },
+    {
+      "requirement_id": "turkiye_burslari-grade-master",
+      "text": "For graduate candidates: 75%",
+      "category": "grade",
+      "applies_to_levels": [
+        "master"
+      ],
+      "check_kind": "code",
+      "rule": {
+        "kind": "min_grade",
+        "level": "bachelor",
+        "min_percent": 75.0
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility"
+      }
+    },
+    {
+      "requirement_id": "turkiye_burslari-grade-doctorate",
+      "text": "For graduate candidates: 75%",
+      "category": "grade",
+      "applies_to_levels": [
+        "doctorate"
+      ],
+      "check_kind": "code",
+      "rule": {
+        "kind": "min_grade",
+        "level": "master",
+        "min_percent": 75.0
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility"
+      }
+    },
+    {
+      "requirement_id": "turkiye_burslari-grade-health-sciences",
+      "text": "For candidates of Health Sciences (Medicine, Dentistry and Pharmacy): 90%",
+      "category": "grade",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility"
+      }
+    },
+    {
+      "requirement_id": "turkiye_burslari-age-undergraduate",
+      "text": "For associate and bachelor's degree programmes: Under 21 years of age.",
+      "category": "age",
+      "applies_to_levels": [
+        "associate",
+        "bachelor"
+      ],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility"
+      }
+    },
+    {
+      "requirement_id": "turkiye_burslari-age-master",
+      "text": "For master’s programs: being under the age of 30",
+      "category": "age",
+      "applies_to_levels": [
+        "master"
+      ],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility"
+      }
+    },
+    {
+      "requirement_id": "turkiye_burslari-age-doctorate",
+      "text": "For PhD programs: being under the age of 35",
+      "category": "age",
+      "applies_to_levels": [
+        "doctorate"
+      ],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility"
+      }
+    },
+    {
+      "requirement_id": "turkiye_burslari-no-turkish-citizens",
+      "text": "Turkish citizens and individuals who have lost Turkish citizenship",
+      "context": "Ineligible Groups:",
+      "category": "citizenship",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "excluded_citizenship",
+        "countries": [
+          "TR"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility"
+      }
+    },
+    {
+      "requirement_id": "turkiye_burslari-not-enrolled-in-turkey",
+      "text": "Individuals who are currently enrolled in programs in Turkish universities at the level of education will apply.",
+      "context": "Ineligible Groups:",
+      "category": "other",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility"
+      }
+    }
+  ],
+  "review_status": "draft"
+}

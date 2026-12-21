@@ -46,6 +46,7 @@ Bump `SCHEMA_VERSION` in `src/schemas/common.py` when a field changes.
 | `residence` | Lives in one of the listed countries | Fulbright Egyptian Student Program: `EG` |
 | `excluded_residence` | Does not live in any listed country | Chevening: not resident in `GB` |
 | `min_degree` | Has completed this level or higher; with `completed_by`, an expected degree ending by then also counts | Chevening: bachelor's finished by 6 Oct 2024 |
+| `max_degree` | Holds no completed degree at this level or higher | GKS-U: no bachelor's holders |
 | `degree_recency` | Latest degree at a level is at most N years old on `as_of` | DAAD Master's: 6 years |
 | `min_grade` | Percentage or Egyptian classification at a level | MEXT research: 75% |
 | `language_min` | Any one listed test at or above its score | Fulbright: TOEFL iBT 80 or IELTS 6.5 |

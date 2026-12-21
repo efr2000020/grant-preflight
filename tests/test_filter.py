@@ -225,9 +225,34 @@ def test_recommend_lists_exclusions_and_handles_no_match():
     )
     result = recommend(p)
     assert "stipendium_hungaricum" in [e.program_id for e in result.excluded]
-    nobody = ApplicantProfile.model_validate({**BASE_RECO, "goal": {**BASE_RECO["goal"], "target_level": "associate"}})
+    associate = ApplicantProfile.model_validate(
+        {**BASE_RECO, "goal": {**BASE_RECO["goal"], "target_level": "associate"}}
+    )
+    gks = next(e for e in recommend(associate).excluded if e.program_id == "gks_korea")
+    assert gks.excluded_by == ["gks_korea-no-bachelor-holders"]  # already holds a bachelor's degree
+    nobody = ApplicantProfile.model_validate({**BASE_RECO, "goal": {**BASE_RECO["goal"], "target_level": "secondary"}})
     empty = recommend(nobody)
     assert empty.items == [] and empty.message
+
+
+def test_new_program_rules():
+    # MEXT research (Egypt embassy): under 35 on 1 April 2027, i.e. born on or after 2 April 1992.
+    def mext(born):
+        return profile(goal__target_program_id="mext_japan", personal__date_of_birth=born)
+
+    assert outcome(mext("1992-04-02"), "mext_japan", "research-age") == "pass"
+    assert outcome(mext("1992-04-01"), "mext_japan", "research-age") == "unknown"  # closed cycle: cannot exclude
+    # Fulbright master's: IELTS 7.0 passes; 6.0 fails; classification 'pass' fails the 'Good' minimum.
+    fb = profile(goal__target_program_id="fulbright_egypt_masters")
+    assert outcome(fb, "fulbright_egypt_masters", "english") == "pass"
+    low = profile(goal__target_program_id="fulbright_egypt_masters", language_tests__0__overall_score=6.0)
+    assert outcome(low, "fulbright_egypt_masters", "english") == "fail"
+    weak = profile(goal__target_program_id="fulbright_egypt_masters", education__0__egyptian_classification="pass")
+    assert outcome(weak, "fulbright_egypt_masters", "grade-good") == "fail"
+    # Türkiye: Turkish dual citizens are excluded; master's applicants need 75% in their bachelor's.
+    tr = profile(goal__target_program_id="turkiye_burslari", personal__citizenships=["EG", "TR"])
+    assert outcome(tr, "turkiye_burslari", "no-turkish-citizens") == "fail"
+    assert outcome(profile(goal__target_program_id="turkiye_burslari"), "turkiye_burslari", "grade-master") == "pass"
 
 
 def test_window_labels():
@@ -236,3 +261,6 @@ def test_window_labels():
     assert window_of(cards["stipendium_hungaricum"], date(2027, 2, 1))[0] == "closed_next_window"
     assert window_of(cards["chevening_scholarship"], today)[0] == "closed_next_window"
     assert window_of(cards["daad"], today)[0] == "varies"
+    upcoming = window_of(cards["turkiye_burslari"], today)
+    assert upcoming[0] == "closed_next_window" and "2027-01-10" in upcoming[1]
+    assert window_of(cards["turkiye_burslari"], date(2027, 1, 15))[0] == "open"
