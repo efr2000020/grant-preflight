@@ -1,0 +1,152 @@
+"""Retrievers over CorpusChunks: BM25, dense, hybrid (reciprocal rank fusion) and a reranking step.
+
+Every retriever returns `Hit`s (chunk + score, best first) and accepts the same metadata filter,
+so the agents can restrict a search to one program or document type. Dense embeddings and the
+cross-encoder are passed in as functions; the defaults load sentence-transformers models lazily,
+so BM25 and the tests run without downloading any model.
+"""
+
+import re
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
+
+import numpy as np
+from rank_bm25 import BM25Okapi
+
+from src.rag.chunking import index_text
+from src.schemas.documents import CorpusChunk
+
+DEFAULT_EMBED_MODEL = "BAAI/bge-small-en-v1.5"
+DEFAULT_RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+RRF_K = 60
+
+_TOKEN = re.compile(r"[a-z0-9]+(?:[.'’][a-z0-9]+)*")
+_STOP = frozenset(
+    "a an and are as at be by for from has have in is it its of on or that the their this to was were will with "
+    "you your must may can should not".split()
+) - {"not"}
+
+
+def tokenize(text: str) -> list[str]:
+    return [t for t in _TOKEN.findall(text.lower()) if t not in _STOP]
+
+
+@dataclass(frozen=True)
+class Hit:
+    chunk: CorpusChunk
+    score: float
+
+
+@dataclass
+class Filter:
+    """Metadata filter; empty fields match everything."""
+
+    program_ids: set[str] = field(default_factory=set)
+    doc_types: set[str] = field(default_factory=set)
+    exclude_doc_types: set[str] = field(default_factory=set)
+
+    def __call__(self, c: CorpusChunk) -> bool:
+        return (
+            (not self.program_ids or c.program_id in self.program_ids)
+            and (not self.doc_types or c.doc_type in self.doc_types)
+            and c.doc_type not in self.exclude_doc_types
+        )
+
+
+def _top(chunks: Sequence[CorpusChunk], scores: np.ndarray, k: int, flt: Filter | None) -> list[Hit]:
+    order = np.argsort(-scores, kind="stable")
+    hits = []
+    for i in order:
+        if flt is None or flt(chunks[i]):
+            hits.append(Hit(chunks[i], float(scores[i])))
+            if len(hits) == k:
+                break
+    return hits
+
+
+class BM25Retriever:
+    name = "bm25"
+
+    def __init__(self, chunks: Sequence[CorpusChunk]):
+        self.chunks = list(chunks)
+        self._bm25 = BM25Okapi([tokenize(index_text(c)) for c in self.chunks])
+
+    def search(self, query: str, k: int = 10, flt: Filter | None = None) -> list[Hit]:
+        return _top(self.chunks, np.asarray(self._bm25.get_scores(tokenize(query))), k, flt)
+
+
+def sentence_transformer_embedder(model_name: str = DEFAULT_EMBED_MODEL) -> Callable[[list[str]], np.ndarray]:
+    from sentence_transformers import SentenceTransformer  # loaded only when dense retrieval is used
+
+    model = SentenceTransformer(model_name)
+
+    def embed(texts: list[str]) -> np.ndarray:
+        return np.asarray(model.encode(texts, normalize_embeddings=True, show_progress_bar=False))
+
+    return embed
+
+
+class DenseRetriever:
+    name = "dense"
+
+    def __init__(self, chunks: Sequence[CorpusChunk], embed: Callable[[list[str]], np.ndarray] | None = None):
+        self.chunks = list(chunks)
+        self.embed = embed or sentence_transformer_embedder()
+        self._matrix = self._normalise(self.embed([index_text(c) for c in self.chunks]))
+
+    @staticmethod
+    def _normalise(m: np.ndarray) -> np.ndarray:
+        m = np.asarray(m, dtype=np.float32)
+        norms = np.linalg.norm(m, axis=-1, keepdims=True)
+        return m / np.where(norms == 0, 1, norms)
+
+    def search(self, query: str, k: int = 10, flt: Filter | None = None) -> list[Hit]:
+        q = self._normalise(self.embed([query]))[0]
+        return _top(self.chunks, self._matrix @ q, k, flt)
+
+
+class HybridRetriever:
+    """Reciprocal rank fusion of several retrievers: score = sum over retrievers of 1 / (RRF_K + rank)."""
+
+    name = "hybrid"
+
+    def __init__(self, retrievers: Sequence, depth: int = 50):
+        self.retrievers, self.depth = list(retrievers), depth
+
+    def search(self, query: str, k: int = 10, flt: Filter | None = None) -> list[Hit]:
+        fused: dict[str, float] = {}
+        by_id: dict[str, CorpusChunk] = {}
+        for r in self.retrievers:
+            for rank, hit in enumerate(r.search(query, self.depth, flt), 1):
+                fused[hit.chunk.chunk_id] = fused.get(hit.chunk.chunk_id, 0.0) + 1.0 / (RRF_K + rank)
+                by_id[hit.chunk.chunk_id] = hit.chunk
+        ranked = sorted(fused.items(), key=lambda kv: (-kv[1], kv[0]))[:k]
+        return [Hit(by_id[cid], score) for cid, score in ranked]
+
+
+def cross_encoder_scorer(model_name: str = DEFAULT_RERANK_MODEL) -> Callable[[str, list[str]], list[float]]:
+    from sentence_transformers import CrossEncoder
+
+    model = CrossEncoder(model_name)
+
+    def score(query: str, texts: list[str]) -> list[float]:
+        return [float(s) for s in model.predict([(query, t) for t in texts], show_progress_bar=False)]
+
+    return score
+
+
+class Reranked:
+    """Take `depth` candidates from a first-stage retriever and reorder them with a cross-encoder."""
+
+    def __init__(self, base, scorer: Callable[[str, list[str]], list[float]] | None = None, depth: int = 30):
+        self.base, self.depth = base, depth
+        self.scorer = scorer or cross_encoder_scorer()
+        self.name = f"{base.name}+rerank"
+
+    def search(self, query: str, k: int = 10, flt: Filter | None = None) -> list[Hit]:
+        candidates = self.base.search(query, self.depth, flt)
+        if not candidates:
+            return []
+        scores = self.scorer(query, [index_text(h.chunk) for h in candidates])
+        order = sorted(range(len(candidates)), key=lambda i: (-scores[i], i))[:k]
+        return [Hit(candidates[i].chunk, float(scores[i])) for i in order]

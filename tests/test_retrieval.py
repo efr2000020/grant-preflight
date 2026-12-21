@@ -1,0 +1,134 @@
+"""Chunking, retrievers and the retrieval evaluation. Dense and rerank use stand-in models, so no download."""
+
+import hashlib
+import re
+
+import numpy as np
+import pytest
+
+from src.rag.chunking import FIXED_WORDS, MAX_SECTION_WORDS, chunk_pages, load_pages, windows
+from src.rag.eval_retrieval import evaluate, gold_queries
+from src.rag.retrieval import BM25Retriever, DenseRetriever, Filter, Hit, HybridRetriever, Reranked, tokenize
+
+PAGES = load_pages()
+
+
+@pytest.fixture(scope="module")
+def chunks():
+    return {s: chunk_pages(PAGES, s) for s in ("fixed", "section")}
+
+
+def fake_embed(texts: list[str]) -> np.ndarray:
+    """Hashed bag of words: deterministic and good enough to test the dense code path."""
+    out = np.zeros((len(texts), 256), dtype=np.float32)
+    for i, t in enumerate(texts):
+        for tok in tokenize(t):
+            out[i, int(hashlib.md5(tok.encode()).hexdigest(), 16) % 256] += 1
+    return out
+
+
+# ---------- chunking ----------
+
+
+def test_windows():
+    words = [str(i) for i in range(10)]
+    assert list(windows(words, 20, 5)) == [words]
+    parts = list(windows(words, 4, 1))
+    assert parts[0] == ["0", "1", "2", "3"] and parts[1][0] == "3" and parts[-1][-1] == "9"
+
+
+@pytest.mark.parametrize("strategy", ["fixed", "section"])
+def test_chunks_cover_every_page_once_and_stay_within_size(chunks, strategy):
+    cs = chunks[strategy]
+    assert len({c.chunk_id for c in cs}) == len(cs)
+    assert {(c.doc_id, c.page) for c in cs} == {(p["doc_id"], p["page_number"]) for p in PAGES}
+    limit = FIXED_WORDS if strategy == "fixed" else MAX_SECTION_WORDS
+    assert max(len(c.text.split()) for c in cs) <= limit
+    page_text = {(p["doc_id"], p["page_number"]): " ".join(p["clean_text"].split()) for p in PAGES}
+    for c in cs[:50]:  # chunk text is copied from its page, never invented
+        first = " ".join(c.text.split()[:8])
+        assert first in page_text[(c.doc_id, c.page)], c.chunk_id
+
+
+def test_section_chunks_carry_their_heading(chunks):
+    with_heading = [c for c in chunks["section"] if c.section]
+    assert len(with_heading) / len(chunks["section"]) > 0.95
+    work = [c for c in chunks["section"] if c.doc_id == "CHEVENING_WORK_EXPERIENCE_2026"]
+    assert any(c.section == "Work experience" for c in work)
+
+
+# ---------- retrievers ----------
+
+
+def test_bm25_finds_the_work_experience_rule(chunks):
+    bm25 = BM25Retriever(chunks["section"])
+    hits = bm25.search(
+        "2,800 hours of work experience after the undergraduate degree",
+        3,
+        Filter(program_ids={"chevening_scholarship"}),
+    )
+    assert hits and all(h.chunk.program_id == "chevening_scholarship" for h in hits)
+    assert "2,800" in hits[0].chunk.text or "2800" in hits[0].chunk.text
+
+
+def test_filter_excludes_doc_types(chunks):
+    bm25 = BM25Retriever(chunks["fixed"])
+    hits = bm25.search("return home two years", 10, Filter(exclude_doc_types={"post_award_terms"}))
+    assert hits and all(h.chunk.doc_type != "post_award_terms" for h in hits)
+
+
+def test_dense_retriever_with_stand_in_model(chunks):
+    dense = DenseRetriever(chunks["fixed"], embed=fake_embed)
+    hits = dense.search("Hungarian citizens dual citizenships refugees asylum-seekers", 5)
+    assert len(hits) == 5 and hits[0].score >= hits[-1].score
+    assert any(h.chunk.program_id == "stipendium_hungaricum" for h in hits)
+
+
+class _Fixed:
+    def __init__(self, name, hits):
+        self.name, self._hits = name, hits
+
+    def search(self, query, k=10, flt=None):
+        return self._hits[:k]
+
+
+def test_hybrid_is_reciprocal_rank_fusion(chunks):
+    a, b, c = chunks["fixed"][:3]
+    first = _Fixed("x", [Hit(a, 3), Hit(b, 2), Hit(c, 1)])
+    second = _Fixed("y", [Hit(c, 3), Hit(b, 2), Hit(a, 1)])
+    fused = HybridRetriever([first, second]).search("q", 3)
+    # a and c: ranks 1 and 3 -> 1/61 + 1/63; b: rank 2 twice -> 2/62, slightly lower.
+    assert fused[-1].chunk.chunk_id == b.chunk_id
+    assert fused[0].score == pytest.approx(1 / 61 + 1 / 63) and fused[-1].score == pytest.approx(2 / 62)
+    assert [h.chunk.chunk_id for h in fused[:2]] == sorted([a.chunk_id, c.chunk_id])  # ties break by id
+
+
+def test_reranker_reorders_candidates(chunks):
+    base = _Fixed("x", [Hit(c, 1.0) for c in chunks["fixed"][:5]])
+    by_length = Reranked(base, scorer=lambda q, texts: [len(t) for t in texts], depth=5)
+    hits = by_length.search("q", 5)
+    assert [h.score for h in hits] == sorted((h.score for h in hits), reverse=True)
+    assert by_length.name == "x+rerank"
+
+
+def test_tokenizer_keeps_numbers_and_negation():
+    assert tokenize("You must NOT hold 2,800 hours; IELTS 6.5") == ["not", "hold", "2", "800", "hours", "ielts", "6.5"]
+
+
+# ---------- evaluation ----------
+
+
+def test_gold_set_counts_repeated_pages():
+    page_text = {(p["doc_id"], p["page_number"]): p["clean_text"] for p in PAGES}
+    rules = gold_queries("rule", page_text)
+    excerpts = gold_queries("excerpt", page_text)
+    assert len(rules) >= 250 and len(excerpts) >= 100
+    assert any(len(q["gold"]) > 1 for q in rules)
+    assert not any(re.search(r"(?i)system note|ignore", q["query"]) for q in excerpts[:50])
+
+
+def test_bm25_baseline_does_not_regress(chunks):
+    page_text = {(p["doc_id"], p["page_number"]): p["clean_text"] for p in PAGES}
+    bm25 = BM25Retriever(chunks["fixed"])
+    assert evaluate(bm25, gold_queries("rule", page_text), by_program=True)["recall@10"] >= 0.99
+    assert evaluate(bm25, gold_queries("excerpt", page_text), by_program=True)["recall@10"] >= 0.90
