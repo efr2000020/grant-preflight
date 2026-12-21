@@ -60,7 +60,7 @@ class RecommendationItem(_Strict):
     program_id: str
     rank: int = Field(..., ge=1)
     fit_score: float = Field(..., ge=0, le=1)
-    window: Literal["open", "closed_next_window", "rolling", "not_for_students"]
+    window: Literal["open", "varies", "rolling", "closed_next_window", "not_for_students"]
     window_note: str | None = None
     filter: FilterResult
     why: list[str] = Field(

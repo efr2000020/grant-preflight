@@ -11,7 +11,12 @@ from src.schemas.applicant import ApplicantProfile
 from src.schemas.evidence import CorpusCitation, FormCitation, check_citations
 from src.schemas.export import main as export_main
 from src.schemas.programs import AgeRule, ProgramCard
-from src.schemas.run import FilterResult, RecommendationItem, RecommendationResult, RuleCheck
+from src.schemas.run import (
+    FilterResult,
+    RecommendationItem,
+    RecommendationResult,
+    RuleCheck,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = sorted((REPO_ROOT / "data" / "samples" / "applicants").glob("*.json"))

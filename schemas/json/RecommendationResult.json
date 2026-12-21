@@ -136,8 +136,9 @@
         "window": {
           "enum": [
             "open",
-            "closed_next_window",
+            "varies",
             "rolling",
+            "closed_next_window",
             "not_for_students"
           ],
           "title": "Window",

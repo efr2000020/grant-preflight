@@ -17,7 +17,12 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from src.schemas.common import SCHEMA_VERSION, CountryCode, DegreeLevel, EgyptianClassification
+from src.schemas.common import (
+    SCHEMA_VERSION,
+    CountryCode,
+    DegreeLevel,
+    EgyptianClassification,
+)
 
 StatusAbroad = Literal["none", "temporary_visa", "permanent_resident", "refugee_or_protected", "asylum_seeker"]
 LanguageTestType = Literal[
