@@ -28,12 +28,7 @@
       "applies_to_levels": [
         "master"
       ],
-      "check_kind": "code",
-      "rule": {
-        "kind": "min_degree",
-        "level": "bachelor",
-        "completed_by": "2027-10-01"
-      },
+      "check_kind": "model",
       "source": {
         "kind": "corpus",
         "doc_id": "DAAD_MASTERS_ALL_2026",
