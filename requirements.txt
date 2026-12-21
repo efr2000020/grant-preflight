@@ -6,7 +6,8 @@ openai>=1.40,<4
 langgraph>=0.2,<2
 langchain-core>=0.2,<2
 pypdf>=4.2,<8
-pymupdf>=1.24,<3
+# PyMuPDF 2.x crashes in find_tables() on Chrome "Save as PDF" pages (checked 2026-12-21); 1.x rebuilds the corpus exactly.
+pymupdf>=1.24,<2
 rank-bm25>=0.2.2,<0.3
 sentence-transformers>=3.0,<7
 chromadb>=0.5,<2

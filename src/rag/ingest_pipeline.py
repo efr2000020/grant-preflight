@@ -216,8 +216,17 @@ def detect_repeated_margin_lines(doc: pymupdf.Document) -> set[str]:
     return {s for s, c in line_counts.items() if c >= threshold and s.lower() not in SKIP_EXACT_HEADERS}
 
 
+# Typographic ligatures, and bullets drawn from symbol fonts (Wingdings/Symbol private-use code points).
+LIGATURES = str.maketrans({"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl",
+                           "\ufb05": "st", "\ufb06": "st",
+                           "\uf09f": "•", "\uf0b7": "•", "\uf0a7": "•", "\uf076": "•", "\uf0d8": "•", "\uf0fc": "•",
+                           "\uf081": "①", "\uf082": "②", "\uf083": "③", "\uf09e": "·"})  # checked against GKS-U p. 15
+# Real long words in upper case; the glued-capitals check looks for words run together by extraction.
+LONG_CAPS_WORDS = {"QUALIFICATIONS", "RECOMMENDATION", "MONBUKAGAKUSHO", "INCOMPATIBILITY"}
+
+
 def clean_prose_text(text: str, repeated_lines: set[str] | None = None) -> str:
-    text = text.replace("\xa0", " ").replace("\u202f", " ")
+    text = text.replace("\xa0", " ").replace("\u202f", " ").translate(LIGATURES)
     # 1. Strip complete and page-split inline bracketed URLs BEFORE hyphen repair
     text = re.sub(r"\[\s*https?://[^\]]*\]", "", text, flags=re.DOTALL)
     text = re.sub(r"\[\s*https?://[^\]]*$", "", text, flags=re.DOTALL)
@@ -646,6 +655,7 @@ def _run_pipeline(fix: bool) -> bool:
             if n_toc and len(text) < TOC_MIN_KEEP_CHARS:
                 skipped_toc.append(f"{row['doc_id']} p{pno}")
                 continue
+            text = text.translate(LIGATURES)
             records.append({
                 "doc_id": row["doc_id"],
                 "program_id": row["program_id"],
@@ -678,7 +688,7 @@ def _run_pipeline(fix: bool) -> bool:
     bad_urls = sum(len(re.findall(r"\[\s*https?://", r["clean_text"])) for r in records)
     bad_hdrs = sum(len(re.findall(r"\d{1,2}/\d{1,2}/\d{2,4},\s*\d{1,2}:\d{2}", r["clean_text"])) for r in records)
     bad_hyph = sum(len(re.findall(r"[A-Za-z]-\n[a-z]", r["clean_text"])) for r in records)
-    glued_caps = sum(len(re.findall(r"[A-Z]{14,}", r["clean_text"])) for r in records)
+    glued_caps = sum(1 for r in records for w in re.findall(r"[A-Z]{14,}", r["clean_text"]) if w not in LONG_CAPS_WORDS)
     weird_glyphs = sum(len(re.findall(r"[\ue000-\uf8ff\ufffd]", r["clean_text"])) for r in records)
 
     hd_by_doc = Counter()
