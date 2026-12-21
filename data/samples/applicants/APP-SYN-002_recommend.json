@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "applicant_id": "APP-SYN-002",
+  "submitted_on": "2026-12-21",
+  "accepted_disclaimer": true,
+  "goal": {
+    "mode": "recommend",
+    "target_program_id": null,
+    "target_level": "master",
+    "target_fields": ["Computer science", "Data science"],
+    "target_start_year": 2027,
+    "preferred_countries": []
+  },
+  "personal": {
+    "date_of_birth": "2002-11-02",
+    "citizenships": ["EG"],
+    "country_of_residence": "EG",
+    "status_in_residence_country": "none"
+  },
+  "education": [
+    {
+      "level": "bachelor",
+      "field_of_study": "Computer Engineering",
+      "institution": "Synthetic Technical University",
+      "country": "EG",
+      "start_date": "2020-09-15",
+      "end_date": "2025-07-15",
+      "completed": true,
+      "gpa": 3.4,
+      "gpa_scale": 4.0,
+      "egyptian_classification": "very_good"
+    }
+  ],
+  "language_tests": [
+    {"test": "toefl_ibt", "overall_score": 92, "test_date": "2026-02-20"}
+  ],
+  "work_experience": [
+    {
+      "role": "Junior data engineer",
+      "organization": "Synthetic Fintech",
+      "sector": "industry",
+      "position_type": "full_time",
+      "start_date": "2025-09-01",
+      "end_date": null,
+      "hours_per_week": 40
+    }
+  ],
+  "projects": [
+    {"title": "Arabic receipt OCR", "year": 2025, "description": "Graduation project: OCR and field extraction for Arabic receipts."}
+  ],
+  "courses": [],
+  "certificates": [
+    {"title": "Cloud practitioner certificate", "issuer": "Cloud vendor", "year": 2026}
+  ],
+  "experience_summary": "One year building data pipelines after a computer engineering degree.",
+  "motivation_statement": "I want a master's in machine learning, then to return and build Arabic-language tools."
+}

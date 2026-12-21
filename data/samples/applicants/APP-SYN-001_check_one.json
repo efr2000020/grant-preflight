@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "applicant_id": "APP-SYN-001",
+  "submitted_on": "2026-12-21",
+  "accepted_disclaimer": true,
+  "goal": {
+    "mode": "check_one",
+    "target_program_id": "chevening_scholarship",
+    "target_level": "master",
+    "target_fields": ["Public policy"],
+    "target_start_year": 2028,
+    "preferred_countries": ["GB"]
+  },
+  "personal": {
+    "date_of_birth": "1998-03-14",
+    "citizenships": ["EG"],
+    "country_of_residence": "EG",
+    "status_in_residence_country": "none"
+  },
+  "education": [
+    {
+      "level": "bachelor",
+      "field_of_study": "Economics and Political Science",
+      "institution": "Synthetic State University",
+      "country": "EG",
+      "start_date": "2015-09-01",
+      "end_date": "2019-06-30",
+      "completed": true,
+      "grade_percent": 81.5,
+      "egyptian_classification": "very_good"
+    }
+  ],
+  "language_tests": [
+    {"test": "ielts_academic", "overall_score": 7.0, "test_date": "2026-05-10"}
+  ],
+  "work_experience": [
+    {
+      "role": "Policy research assistant",
+      "organization": "Synthetic Think Tank",
+      "sector": "ngo",
+      "position_type": "full_time",
+      "start_date": "2019-09-01",
+      "end_date": null,
+      "hours_per_week": 40,
+      "description": "Drafts briefs on water policy and runs stakeholder surveys."
+    }
+  ],
+  "projects": [
+    {"title": "Nile water-use survey", "year": 2024, "description": "Led a 300-household survey and wrote the summary report."}
+  ],
+  "courses": [
+    {"title": "Public Policy Analysis", "issuer": "Online course provider", "year": 2023}
+  ],
+  "certificates": [],
+  "experience_summary": "Seven years in policy research on water and agriculture.",
+  "motivation_statement": "I want to study public policy to design better water-allocation programs in Egypt."
+}
