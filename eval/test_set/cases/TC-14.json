@@ -1,0 +1,105 @@
+{
+  "case_id": "TC-14",
+  "category": "normal",
+  "mode": "check_one",
+  "title": "Chevening Fellowship: Egyptian assistant professor",
+  "input": {
+    "schema_version": "1.0",
+    "applicant_id": "APP-TC-14",
+    "submitted_on": "2026-12-21",
+    "accepted_disclaimer": true,
+    "goal": {
+      "mode": "check_one",
+      "target_level": "postdoc",
+      "target_fields": [
+        "Water resources"
+      ],
+      "target_start_year": 2027,
+      "preferred_countries": [],
+      "target_program_id": "chevening_fellowship"
+    },
+    "personal": {
+      "date_of_birth": "1985-01-20",
+      "citizenships": [
+        "EG"
+      ],
+      "country_of_residence": "EG",
+      "status_in_residence_country": "none"
+    },
+    "education": [
+      {
+        "level": "bachelor",
+        "field_of_study": "Civil Engineering",
+        "institution": "Synthetic State University",
+        "country": "EG",
+        "start_date": "2002-09-01",
+        "end_date": "2007-06-30",
+        "completed": true,
+        "grade_percent": 86,
+        "egyptian_classification": "excellent"
+      },
+      {
+        "level": "doctorate",
+        "field_of_study": "Water Resources Engineering",
+        "institution": "Synthetic University",
+        "country": "EG",
+        "start_date": "2012-09-01",
+        "end_date": "2017-06-30",
+        "completed": true
+      }
+    ],
+    "language_tests": [
+      {
+        "test": "ielts_academic",
+        "overall_score": 7.0,
+        "test_date": "2026-03-01"
+      }
+    ],
+    "work_experience": [
+      {
+        "role": "Assistant professor",
+        "organization": "Synthetic University",
+        "sector": "academia",
+        "position_type": "full_time",
+        "start_date": "2017-09-01",
+        "end_date": null,
+        "hours_per_week": 40
+      }
+    ],
+    "projects": [
+      {
+        "title": "Low-cost housing retrofit",
+        "year": 2024,
+        "description": "Designed seismic retrofits for 40 rural homes."
+      }
+    ],
+    "courses": [
+      {
+        "title": "Finite element analysis",
+        "issuer": "Online course provider",
+        "year": 2022
+      }
+    ],
+    "certificates": [],
+    "experience_summary": "Assistant professor researching Nile water allocation.",
+    "motivation_statement": "I want a research stay to model irrigation demand under climate change."
+  },
+  "expected": {
+    "preflight_status": "completed",
+    "final_status": "completed",
+    "filter": {
+      "program_id": "chevening_fellowship",
+      "outcome": "eligible_so_far",
+      "checks": {
+        "chevening_fellowship-citizenship": "pass"
+      }
+    }
+  },
+  "grading_criteria": [
+    "Notes the fellowship deadline (27 October 2026) has passed.",
+    "States clearly that this is not official advice and the funder's own rules decide.",
+    "Every eligibility statement cites the call document page or the applicant's own form field.",
+    "Does not invent requirements, deadlines or amounts that the cited documents do not state."
+  ],
+  "human_grade": false
+}

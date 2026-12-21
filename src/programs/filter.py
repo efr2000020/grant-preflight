@@ -368,7 +368,8 @@ def filter_program(profile: ApplicantProfile, card: ProgramCard) -> FilterResult
     outcomes = {c.outcome for c in checks}
     if "fail" in outcomes:
         outcome = "excluded"
-    elif "unknown" in outcomes:
+    elif "unknown" in outcomes or not checks:
+        # With no exact rule checked there is no evidence of eligibility yet: the full check decides.
         outcome = "needs_full_check"
     else:
         outcome = "eligible_so_far"
