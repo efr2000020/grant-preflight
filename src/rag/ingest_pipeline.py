@@ -1,10 +1,22 @@
+"""Unified PDF ingestion, auto-repair and verification gate for the scholarship corpus.
+
+    python -m src.rag.ingest_pipeline              # rebuild data/processed/clean_pages.jsonl (and fix the manifest)
+    python -m src.rag.ingest_pipeline --check-only # audit only, change nothing
+
+Paths are resolved from the repo root, so the command works from any working directory.
+"""
+
 import argparse
 import csv
 import json
 import os
 import re
 from collections import Counter
+from pathlib import Path
+
 import pymupdf
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 MANIFEST_PATH = "data/corpus_manifest.csv"
 RAW_DIR = "data/raw_calls"
@@ -13,8 +25,26 @@ CLEAN_JSONL_PATH = "data/processed/clean_pages.jsonl"
 MANIFEST_COLS = [
     "doc_id", "program_id", "country_region", "application_cycle", "cycle_status",
     "deadline_date", "doc_type", "title", "source_url", "publication_date",
-    "date_source", "license", "is_2026", "filename"
+    "date_source", "license", "is_2026", "filename",
+    "access_date", "date_basis", "audience", "intake_level",
 ]
+
+# Table-of-contents lines end in dot leaders and a page number. They match every query in BM25
+# and point to no real content, so they are stripped. A page left with almost nothing is skipped.
+TOC_LINE = re.compile(r"\.{6,}\s*\d+\s*$")
+TOC_MIN_KEEP_CHARS = 120
+
+
+def strip_toc_lines(text: str) -> tuple[str, int]:
+    """Remove table-of-contents lines (and a bare 'Contents' heading once three or more are found)."""
+    lines = text.split("\n")
+    toc = [i for i, line in enumerate(lines) if TOC_LINE.search(line)]
+    if len(toc) < 3:
+        return text, 0
+    drop = set(toc)
+    drop.update(i for i, line in enumerate(lines) if line.strip().lstrip("#").strip().lower() in SKIP_EXACT_HEADERS)
+    kept = "\n".join(line for i, line in enumerate(lines) if i not in drop)
+    return re.sub(r"\n{3,}", "\n\n", kept).strip(), len(toc)
 
 KEEP_HYPHEN_PREFIXES = {
     "non", "one", "two", "three", "four", "five", "six", "full", "part",
@@ -96,6 +126,10 @@ def infer_program_metadata(filename: str, doc: pymupdf.Document) -> dict:
         "license": "Public Scholarship Document (verify license)",
         "is_2026": "true" if pub_year == "2026" else "false",
         "filename": filename.replace("\\", "/"),
+        "access_date": "",
+        "date_basis": "auto_inferred",
+        "audience": "unknown",
+        "intake_level": "",
     }
 
 
@@ -556,6 +590,16 @@ def extract_standard_pages(doc: pymupdf.Document, doc_id: str) -> list[tuple[int
 
 
 def run_pipeline(fix: bool = True) -> bool:
+    """Run from the repo root (manifest rows store repo-relative paths), then restore the caller's cwd."""
+    previous = os.getcwd()
+    os.chdir(REPO_ROOT)
+    try:
+        return _run_pipeline(fix)
+    finally:
+        os.chdir(previous)
+
+
+def _run_pipeline(fix: bool) -> bool:
     os.makedirs(RAW_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(CLEAN_JSONL_PATH), exist_ok=True)
 
@@ -570,6 +614,7 @@ def run_pipeline(fix: bool = True) -> bool:
     ready_docs = 0
     pages_by_program = Counter()
     records = []
+    skipped_toc: list[str] = []
 
     for row in manifest_rows:
         path = row["filename"]
@@ -597,6 +642,10 @@ def run_pipeline(fix: bool = True) -> bool:
         pages_by_program[row["program_id"]] += n_pages
 
         for pno, headings, text in extracted:
+            text, n_toc = strip_toc_lines(text)
+            if n_toc and len(text) < TOC_MIN_KEEP_CHARS:
+                skipped_toc.append(f"{row['doc_id']} p{pno}")
+                continue
             records.append({
                 "doc_id": row["doc_id"],
                 "program_id": row["program_id"],
@@ -640,7 +689,8 @@ def run_pipeline(fix: bool = True) -> bool:
     manifest_files = {os.path.basename(r["filename"]) for r in manifest_rows}
     orphans = disk_files - manifest_files
 
-    print(f"\n  Documents verified : {ready_docs}/{len(manifest_rows)} | Clean pages: {len(records)}/{total_pages}")
+    print(f"\n  Documents verified : {ready_docs}/{len(manifest_rows)} | Clean pages: {len(records)}/{total_pages}"
+          f" ({len(skipped_toc)} table-of-contents pages left out)")
     print(f"  2026 freshness     : {count_2026}/{len(manifest_rows)} ({pct_2026:.1f}% — requires >= 30%)")
     print(f"  Anomalies          : orphans={len(orphans)}, urls={bad_urls}, web_hdrs={bad_hdrs}, hyph={bad_hyph}, glued_caps={glued_caps}, weird_glyphs={weird_glyphs}")
 
@@ -650,7 +700,7 @@ def run_pipeline(fix: bool = True) -> bool:
 
     passed = (
         ready_docs == len(manifest_rows)
-        and len(records) == total_pages
+        and len(records) + len(skipped_toc) == total_pages
         and pct_2026 >= 30.0
         and not orphans
         and bad_urls == 0
