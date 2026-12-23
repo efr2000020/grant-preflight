@@ -84,10 +84,19 @@ class BM25Retriever:
 
     def __init__(self, chunks: Sequence[CorpusChunk]):
         self.chunks = list(chunks)
-        self._bm25 = BM25Okapi([tokenize(index_text(c)) for c in self.chunks])
+        docs = [tokenize(index_text(c)) for c in self.chunks]
+        self._tokens = [set(d) for d in docs]
+        self._bm25 = BM25Okapi(docs)
 
     def search(self, query: str, k: int = 10, flt: Filter | None = None) -> list[Hit]:
-        return _top(self.chunks, np.asarray(self._bm25.get_scores(tokenize(query))), k, flt)
+        tokens = tokenize(query)
+        words = set(tokens)
+        # Only chunks that share a word with the query: the rest are noise in the fusion. (A score > 0 test would
+        # be wrong: BM25's IDF is 0 for a word in half the chunks, so a real match can score 0.)
+        shares = [bool(words & t) for t in self._tokens]
+        scores = np.asarray(self._bm25.get_scores(tokens), dtype=float) if words else np.zeros(len(self.chunks))
+        scores = np.where(shares, scores, -np.inf)
+        return [h for h in _top(self.chunks, scores, k, flt) if np.isfinite(h.score)]
 
 
 def default_embedders(model_name: str = DEFAULT_EMBED_MODEL):
