@@ -89,6 +89,7 @@ class RetrievalService:
         for f in findings:
             by_chunk.setdefault(f.source, []).append(f.kind)
         return [
-            Retrieved(chunk=c, citation=citation_for(c), score=h.score, flagged=sorted(set(by_chunk.get(c.chunk_id, []))))
+            Retrieved(chunk=c, citation=citation_for(c), score=h.score,
+                      flagged=sorted(set(by_chunk.get(c.chunk_id, []))))
             for c, h in zip(clean, hits, strict=True)
         ]
