@@ -57,14 +57,22 @@ class FilterResult(_Strict):
 
 
 class RecommendationItem(_Strict):
+    """One program still in play. Order comes from `group`, then `field_match`, then preferred countries;
+    programs equal on all three share a rank. No single score: every step of the order has a stated reason."""
+
     program_id: str
-    rank: int = Field(..., ge=1)
-    fit_score: float = Field(..., ge=0, le=1)
+    rank: int = Field(..., ge=1, description="Shared by programs that are equal on every ordering step")
+    group: Literal["open_now", "dates_vary", "next_window"]
+    field_match: Literal["match", "no_match", "neutral", "not_given"] = Field(
+        ..., description="neutral: the documents state no field list; not_given: the form has no target field")
     window: Literal["open", "varies", "rolling", "closed_next_window", "not_for_students"]
     window_note: str | None = None
     filter: FilterResult
+    rules_checked: int = Field(..., ge=0, description="Exact rules checked in code for this applicant's level")
+    rules_total: int = Field(..., ge=0, description="All rules for this level: exact, model and human")
     why: list[str] = Field(
-        default_factory=list, max_length=5, description="Short reasons for the fit, each cited in the report")
+        default_factory=list, max_length=5,
+        description="Short reasons, each ending with its source: (DOC, p. N), (program card) or (your form)")
     sources: list[CorpusCitation] = Field(default_factory=list)
 
     @model_validator(mode="after")
@@ -86,9 +94,11 @@ class RecommendationResult(_Strict):
 
     @model_validator(mode="after")
     def _ranks(self):
-        ranks = [i.rank for i in self.items]
-        if ranks != list(range(1, len(ranks) + 1)):
-            raise ValueError("items must be ranked 1..n in order")
+        # Competition ranking: 1, 1, 3, ... (a tie shares the rank; the next rank skips the tied places).
+        for n, item in enumerate(self.items):
+            expected = 1 if n == 0 else (self.items[n - 1].rank if item.rank == self.items[n - 1].rank else n + 1)
+            if item.rank != expected:
+                raise ValueError("items must be in rank order, ties sharing a rank (1, 1, 3, ...)")
         if any(f.outcome != "excluded" for f in self.excluded):
             raise ValueError("'excluded' may only hold excluded filter results")
         return self

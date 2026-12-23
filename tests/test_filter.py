@@ -211,12 +211,14 @@ def test_failures_cite_rule_and_form():
 def test_recommend_sample():
     result = recommend(ApplicantProfile.model_validate(BASE_RECO))
     ids = [i.program_id for i in result.items]
-    assert ids[0] == "stipendium_hungaricum"
+    # Both open; Eiffel lists its fields and Computer science fits "Mathematics and Digital Technology".
+    assert ids[:2] == ["france_eiffel", "stipendium_hungaricum"]
     assert "chevening_scholarship" in ids  # closed cycle: never excluded on dates
     assert not {"fulbright_egypt", "chevening_fellowship"} & set(ids)  # no master's level
     assert result.status == "completed" and result.excluded == []
-    eiffel = next(i for i in result.items if i.program_id == "france_eiffel")
-    assert "no exact rules" in eiffel.why[0]
+    eiffel = result.items[0]
+    assert eiffel.field_match == "match" and eiffel.rules_checked == 0
+    assert "Mathematics and Digital Technology" in eiffel.why[1]
 
 
 def test_recommend_lists_exclusions_and_handles_no_match():

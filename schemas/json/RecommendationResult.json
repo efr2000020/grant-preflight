@@ -117,21 +117,37 @@
     },
     "RecommendationItem": {
       "additionalProperties": false,
+      "description": "One program still in play. Order comes from `group`, then `field_match`, then preferred countries;\nprograms equal on all three share a rank. No single score: every step of the order has a stated reason.",
       "properties": {
         "program_id": {
           "title": "Program Id",
           "type": "string"
         },
         "rank": {
+          "description": "Shared by programs that are equal on every ordering step",
           "minimum": 1,
           "title": "Rank",
           "type": "integer"
         },
-        "fit_score": {
-          "maximum": 1,
-          "minimum": 0,
-          "title": "Fit Score",
-          "type": "number"
+        "group": {
+          "enum": [
+            "open_now",
+            "dates_vary",
+            "next_window"
+          ],
+          "title": "Group",
+          "type": "string"
+        },
+        "field_match": {
+          "description": "neutral: the documents state no field list; not_given: the form has no target field",
+          "enum": [
+            "match",
+            "no_match",
+            "neutral",
+            "not_given"
+          ],
+          "title": "Field Match",
+          "type": "string"
         },
         "window": {
           "enum": [
@@ -159,8 +175,20 @@
         "filter": {
           "$ref": "#/$defs/FilterResult"
         },
+        "rules_checked": {
+          "description": "Exact rules checked in code for this applicant's level",
+          "minimum": 0,
+          "title": "Rules Checked",
+          "type": "integer"
+        },
+        "rules_total": {
+          "description": "All rules for this level: exact, model and human",
+          "minimum": 0,
+          "title": "Rules Total",
+          "type": "integer"
+        },
         "why": {
-          "description": "Short reasons for the fit, each cited in the report",
+          "description": "Short reasons, each ending with its source: (DOC, p. N), (program card) or (your form)",
           "items": {
             "type": "string"
           },
@@ -179,9 +207,12 @@
       "required": [
         "program_id",
         "rank",
-        "fit_score",
+        "group",
+        "field_match",
         "window",
-        "filter"
+        "filter",
+        "rules_checked",
+        "rules_total"
       ],
       "title": "RecommendationItem",
       "type": "object"

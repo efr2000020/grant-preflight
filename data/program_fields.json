@@ -1,0 +1,177 @@
+{
+  "about": "Fields of study per program, quoted from the corpus. Field data never excludes a program; it only orders programs inside a group and adds a cited reason. match_terms are the team's reading of each area (lower-case words matched whole in the applicant's target fields) and need review.",
+  "review_status": "draft",
+  "programs": {
+    "france_eiffel": {
+      "status": "listed",
+      "doc_id": "FRANCE_EIFFEL_2027",
+      "page": 2,
+      "quote": "Seven thematic areas are eligible, in the field of technical and exact sciences:",
+      "areas": [
+        {
+          "name": "Biology and Health",
+          "match_terms": [
+            "biology",
+            "health",
+            "medicine",
+            "medical",
+            "pharmacy",
+            "dentistry",
+            "nursing",
+            "biotechnology",
+            "biomedical",
+            "life sciences"
+          ]
+        },
+        {
+          "name": "Ecological Transition",
+          "match_terms": [
+            "ecology",
+            "ecological",
+            "environment",
+            "environmental",
+            "climate",
+            "sustainability",
+            "energy",
+            "renewable"
+          ]
+        },
+        {
+          "name": "Mathematics and Digital Technology",
+          "match_terms": [
+            "mathematics",
+            "statistics",
+            "computer science",
+            "computing",
+            "data science",
+            "artificial intelligence",
+            "machine learning",
+            "informatics",
+            "software",
+            "digital"
+          ]
+        },
+        {
+          "name": "Engineering Sciences",
+          "match_terms": [
+            "engineering"
+          ]
+        },
+        {
+          "name": "French History, Language, and Civilization",
+          "match_terms": [
+            "french",
+            "history",
+            "linguistics"
+          ]
+        },
+        {
+          "name": "Law and Political Science",
+          "match_terms": [
+            "law",
+            "legal",
+            "political science",
+            "politics",
+            "international relations"
+          ]
+        },
+        {
+          "name": "Economics and Management",
+          "match_terms": [
+            "economics",
+            "management",
+            "business",
+            "finance",
+            "accounting",
+            "marketing"
+          ]
+        }
+      ],
+      "page_label": "p. 2"
+    },
+    "daad": {
+      "status": "all_fields_except",
+      "doc_id": "DAAD_MASTERS_ALL_2026",
+      "page": 1,
+      "quote": "For applicants from artistic disciplines and the field of architecture (including Urban",
+      "note": "The page title is 'Master Studies for All Academic Disciplines'; artistic disciplines and architecture are sent to other DAAD programmes.",
+      "areas": [
+        {
+          "name": "Artistic disciplines and architecture (other DAAD programmes)",
+          "match_terms": [
+            "architecture",
+            "urban design",
+            "fine art",
+            "fine arts",
+            "film",
+            "performing art",
+            "performing arts",
+            "music"
+          ]
+        }
+      ],
+      "page_label": "p. 1"
+    },
+    "fulbright_egypt": {
+      "status": "all_fields",
+      "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+      "page": 1,
+      "quote": "ALL FIELDS ARE ELIGIBLE.",
+      "page_label": "p. 1"
+    },
+    "fulbright_egypt_masters": {
+      "status": "all_fields",
+      "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+      "page": 1,
+      "quote": "All fields are eligible.",
+      "page_label": "p. 1"
+    },
+    "erasmus_mundus": {
+      "status": "all_fields",
+      "doc_id": "ERASMUS_MUNDUS_2027",
+      "page": 5,
+      "quote": "There is no limitation in terms of disciplines.",
+      "note": "Said of the joint master programmes as a whole; each programme has its own subject.",
+      "page_label": "p. 294"
+    },
+    "gks_korea": {
+      "status": "all_fields",
+      "doc_id": "GKS_U_GUIDELINES_2027",
+      "page": 6,
+      "quote": "All fields of study offered by GKS participating universities",
+      "page_label": "p. 6"
+    },
+    "stipendium_hungaricum": {
+      "status": "listed_elsewhere",
+      "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+      "page": 10,
+      "quote": "Applicants are eligible to apply only for those scholarship types and study fields that are determined in the educational cooperation programmes in effect between Hungary and the specific Sending Partner.",
+      "note": "Egypt's list of fields is on an external page, not in the corpus. STEM+ fields get priority in allocation (p. 21); that is not an eligibility rule.",
+      "page_label": "p. 10"
+    },
+    "invest_your_talent_italy": {
+      "status": "listed_elsewhere",
+      "doc_id": "IYT_CALL_2026_27",
+      "page": 3,
+      "quote": "included in the IYT program, are eligible for scholarships.",
+      "note": "Only the courses in the programme's course list are eligible; the list is on the programme website, not in the corpus.",
+      "page_label": "p. 3"
+    },
+    "mext_japan": {
+      "status": "not_stated",
+      "note": "Each MEXT track sets fields differently (research: the field you majored in or a related one; undergraduate and college of technology: chosen from tables). No program-wide list."
+    },
+    "chevening_scholarship": {
+      "status": "not_stated",
+      "note": "The eligibility pages in the corpus state no field restriction."
+    },
+    "chevening_fellowship": {
+      "status": "not_stated",
+      "note": "A single fellowship on the British Library's Coptic collections; its subject is set by the fellowship, not a field list."
+    },
+    "turkiye_burslari": {
+      "status": "not_stated",
+      "note": "The criteria page states no field restriction (Health Sciences only changes the grade minimum)."
+    }
+  }
+}

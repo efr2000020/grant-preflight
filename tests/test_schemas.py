@@ -237,14 +237,23 @@ def test_filter_outcomes_must_match_checks():
 
 def test_recommendations():
     passed = FilterResult(program_id="a", outcome="eligible_so_far")
-    item = RecommendationItem(program_id="a", rank=1, fit_score=0.8, window="open", filter=passed)
+    common = {"group": "open_now", "field_match": "neutral", "window": "open", "rules_checked": 0, "rules_total": 1}
+    item = RecommendationItem(program_id="a", rank=1, filter=passed, **common)
     excluded = FilterResult(program_id="b", outcome="excluded", checks=[failed_check()])
     result = RecommendationResult(applicant_id="APP-SYN-002", items=[item], excluded=[excluded], status="completed")
     assert result.items[0].program_id == "a"
     with pytest.raises(ValidationError, match="cannot be recommended"):
-        RecommendationItem(program_id="b", rank=1, fit_score=0.5, window="open", filter=excluded)
-    with pytest.raises(ValidationError, match="ranked 1..n"):
+        RecommendationItem(program_id="b", rank=1, filter=excluded, **common)
+    with pytest.raises(ValidationError, match="rank order"):
         RecommendationResult(applicant_id="x", items=[item.model_copy(update={"rank": 2})], status="completed")
+    tie = item.model_copy(update={"program_id": "c", "filter": passed.model_copy(update={"program_id": "c"})})
+    third = item.model_copy(update={"program_id": "d", "filter": passed.model_copy(update={"program_id": "d"})})
+    ok = RecommendationResult(applicant_id="x", status="completed",
+                              items=[item, tie, third.model_copy(update={"rank": 3})])
+    assert [i.rank for i in ok.items] == [1, 1, 3]
+    with pytest.raises(ValidationError, match="rank order"):
+        RecommendationResult(applicant_id="x", status="completed",
+                             items=[item, tie, third.model_copy(update={"rank": 2})])
     with pytest.raises(ValidationError, match="only hold excluded"):
         RecommendationResult(applicant_id="x", excluded=[passed], status="completed")
     empty = RecommendationResult(applicant_id="x", status="completed",
