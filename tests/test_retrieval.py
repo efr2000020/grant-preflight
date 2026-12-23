@@ -165,3 +165,63 @@ def test_eval_output_path_outside_repo_is_printable(tmp_path):
 
     assert display_path(REPO_ROOT / "eval" / "results" / "x.json") == "eval/results/x.json"
     assert display_path(tmp_path / "x.json") == (tmp_path / "x.json").as_posix()
+
+
+# ---------- retrieval measured on all 12 programs (Task 4) ----------
+
+
+def _page_text():
+    from src.rag.chunking import load_pages
+
+    return {(p["doc_id"], p["page_number"]): p["clean_text"] for p in load_pages()}
+
+
+def test_card_query_set_covers_every_program_and_rule():
+    from src.programs.cards import load_cards
+    from src.rag.eval_retrieval import gold_queries
+
+    qs = gold_queries("card", _page_text())
+    cards = load_cards()
+    assert len(qs) == sum(len(c.requirements) for c in cards.values())
+    assert {q["program_id"] for q in qs} == set(cards)
+    for q in qs:
+        assert q["gold"], q["query"][:60]
+
+
+def test_new_program_questions_target_real_rules_of_the_new_programs():
+    from src.programs.cards import load_cards
+    from src.rag.eval_retrieval import gold_queries
+
+    reqs = {r.requirement_id: (pid, r) for pid, c in load_cards().items() for r in c.requirements}
+    qs = gold_queries("new_programs", _page_text())
+    new = {"mext_japan", "gks_korea", "fulbright_egypt_masters", "turkiye_burslari", "invest_your_talent_italy"}
+    assert {q["program_id"] for q in qs} == new and len(qs) == 15
+    for q in qs:
+        pid, r = reqs[q["requirement_id"]]
+        assert pid == q["program_id"] and [r.source.doc_id, r.source.page] in [list(g) for g in q["gold"]]
+
+
+def test_evaluation_reports_recall_per_program():
+    from src.rag.chunking import chunk_pages, load_pages
+    from src.rag.eval_retrieval import evaluate, gold_queries
+
+    qs = gold_queries("card", _page_text())
+    m = evaluate(BM25Retriever(chunk_pages(load_pages(), "section")), qs, by_program=True)
+    assert set(m["per_program"]) == {q["program_id"] for q in qs}
+    assert sum(v["n"] for v in m["per_program"].values()) == m["n"]
+
+
+@pytest.mark.slow
+def test_every_program_is_found_with_the_chosen_setup():
+    # Floors from the 23 Dec measurement: filtered search finds every card rule; unfiltered hybrid + rerank
+    # finds at least 85% of each program's rules (small programs are the weakest).
+    pytest.importorskip("fastembed")
+    from src.rag.eval_retrieval import evaluate, gold_queries
+    from src.rag.service import RetrievalService
+
+    service = RetrievalService.load()
+    qs = gold_queries("card", _page_text())
+    filtered = evaluate(service._retriever, qs, by_program=True)
+    unfiltered = evaluate(service._retriever, qs, by_program=False)
+    assert all(v["recall@10"] == 1.0 for v in filtered["per_program"].values()), filtered["per_program"]
+    assert all(v["recall@10"] >= 0.85 for v in unfiltered["per_program"].values()), unfiltered["per_program"]

@@ -5,6 +5,12 @@ page it was copied from. Two query sets come out of that:
 - "excerpt": one applicant excerpt per rule (labelled 'met', no injection text). This is the realistic
   task: find the rule an applicant's facts are about, worded the way an applicant writes.
 - "rule": the rule's own text. A sanity check; any retriever should score near 100%.
+These two cover only the 7 programs in the fine-tune data. Two more sets cover all 12 programs:
+- "card": every program-card requirement, searched as context + text (exactly how the rule evidence is
+  looked up, src/rag/index.py). Gold: the requirement's own page plus pages holding the same words.
+- "new_programs": 15 hand-written applicant questions, 3 for each program added on 21 Dec 2026
+  (eval/retrieval/new_program_queries.jsonl), each aimed at one card requirement.
+Every result also reports recall@10 per program, so a program that retrieval serves badly is visible.
 
 A hit is any retrieved chunk on a gold page: the page the rule was copied from, plus any other page
 that contains the same rule word for word (66 of the 281 rules repeat across the Stipendium
@@ -26,6 +32,7 @@ from src.rag.retrieval import BM25Retriever, DenseRetriever, Filter, HybridRetri
 REPO_ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES = REPO_ROOT / "data" / "finetune" / "generated" / "examples_verified.jsonl"
 RULES = REPO_ROOT / "data" / "finetune" / "generated" / "rules.jsonl"
+NEW_PROGRAM_QUERIES = REPO_ROOT / "eval" / "retrieval" / "new_program_queries.jsonl"
 KS = (1, 3, 5, 10)
 
 
@@ -47,6 +54,8 @@ def gold_queries(kind: str, pages: dict[tuple[str, int], str]) -> list[dict]:
         needle = _norm(r["rule_text"])
         return sorted({(r["doc_id"], r["page"])} | {k for k, t in normed.items() if needle in t})
 
+    if kind in ("card", "new_programs"):
+        return _card_queries(kind, normed)
     out, seen = [], set()
     if kind == "rule":
         for r in rules.values():
@@ -64,8 +73,29 @@ def gold_queries(kind: str, pages: dict[tuple[str, int], str]) -> list[dict]:
     return out
 
 
+def _card_queries(kind: str, normed: dict[tuple[str, int], str]) -> list[dict]:
+    from src.programs.cards import load_cards
+    from src.rag.index import rule_query
+
+    reqs = {r.requirement_id: (pid, r) for pid, c in load_cards().items() for r in c.requirements}
+
+    def gold(r) -> list[tuple[str, int]]:
+        needle = _norm(r.text)
+        return sorted({(r.source.doc_id, r.source.page)} | {k for k, t in normed.items() if needle in t})
+
+    if kind == "card":
+        return [{"query": rule_query(r), "gold": gold(r), "program_id": pid, "requirement_id": rid}
+                for rid, (pid, r) in reqs.items()]
+    out = []
+    for q in _jsonl(NEW_PROGRAM_QUERIES):
+        pid, r = reqs[q["requirement_id"]]
+        out.append({"query": q["query"], "gold": gold(r), "program_id": pid, "requirement_id": q["requirement_id"]})
+    return out
+
+
 def evaluate(retriever, queries: list[dict], by_program: bool) -> dict:
     recall, rr = Counter(), 0.0
+    per_program: dict[str, list[int]] = {}
     for q in queries:
         flt = Filter(program_ids={q["program_id"]}) if by_program else None
         hits = retriever.search(q["query"], max(KS), flt)
@@ -75,8 +105,10 @@ def evaluate(retriever, queries: list[dict], by_program: bool) -> dict:
             rr += 1 / ranks[0]
             for k in KS:
                 recall[k] += ranks[0] <= k
+        per_program.setdefault(q["program_id"], []).append(int(bool(ranks)))
     n = len(queries)
-    return {"n": n, **{f"recall@{k}": recall[k] / n for k in KS}, "mrr@10": rr / n}
+    return {"n": n, **{f"recall@{k}": recall[k] / n for k in KS}, "mrr@10": rr / n,
+            "per_program": {p: {"n": len(v), "recall@10": sum(v) / len(v)} for p, v in sorted(per_program.items())}}
 
 
 def _scorer(cache: dict):
@@ -91,11 +123,16 @@ def build(name: str, chunks, cache: dict):
     if name == "bm25":
         return BM25Retriever(chunks)
     if name == "dense":
-        if "embedders" not in cache:
-            from src.rag.retrieval import default_embedders
+        # Saved vectors (src/rag/index.py) instead of re-embedding every chunk on every run.
+        from src.rag.index import load_index
+        from src.rag.retrieval import default_embedders
 
-            cache["embedders"] = default_embedders()
-        return DenseRetriever(chunks, *cache["embedders"])
+        index = load_index(cache["strategy"])
+        if [c.chunk_id for c in index.chunks] != [c.chunk_id for c in chunks]:
+            raise RuntimeError("saved index does not match the chunks; run python -m src.rag.index --build")
+        if "embed_query" not in cache:
+            cache["embed_query"] = default_embedders()[1]
+        return DenseRetriever(chunks, None, cache["embed_query"], vectors=index.vectors)
     if name == "hybrid":
         return HybridRetriever([build("bm25", chunks, cache), build("dense", chunks, cache)])
     if name == "hybrid+rerank":
@@ -117,7 +154,8 @@ def main(argv: list[str] | None = None) -> None:
         "--retrievers", nargs="+", default=["bm25"], choices=["bm25", "dense", "hybrid", "bm25+rerank", "hybrid+rerank"]
     )
     ap.add_argument("--out", type=Path, default=REPO_ROOT / "eval" / "results" / "retrieval_eval.json")
-    ap.add_argument("--query-sets", nargs="+", default=["excerpt", "rule"], choices=["excerpt", "rule"])
+    ap.add_argument("--query-sets", nargs="+", default=["excerpt", "rule"],
+                    choices=["excerpt", "rule", "card", "new_programs"])
     ap.add_argument("--rerank-depth", type=int, default=20, help="candidates the cross-encoder rescores per query")
     args = ap.parse_args(argv)
     args.out = args.out.resolve()
@@ -128,7 +166,7 @@ def main(argv: list[str] | None = None) -> None:
     rows = []
     for strategy in STRATEGIES:
         chunks = chunk_pages(pages, strategy)
-        cache: dict = {"rerank_depth": args.rerank_depth}
+        cache: dict = {"rerank_depth": args.rerank_depth, "strategy": strategy}
         for name in args.retrievers:
             retriever = build(name, chunks, cache)
             for kind, queries in query_sets.items():

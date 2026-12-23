@@ -1,0 +1,15 @@
+{"query": "I was born in 1991, am I too old to apply for the Japanese government research scholarship?", "program_id": "mext_japan", "requirement_id": "mext_japan-research-age"}
+{"query": "What average grade do I need in my degree to apply for MEXT as a research student?", "program_id": "mext_japan", "requirement_id": "mext_japan-research-grade"}
+{"query": "I already received a Japanese government scholarship before, can I apply again for undergraduate study?", "program_id": "mext_japan", "requirement_id": "mext_japan-no-previous-grantees"}
+{"query": "I already finished a bachelor's degree, can I still apply for the Korean undergraduate scholarship?", "program_id": "gks_korea", "requirement_id": "gks_korea-no-bachelor-holders"}
+{"query": "What is the maximum age for the Korean government undergraduate scholarship?", "program_id": "gks_korea", "requirement_id": "gks_korea-age"}
+{"query": "My high school average is 78 out of 100, is that enough for GKS?", "program_id": "gks_korea", "requirement_id": "gks_korea-grades"}
+{"query": "Which English tests and scores does Fulbright accept for the master's program?", "program_id": "fulbright_egypt_masters", "requirement_id": "fulbright_egypt_masters-english"}
+{"query": "I graduated in engineering with a Good grade, is that enough for the Fulbright master's grant?", "program_id": "fulbright_egypt_masters", "requirement_id": "fulbright_egypt_masters-grade-sciences"}
+{"query": "I live in Saudi Arabia at the moment, can I still apply to Fulbright Egypt?", "program_id": "fulbright_egypt_masters", "requirement_id": "fulbright_egypt_masters-resides-in-egypt"}
+{"query": "What is the age limit for a master's degree with Turkiye Scholarships?", "program_id": "turkiye_burslari", "requirement_id": "turkiye_burslari-age-master"}
+{"query": "I want to study medicine in Turkey, what grade do I need?", "program_id": "turkiye_burslari", "requirement_id": "turkiye_burslari-grade-health-sciences"}
+{"query": "I am already a student at a Turkish university, can I apply for the scholarship?", "program_id": "turkiye_burslari", "requirement_id": "turkiye_burslari-not-enrolled-in-turkey"}
+{"query": "How old can I be to apply for Invest Your Talent in Italy?", "program_id": "invest_your_talent_italy", "requirement_id": "invest_your_talent_italy-age"}
+{"query": "Do I need an English certificate for the Italian master's scholarship, and what level?", "program_id": "invest_your_talent_italy", "requirement_id": "invest_your_talent_italy-english-b2"}
+{"query": "I will finish my bachelor's next summer, can I apply to Invest Your Talent now?", "program_id": "invest_your_talent_italy", "requirement_id": "invest_your_talent_italy-degree-completed"}
