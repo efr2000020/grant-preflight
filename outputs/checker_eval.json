@@ -1,0 +1,94 @@
+[
+  {
+    "model": "qwen2.5-3b-base",
+    "n": 79,
+    "missing_predictions": [],
+    "unknown_example_ids": [],
+    "accuracy": 0.6708860759493671,
+    "macro_f1": 0.6593220338983051,
+    "schema_valid_rate": 1.0,
+    "overconfident_rate": 0.27848101265822783,
+    "met_notmet_flip_rate": 0.05063291139240506,
+    "latency_mean_s": 1.1836430379746836,
+    "latency_p95_s": 1.505,
+    "cost_usd_total": 0.0,
+    "cost_usd_per_1k": 0.0,
+    "per_label": {
+      "met": {
+        "precision": 0.7333333333333333,
+        "recall": 0.88,
+        "f1": 0.8,
+        "support": 25
+      },
+      "not_met": {
+        "precision": 0.5263157894736842,
+        "recall": 0.9523809523809523,
+        "f1": 0.6779661016949152,
+        "support": 21
+      },
+      "needs_human_review": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "support": 33
+      }
+    },
+    "confusion": {
+      "met->met": 22,
+      "met->not_met": 3,
+      "needs_human_review->met": 7,
+      "needs_human_review->needs_human_review": 11,
+      "needs_human_review->not_met": 15,
+      "not_met->met": 1,
+      "not_met->not_met": 20
+    },
+    "predictions_file": "outputs\\preds_base.jsonl"
+  },
+  {
+    "model": "qwen2.5-3b-qlora",
+    "n": 79,
+    "missing_predictions": [],
+    "unknown_example_ids": [],
+    "accuracy": 0.8481012658227848,
+    "macro_f1": 0.8437897720698831,
+    "schema_valid_rate": 1.0,
+    "overconfident_rate": 0.05063291139240506,
+    "met_notmet_flip_rate": 0.0379746835443038,
+    "latency_mean_s": 1.0383329113924051,
+    "latency_p95_s": 1.2922,
+    "cost_usd_total": 0.0,
+    "cost_usd_per_1k": 0.0,
+    "per_label": {
+      "met": {
+        "precision": 0.9130434782608695,
+        "recall": 0.84,
+        "f1": 0.8749999999999999,
+        "support": 25
+      },
+      "not_met": {
+        "precision": 0.7727272727272727,
+        "recall": 0.8095238095238095,
+        "f1": 0.7906976744186046,
+        "support": 21
+      },
+      "needs_human_review": {
+        "precision": 0.8529411764705882,
+        "recall": 0.8787878787878788,
+        "f1": 0.8656716417910447,
+        "support": 33
+      }
+    },
+    "confusion": {
+      "met->met": 21,
+      "met->needs_human_review": 2,
+      "met->not_met": 2,
+      "needs_human_review->met": 1,
+      "needs_human_review->needs_human_review": 29,
+      "needs_human_review->not_met": 3,
+      "not_met->met": 1,
+      "not_met->needs_human_review": 3,
+      "not_met->not_met": 17
+    },
+    "predictions_file": "outputs\\preds_tuned.jsonl"
+  }
+]
