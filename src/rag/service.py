@@ -67,10 +67,29 @@ class RetrievalService:
         dense = DenseRetriever(index.chunks, None, embed_query, vectors=index.vectors)
         hybrid = HybridRetriever([BM25Retriever(index.chunks), dense])
         self._retriever = Reranked(hybrid, scorer or cross_encoder_scorer(), depth=rerank_depth)
+        self._evidence: dict | None = None
 
     @classmethod
     def load(cls) -> RetrievalService:
         return cls(load_index())
+
+    def evidence_for(self, requirement_id: str) -> list[Retrieved]:
+        """The stored evidence for one card requirement (python -m src.rag.index --build): no live search."""
+        from src.rag.index import load_rule_evidence
+
+        if self._evidence is None:
+            self._evidence = load_rule_evidence()["rules"]
+        refs = self._evidence.get(requirement_id)
+        if refs is None:
+            raise ValueError(f"Unknown requirement id: {requirement_id}")
+        by_id = {c.chunk_id: c for c in self.index.chunks}
+        chunks = [by_id[r["chunk_id"]] for r in refs]
+        clean, findings = screen_chunks(chunks)
+        flagged: dict[str, list[str]] = {}
+        for f in findings:
+            flagged.setdefault(f.source, []).append(f.kind)
+        return [Retrieved(chunk=c, citation=citation_for(c), score=r["score"],
+                          flagged=sorted(set(flagged.get(c.chunk_id, [])))) for c, r in zip(clean, refs, strict=True)]
 
     def search(self, query: str, program_ids: set[str] | None = None, k: int = 5) -> list[Retrieved]:
         if k < 1:

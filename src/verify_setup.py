@@ -42,7 +42,22 @@ def main(argv: list[str] | None = None) -> int:
     mode = "repair and rebuild" if args.fix else "check only"
     print(f"\n=== 2. Ingestion and RAG Verification Gate ({mode}) ===")
     ok = run_pipeline(fix=args.fix, accept=args.accept) and not missing
-    return 0 if ok else 1
+
+    print("\n=== 3. Saved retrieval index and rule evidence ===")
+    files_ok, message = check_retrieval_files()
+    print(f"  [{'OK' if files_ok else 'STALE'}] {message}")
+    return 0 if ok and files_ok else 1
+
+
+def check_retrieval_files() -> tuple[bool, str]:
+    """The saved embeddings and rule evidence must match the current corpus and cards (src/rag/index.py)."""
+    import src.rag.index as index
+
+    status, evidence = index.cache_status(), index.evidence_status()
+    message = f"saved index: {status}; rule evidence: {evidence}"
+    if status == evidence == "current":
+        return True, message
+    return False, message + " (run: python -m src.rag.index --build)"
 
 
 if __name__ == "__main__":

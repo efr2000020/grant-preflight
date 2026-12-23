@@ -1,0 +1,2804 @@
+{
+ "key": "cce09c3f32aa61157967ad0fccbd7499291a7f4a587caf31a1165564d4d7918d",
+ "k": 5,
+ "built_at": "2026-12-23T22:06:03+00:00",
+ "rules": {
+  "chevening_fellowship-citizenship": [
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p3-s2",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 7.7816
+   },
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p1-s1",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -4.5289
+   },
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p4-s1",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -10.3049
+   },
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p2-s1",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -11.1194
+   },
+   {
+    "chunk_id": "CHEVENING_FELLOWSHIPS_2026-p1-s1",
+    "doc_id": "CHEVENING_FELLOWSHIPS_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -11.1669
+   }
+  ],
+  "chevening_fellowship-residence": [
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p3-s2",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 8.0431
+   },
+   {
+    "chunk_id": "CHEVENING_FELLOWSHIPS_2026-p1-s3",
+    "doc_id": "CHEVENING_FELLOWSHIPS_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -5.3341
+   },
+   {
+    "chunk_id": "CHEVENING_FELLOWSHIPS_2026-p7-s1",
+    "doc_id": "CHEVENING_FELLOWSHIPS_2026",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": -5.8993
+   },
+   {
+    "chunk_id": "CHEVENING_FELLOWSHIPS_2026-p3-s1",
+    "doc_id": "CHEVENING_FELLOWSHIPS_2026",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -6.3319
+   },
+   {
+    "chunk_id": "CHEVENING_FELLOWSHIPS_2026-p6-s3",
+    "doc_id": "CHEVENING_FELLOWSHIPS_2026",
+    "page": 6,
+    "page_label": "p. 6",
+    "score": -7.1001
+   }
+  ],
+  "chevening_fellowship-postgraduate": [
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p3-s2",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 4.5167
+   },
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p4-s1",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -9.5881
+   },
+   {
+    "chunk_id": "CHEVENING_FELLOWSHIPS_2026-p6-s2",
+    "doc_id": "CHEVENING_FELLOWSHIPS_2026",
+    "page": 6,
+    "page_label": "p. 6",
+    "score": -10.5583
+   },
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p3-s1",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -10.6115
+   },
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p2-s1",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -10.6365
+   }
+  ],
+  "chevening_fellowship-experience": [
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p3-s2",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -2.7806
+   },
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p3-s1",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -4.463
+   },
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p2-s1",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -7.555
+   },
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p4-s1",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -8.3575
+   },
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p1-s1",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -9.5074
+   }
+  ],
+  "chevening_fellowship-coptic": [
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p3-s2",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 2.2157
+   },
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p4-s1",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -4.755
+   },
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p1-s1",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -5.485
+   },
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p3-s1",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -5.9052
+   },
+   {
+    "chunk_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28-p2-s1",
+    "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -5.9738
+   }
+  ],
+  "chevening_scholarship-eligible-country": [
+   {
+    "chunk_id": "CHEVENING_ELIGIBILITY_2026-p1-s1",
+    "doc_id": "CHEVENING_ELIGIBILITY_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 7.9618
+   },
+   {
+    "chunk_id": "CHEVENING_ELIGIBILITY_2026-p1-s2",
+    "doc_id": "CHEVENING_ELIGIBILITY_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 5.8723
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p7-s1",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": -0.1348
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p5-s2",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 5,
+    "page_label": "p. 5",
+    "score": -0.456
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p4-s2",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -0.4998
+   }
+  ],
+  "chevening_scholarship-return-home": [
+   {
+    "chunk_id": "CHEVENING_ELIGIBILITY_2026-p1-s1",
+    "doc_id": "CHEVENING_ELIGIBILITY_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 6.2491
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p7-s1",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": 4.7973
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p7-s2",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": 3.4167
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p3-s3",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 1.9812
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p4-s2",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 0.9788
+   }
+  ],
+  "chevening_scholarship-work-experience": [
+   {
+    "chunk_id": "CHEVENING_WORK_EXPERIENCE_2026-p1-s1",
+    "doc_id": "CHEVENING_WORK_EXPERIENCE_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 8.1306
+   },
+   {
+    "chunk_id": "CHEVENING_ELIGIBILITY_2026-p1-s1",
+    "doc_id": "CHEVENING_ELIGIBILITY_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -2.6155
+   },
+   {
+    "chunk_id": "CHEVENING_WORK_EXPERIENCE_2026-p2-s1",
+    "doc_id": "CHEVENING_WORK_EXPERIENCE_2026",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -7.1672
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p2-s4",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -8.174
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p7-s1",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": -8.9595
+   }
+  ],
+  "chevening_scholarship-degree-two-years": [
+   {
+    "chunk_id": "CHEVENING_ELIGIBILITY_2026-p1-s1",
+    "doc_id": "CHEVENING_ELIGIBILITY_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 4.9379
+   },
+   {
+    "chunk_id": "CHEVENING_WORK_EXPERIENCE_2026-p1-s1",
+    "doc_id": "CHEVENING_WORK_EXPERIENCE_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 4.0583
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p7-s2",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": -0.9962
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p3-s2",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -1.5706
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p7-s1",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": -1.8779
+   }
+  ],
+  "chevening_scholarship-three-courses": [
+   {
+    "chunk_id": "CHEVENING_ELIGIBILITY_2026-p1-s1",
+    "doc_id": "CHEVENING_ELIGIBILITY_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 6.3482
+   },
+   {
+    "chunk_id": "CHEVENING_WORK_EXPERIENCE_2026-p1-s1",
+    "doc_id": "CHEVENING_WORK_EXPERIENCE_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -3.7298
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p3-s2",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -4.0861
+   },
+   {
+    "chunk_id": "CHEVENING_ELIGIBILITY_2026-p1-s2",
+    "doc_id": "CHEVENING_ELIGIBILITY_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -4.556
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p2-s3",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -4.8847
+   }
+  ],
+  "chevening_scholarship-no-british-citizenship": [
+   {
+    "chunk_id": "CHEVENING_ELIGIBILITY_2026-p1-s2",
+    "doc_id": "CHEVENING_ELIGIBILITY_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 10.0527
+   },
+   {
+    "chunk_id": "CHEVENING_ELIGIBILITY_2026-p1-s1",
+    "doc_id": "CHEVENING_ELIGIBILITY_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 5.6997
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p7-s1",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": 3.3639
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p4-s2",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 3.3592
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p7-s2",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": 3.2757
+   }
+  ],
+  "chevening_scholarship-not-uk-resident": [
+   {
+    "chunk_id": "CHEVENING_ELIGIBILITY_2026-p1-s2",
+    "doc_id": "CHEVENING_ELIGIBILITY_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 9.5877
+   },
+   {
+    "chunk_id": "CHEVENING_ELIGIBILITY_2026-p1-s1",
+    "doc_id": "CHEVENING_ELIGIBILITY_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 6.8975
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p7-s1",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": 5.6055
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p3-s3",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 5.5743
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p4-s1",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 4.8981
+   }
+  ],
+  "chevening_scholarship-no-previous-uk-scholarship": [
+   {
+    "chunk_id": "CHEVENING_ELIGIBILITY_2026-p1-s2",
+    "doc_id": "CHEVENING_ELIGIBILITY_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 9.4148
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p2-s3",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 6.5036
+   },
+   {
+    "chunk_id": "CHEVENING_ELIGIBILITY_2026-p1-s1",
+    "doc_id": "CHEVENING_ELIGIBILITY_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 5.7532
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p4-s1",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 5.5636
+   },
+   {
+    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p3-s3",
+    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 5.1917
+   }
+  ],
+  "daad-first-degree": [
+   {
+    "chunk_id": "DAAD_MASTERS_ALL_2026-p1-s1",
+    "doc_id": "DAAD_MASTERS_ALL_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 6.0047
+   },
+   {
+    "chunk_id": "DAAD_MASTERS_ALL_2026-p1-s3",
+    "doc_id": "DAAD_MASTERS_ALL_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -2.7138
+   },
+   {
+    "chunk_id": "DAAD_RESEARCH_2026-p4-s2",
+    "doc_id": "DAAD_RESEARCH_2026",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -2.9992
+   },
+   {
+    "chunk_id": "DAAD_MASTERS_ALL_2026-p5-s1",
+    "doc_id": "DAAD_MASTERS_ALL_2026",
+    "page": 5,
+    "page_label": "p. 5",
+    "score": -3.1683
+   },
+   {
+    "chunk_id": "DAAD_MASTERS_ALL_2026-p3-s2",
+    "doc_id": "DAAD_MASTERS_ALL_2026",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -3.8167
+   }
+  ],
+  "daad-degree-recency": [
+   {
+    "chunk_id": "DAAD_MASTERS_ALL_2026-p3-s2",
+    "doc_id": "DAAD_MASTERS_ALL_2026",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 8.5719
+   },
+   {
+    "chunk_id": "DAAD_RESEARCH_2026-p4-s2",
+    "doc_id": "DAAD_RESEARCH_2026",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 1.7511
+   },
+   {
+    "chunk_id": "DAAD_RESEARCH_2026-p3-s1",
+    "doc_id": "DAAD_RESEARCH_2026",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 0.1658
+   },
+   {
+    "chunk_id": "DAAD_MASTERS_ALL_2026-p5-s2",
+    "doc_id": "DAAD_MASTERS_ALL_2026",
+    "page": 5,
+    "page_label": "p. 5",
+    "score": -0.5242
+   },
+   {
+    "chunk_id": "DAAD_MASTERS_ALL_2026-p4-s3",
+    "doc_id": "DAAD_MASTERS_ALL_2026",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -2.8925
+   }
+  ],
+  "daad-research-who": [
+   {
+    "chunk_id": "DAAD_RESEARCH_2026-p1-s1",
+    "doc_id": "DAAD_RESEARCH_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 8.3477
+   },
+   {
+    "chunk_id": "DAAD_RESEARCH_2026-p4-s2",
+    "doc_id": "DAAD_RESEARCH_2026",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 1.8619
+   },
+   {
+    "chunk_id": "DAAD_RESEARCH_2026-p3-s1",
+    "doc_id": "DAAD_RESEARCH_2026",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 1.7785
+   },
+   {
+    "chunk_id": "DAAD_MASTERS_ALL_2026-p1-s2",
+    "doc_id": "DAAD_MASTERS_ALL_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -0.4935
+   },
+   {
+    "chunk_id": "DAAD_RESEARCH_2026-p1-s2",
+    "doc_id": "DAAD_RESEARCH_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -0.7619
+   }
+  ],
+  "daad-research-not-in-germany": [
+   {
+    "chunk_id": "DAAD_RESEARCH_2026-p1-s1",
+    "doc_id": "DAAD_RESEARCH_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 8.5468
+   },
+   {
+    "chunk_id": "DAAD_RESEARCH_2026-p3-s1",
+    "doc_id": "DAAD_RESEARCH_2026",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 3.1554
+   },
+   {
+    "chunk_id": "DAAD_MASTERS_ALL_2026-p3-s2",
+    "doc_id": "DAAD_MASTERS_ALL_2026",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 2.5809
+   },
+   {
+    "chunk_id": "DAAD_RESEARCH_2026-p4-s2",
+    "doc_id": "DAAD_RESEARCH_2026",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 2.4335
+   },
+   {
+    "chunk_id": "DAAD_MASTERS_ALL_2026-p4-s1",
+    "doc_id": "DAAD_MASTERS_ALL_2026",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 2.407
+   }
+  ],
+  "erasmus_mundus-first-degree": [
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p4-s2",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 4,
+    "page_label": "p. 293",
+    "score": 7.9128
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p4-s1",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 4,
+    "page_label": "p. 293",
+    "score": 7.3876
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p1-s2",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 1,
+    "page_label": "p. 290",
+    "score": 2.0838
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p1-s3",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 1,
+    "page_label": "p. 290",
+    "score": 1.5328
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p5-s1",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 5,
+    "page_label": "p. 294",
+    "score": 1.256
+   }
+  ],
+  "erasmus_mundus-not-resident-in-russia": [
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p9-s3",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 9,
+    "page_label": "p. 298",
+    "score": 5.8827
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p4-s3",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 4,
+    "page_label": "p. 293",
+    "score": 2.8598
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p4-s1",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 4,
+    "page_label": "p. 293",
+    "score": 2.4548
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p11-s2",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 11,
+    "page_label": "p. 300",
+    "score": 1.9891
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p10-s1",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 10,
+    "page_label": "p. 299",
+    "score": 1.8222
+   }
+  ],
+  "erasmus_mundus-no-previous-emjm": [
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p4-s1",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 4,
+    "page_label": "p. 293",
+    "score": 4.9254
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p11-s2",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 11,
+    "page_label": "p. 300",
+    "score": 4.776
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p9-s3",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 9,
+    "page_label": "p. 298",
+    "score": 3.874
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p2-s1",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 2,
+    "page_label": "p. 291",
+    "score": 3.281
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p10-s2",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 10,
+    "page_label": "p. 299",
+    "score": 2.8236
+   }
+  ],
+  "erasmus_mundus-mobility": [
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p4-s2",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 4,
+    "page_label": "p. 293",
+    "score": 2.6504
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p4-s1",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 4,
+    "page_label": "p. 293",
+    "score": -2.1983
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p3-s3",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 3,
+    "page_label": "p. 292",
+    "score": -4.3762
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p2-s1",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 2,
+    "page_label": "p. 291",
+    "score": -4.552
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p4-s3",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 4,
+    "page_label": "p. 293",
+    "score": -4.6544
+   }
+  ],
+  "france_eiffel-nominated": [
+   {
+    "chunk_id": "FRANCE_EIFFEL_2027-p4-s1",
+    "doc_id": "FRANCE_EIFFEL_2027",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 8.7779
+   },
+   {
+    "chunk_id": "FRANCE_EIFFEL_2027-p2-s1",
+    "doc_id": "FRANCE_EIFFEL_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 4.2123
+   },
+   {
+    "chunk_id": "FRANCE_EIFFEL_2027-p11-s2",
+    "doc_id": "FRANCE_EIFFEL_2027",
+    "page": 11,
+    "page_label": "p. 11",
+    "score": 3.5816
+   },
+   {
+    "chunk_id": "FRANCE_EIFFEL_2027-p9-s3",
+    "doc_id": "FRANCE_EIFFEL_2027",
+    "page": 9,
+    "page_label": "p. 9",
+    "score": 3.3597
+   },
+   {
+    "chunk_id": "FRANCE_EIFFEL_2027-p4-s2",
+    "doc_id": "FRANCE_EIFFEL_2027",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 3.2257
+   }
+  ],
+  "france_eiffel-fields": [
+   {
+    "chunk_id": "FRANCE_EIFFEL_2027-p2-s2",
+    "doc_id": "FRANCE_EIFFEL_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 6.7438
+   },
+   {
+    "chunk_id": "FRANCE_EIFFEL_2027-p5-s2",
+    "doc_id": "FRANCE_EIFFEL_2027",
+    "page": 5,
+    "page_label": "p. 5",
+    "score": -11.087
+   },
+   {
+    "chunk_id": "FRANCE_EIFFEL_2027-p7-s1",
+    "doc_id": "FRANCE_EIFFEL_2027",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": -11.1053
+   },
+   {
+    "chunk_id": "FRANCE_EIFFEL_2027-p4-s1",
+    "doc_id": "FRANCE_EIFFEL_2027",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -11.1654
+   },
+   {
+    "chunk_id": "FRANCE_EIFFEL_2027-p11-s1",
+    "doc_id": "FRANCE_EIFFEL_2027",
+    "page": 11,
+    "page_label": "p. 11",
+    "score": -11.1757
+   }
+  ],
+  "france_eiffel-new-doctoral": [
+   {
+    "chunk_id": "FRANCE_EIFFEL_2027-p3-s1",
+    "doc_id": "FRANCE_EIFFEL_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 3.7154
+   },
+   {
+    "chunk_id": "FRANCE_EIFFEL_2027-p4-s2",
+    "doc_id": "FRANCE_EIFFEL_2027",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 2.8646
+   },
+   {
+    "chunk_id": "FRANCE_EIFFEL_2027-p9-s3",
+    "doc_id": "FRANCE_EIFFEL_2027",
+    "page": 9,
+    "page_label": "p. 9",
+    "score": 2.5139
+   },
+   {
+    "chunk_id": "FRANCE_EIFFEL_2027-p2-s2",
+    "doc_id": "FRANCE_EIFFEL_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 0.3101
+   },
+   {
+    "chunk_id": "FRANCE_EIFFEL_2027-p4-s1",
+    "doc_id": "FRANCE_EIFFEL_2027",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 0.1578
+   }
+  ],
+  "fulbright_egypt-egyptian": [
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p1-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 1.7096
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p2-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -2.7327
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p3-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -3.8353
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p3-s2",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -4.5265
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p4-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -6.2866
+   }
+  ],
+  "fulbright_egypt-resides-in-egypt": [
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p1-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 4.4947
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p3-s2",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 2.4914
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p3-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 1.9024
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p2-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -1.8758
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p4-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -6.3166
+   }
+  ],
+  "fulbright_egypt-faculty": [
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p1-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 5.0253
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p3-s2",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -2.3808
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p2-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -2.5813
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p4-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -3.5146
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p3-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -5.296
+   }
+  ],
+  "fulbright_egypt-phd": [
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p2-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -3.0009
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p1-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -4.4626
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p3-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -9.7843
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p3-s2",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -10.1165
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p4-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -10.8784
+   }
+  ],
+  "fulbright_egypt-english": [
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p1-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -4.8155
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p2-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -11.316
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p3-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -11.3389
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p4-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -11.4585
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p3-s2",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -11.4711
+   }
+  ],
+  "fulbright_egypt-no-us-citizens": [
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p1-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 3.3107
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p2-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -5.21
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p3-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -8.8098
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p3-s2",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -9.3435
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p4-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -10.708
+   }
+  ],
+  "fulbright_egypt-no-green-card": [
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p1-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 3.3107
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p2-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -5.21
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p3-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -8.8098
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p3-s2",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -9.3435
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28-p4-s1",
+    "doc_id": "FULBRIGHT_EGYPT_SCHOLAR_2027_28",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -10.708
+   }
+  ],
+  "fulbright_egypt_masters-egyptian": [
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p1-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 1.0741
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p1-s2",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -1.2249
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p3-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -2.1874
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p2-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -2.7381
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p3-s2",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -3.6029
+   }
+  ],
+  "fulbright_egypt_masters-resides-in-egypt": [
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p1-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 5.8736
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p4-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 3.6876
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p2-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -1.1336
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p3-s2",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -2.6088
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p1-s2",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -2.7524
+   }
+  ],
+  "fulbright_egypt_masters-grade-good": [
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p2-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -3.1794
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p1-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -5.1522
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p3-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -9.9817
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p1-s2",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -10.5478
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p4-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -10.7982
+   }
+  ],
+  "fulbright_egypt_masters-grade-sciences": [
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p1-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -4.5528
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p2-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -6.4073
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p3-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -9.4863
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p1-s2",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -10.4031
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p3-s2",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -10.5294
+   }
+  ],
+  "fulbright_egypt_masters-english": [
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p1-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 5.5867
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p3-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 4.2926
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p2-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 3.0629
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p4-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -1.1429
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p3-s2",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -3.0542
+   }
+  ],
+  "fulbright_egypt_masters-no-us-citizens": [
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p1-s2",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 7.1763
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p2-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -6.1867
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p1-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -6.87
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p3-s2",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -8.4823
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p3-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -8.5058
+   }
+  ],
+  "fulbright_egypt_masters-no-green-card": [
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p1-s2",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 7.1763
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p2-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -6.1867
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p1-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -6.87
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p3-s2",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -8.4823
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p3-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -8.5058
+   }
+  ],
+  "fulbright_egypt_masters-one-grant-only": [
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p2-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 9.688
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p1-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 5.5394
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p3-s2",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 5.1367
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p1-s2",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 4.8131
+   },
+   {
+    "chunk_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28-p4-s1",
+    "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 4.4472
+   }
+  ],
+  "gks_korea-age": [
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p8-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 1.9963
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p36-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 36,
+    "page_label": "p. 36",
+    "score": -9.3331
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p45-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 45,
+    "page_label": "p. 45",
+    "score": -9.5033
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p35-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 35,
+    "page_label": "p. 35",
+    "score": -10.4989
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p16-s2",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 16,
+    "page_label": "p. 16",
+    "score": -10.7562
+   }
+  ],
+  "gks_korea-no-bachelor-holders": [
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p8-s2",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 4.1124
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p17-s2",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 17,
+    "page_label": "p. 17",
+    "score": 2.893
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p8-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 2.4235
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p35-s2",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 35,
+    "page_label": "p. 35",
+    "score": 2.3685
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p9-s2",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 9,
+    "page_label": "p. 9",
+    "score": 1.9643
+   }
+  ],
+  "gks_korea-no-korean-citizenship": [
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p8-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 8.2979
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p17-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 17,
+    "page_label": "p. 17",
+    "score": 3.348
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p34-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 34,
+    "page_label": "p. 34",
+    "score": 1.0718
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p35-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 35,
+    "page_label": "p. 35",
+    "score": 0.7655
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p18-s3",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 18,
+    "page_label": "p. 18",
+    "score": 0.5037
+   }
+  ],
+  "gks_korea-designated-country": [
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p8-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 9.2293
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p35-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 35,
+    "page_label": "p. 35",
+    "score": 7.228
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p35-s3",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 35,
+    "page_label": "p. 35",
+    "score": 2.1807
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p38-s3",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 38,
+    "page_label": "p. 38",
+    "score": 1.7584
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p10-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 10,
+    "page_label": "p. 10",
+    "score": 0.9581
+   }
+  ],
+  "gks_korea-grades": [
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p9-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 9,
+    "page_label": "p. 9",
+    "score": 6.7771
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p20-s2",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 20,
+    "page_label": "p. 20",
+    "score": -0.5751
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p20-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 20,
+    "page_label": "p. 20",
+    "score": -0.7461
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p25-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 25,
+    "page_label": "p. 25",
+    "score": -2.5456
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p37-s2",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 37,
+    "page_label": "p. 37",
+    "score": -3.6414
+   }
+  ],
+  "gks_korea-graduation-by": [
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p8-s2",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 9.7926
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p35-s3",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 35,
+    "page_label": "p. 35",
+    "score": 7.7537
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p8-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 4.9121
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p17-s2",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 17,
+    "page_label": "p. 17",
+    "score": 4.0743
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p12-s2",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 12,
+    "page_label": "p. 12",
+    "score": 3.2222
+   }
+  ],
+  "gks_korea-no-previous-korean-scholarship": [
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p9-s2",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 9,
+    "page_label": "p. 9",
+    "score": 9.5625
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p10-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 10,
+    "page_label": "p. 10",
+    "score": 8.9842
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p35-s3",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 35,
+    "page_label": "p. 35",
+    "score": 6.6374
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p8-s1",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 6.2253
+   },
+   {
+    "chunk_id": "GKS_U_GUIDELINES_2027-p35-s2",
+    "doc_id": "GKS_U_GUIDELINES_2027",
+    "page": 35,
+    "page_label": "p. 35",
+    "score": 5.3402
+   }
+  ],
+  "invest_your_talent_italy-citizenship": [
+   {
+    "chunk_id": "IYT_CALL_2026_27-p2-s2",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 9.8177
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p10-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 10,
+    "page_label": "p. 10",
+    "score": 1.1808
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p8-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": -2.5269
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p9-s2",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 9,
+    "page_label": "p. 9",
+    "score": -3.4137
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p7-s2",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": -4.5125
+   }
+  ],
+  "invest_your_talent_italy-permanent-residence": [
+   {
+    "chunk_id": "IYT_CALL_2026_27-p2-s2",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 9.8177
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p10-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 10,
+    "page_label": "p. 10",
+    "score": 1.1808
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p8-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": -2.5269
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p9-s2",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 9,
+    "page_label": "p. 9",
+    "score": -3.4137
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p7-s2",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": -4.5125
+   }
+  ],
+  "invest_your_talent_italy-no-italian-degree": [
+   {
+    "chunk_id": "IYT_CALL_2026_27-p3-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 10.1774
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p2-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 4.0493
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p6-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 6,
+    "page_label": "p. 6",
+    "score": 3.2828
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p10-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 10,
+    "page_label": "p. 10",
+    "score": 2.228
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p8-s2",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 1.2873
+   }
+  ],
+  "invest_your_talent_italy-degree-completed": [
+   {
+    "chunk_id": "IYT_CALL_2026_27-p3-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 7.3355
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p5-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 5,
+    "page_label": "p. 5",
+    "score": -5.0801
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p3-s2",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -5.8578
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p7-s2",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": -6.5209
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p6-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 6,
+    "page_label": "p. 6",
+    "score": -6.6092
+   }
+  ],
+  "invest_your_talent_italy-age": [
+   {
+    "chunk_id": "IYT_CALL_2026_27-p3-s2",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 9.4646
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p4-s2",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -2.1251
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p9-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 9,
+    "page_label": "p. 9",
+    "score": -2.8868
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p7-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": -3.0855
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p6-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 6,
+    "page_label": "p. 6",
+    "score": -3.3464
+   }
+  ],
+  "invest_your_talent_italy-english-b2": [
+   {
+    "chunk_id": "IYT_CALL_2026_27-p3-s2",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 7.7099
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p4-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 1.1687
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p5-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 5,
+    "page_label": "p. 5",
+    "score": -5.1162
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p6-s1",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 6,
+    "page_label": "p. 6",
+    "score": -9.2086
+   },
+   {
+    "chunk_id": "IYT_CALL_2026_27-p6-s2",
+    "doc_id": "IYT_CALL_2026_27",
+    "page": 6,
+    "page_label": "p. 6",
+    "score": -10.6604
+   }
+  ],
+  "mext_japan-research-egyptian": [
+   {
+    "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p2-s2",
+    "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 3.5212
+   },
+   {
+    "chunk_id": "MEXT_EGYPT_KOSEN_2027-p2-s2",
+    "doc_id": "MEXT_EGYPT_KOSEN_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 1.6959
+   },
+   {
+    "chunk_id": "MEXT_EGYPT_KOSEN_2027-p1-s1",
+    "doc_id": "MEXT_EGYPT_KOSEN_2027",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 1.645
+   },
+   {
+    "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p1-s1",
+    "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -3.0417
+   },
+   {
+    "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p3-s1",
+    "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -3.3346
+   }
+  ],
+  "mext_japan-research-age": [
+   {
+    "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p2-s2",
+    "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 8.5369
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s3",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -0.7007
+   },
+   {
+    "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p3-s2",
+    "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -0.9515
+   },
+   {
+    "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p3-s1",
+    "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -2.031
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s2",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -3.028
+   }
+  ],
+  "mext_japan-research-grade": [
+   {
+    "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p2-s2",
+    "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 6.966
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p4-s1",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -8.3678
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s1",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -8.3696
+   },
+   {
+    "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p3-s1",
+    "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -8.6808
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p1-s4",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -8.6814
+   }
+  ],
+  "mext_japan-research-grade-doctorate": [
+   {
+    "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p2-s2",
+    "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 6.966
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p4-s1",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -8.3678
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s1",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -8.3696
+   },
+   {
+    "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p3-s1",
+    "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -8.6808
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p1-s4",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -8.6814
+   }
+  ],
+  "mext_japan-research-affiliation": [
+   {
+    "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p3-s1",
+    "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 8.4139
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p1-s2",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -1.0893
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p1-s1",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -2.252
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p3-s2",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -3.0945
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s1",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -3.7622
+   }
+  ],
+  "mext_japan-research-english": [
+   {
+    "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p2-s2",
+    "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 6.5011
+   },
+   {
+    "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p3-s1",
+    "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -2.52
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p7-s4",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": -3.1196
+   },
+   {
+    "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p2-s4",
+    "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -3.4324
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p8-s1",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": -3.4892
+   }
+  ],
+  "mext_japan-undergraduate-age": [
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s3",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 1.48
+   },
+   {
+    "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p3-s2",
+    "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 1.0602
+   },
+   {
+    "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p2-s2",
+    "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 0.9242
+   },
+   {
+    "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p2-s3",
+    "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -0.0657
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s2",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -0.3562
+   }
+  ],
+  "mext_japan-undergraduate-schooling": [
+   {
+    "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p3-s3",
+    "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 8.0125
+   },
+   {
+    "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p3-s1",
+    "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 7.5495
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s1",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 7.471
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p1-s4",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 5.8806
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p10-s2",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 10,
+    "page_label": "p. 10",
+    "score": 4.521
+   }
+  ],
+  "mext_japan-no-previous-grantees": [
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p3-s1",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 9.6718
+   },
+   {
+    "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p4-s2",
+    "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 7.2457
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p3-s3",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 6.6963
+   },
+   {
+    "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p4-s2",
+    "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 6.5107
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p3-s2",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 6.4974
+   }
+  ],
+  "mext_japan-kosen-egyptian": [
+   {
+    "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p2-s2",
+    "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 8.1834
+   },
+   {
+    "chunk_id": "MEXT_EGYPT_KOSEN_2027-p2-s2",
+    "doc_id": "MEXT_EGYPT_KOSEN_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 4.2811
+   },
+   {
+    "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p3-s1",
+    "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 4.0292
+   },
+   {
+    "chunk_id": "MEXT_EGYPT_KOSEN_2027-p3-s1",
+    "doc_id": "MEXT_EGYPT_KOSEN_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 3.2467
+   },
+   {
+    "chunk_id": "MEXT_EGYPT_KOSEN_2027-p3-s2",
+    "doc_id": "MEXT_EGYPT_KOSEN_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 1.5906
+   }
+  ],
+  "mext_japan-kosen-schooling": [
+   {
+    "chunk_id": "MEXT_EGYPT_KOSEN_2027-p2-s2",
+    "doc_id": "MEXT_EGYPT_KOSEN_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 7.1622
+   },
+   {
+    "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p8-s1",
+    "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 6.1976
+   },
+   {
+    "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p7-s3",
+    "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": 5.7071
+   },
+   {
+    "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p9-s1",
+    "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
+    "page": 9,
+    "page_label": "p. 9",
+    "score": 5.6272
+   },
+   {
+    "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p8-s4",
+    "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 5.0125
+   }
+  ],
+  "mext_japan-kosen-age": [
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s3",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 1.8912
+   },
+   {
+    "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p3-s2",
+    "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 0.6271
+   },
+   {
+    "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p2-s2",
+    "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 0.6247
+   },
+   {
+    "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p2-s3",
+    "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 0.519
+   },
+   {
+    "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p3-s1",
+    "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -0.2436
+   }
+  ],
+  "stipendium_hungaricum-egypt-sending-partner": [
+   {
+    "chunk_id": "STIP_HUNG_PHD_CALL_2027_28-p7-s1",
+    "doc_id": "STIP_HUNG_PHD_CALL_2027_28",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": 8.127
+   },
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p7-s3",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": 6.7117
+   },
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p7-s1",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": 5.0887
+   },
+   {
+    "chunk_id": "STIP_HUNG_PHD_CALL_2027_28-p8-s1",
+    "doc_id": "STIP_HUNG_PHD_CALL_2027_28",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 3.7529
+   },
+   {
+    "chunk_id": "STIP_HUNG_PHD_CALL_2027_28-p7-s2",
+    "doc_id": "STIP_HUNG_PHD_CALL_2027_28",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": 3.6869
+   }
+  ],
+  "stipendium_hungaricum-same-citizenship": [
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p8-s3",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 6.5989
+   },
+   {
+    "chunk_id": "STIP_HUNG_PHD_CALL_2027_28-p8-s1",
+    "doc_id": "STIP_HUNG_PHD_CALL_2027_28",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 5.8957
+   },
+   {
+    "chunk_id": "STIP_HUNG_PHD_CALL_2027_28-p18-s2",
+    "doc_id": "STIP_HUNG_PHD_CALL_2027_28",
+    "page": 18,
+    "page_label": "p. 18",
+    "score": 3.1744
+   },
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p19-s2",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 19,
+    "page_label": "p. 19",
+    "score": 2.8896
+   },
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p19-s1",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 19,
+    "page_label": "p. 19",
+    "score": 2.6597
+   }
+  ],
+  "stipendium_hungaricum-no-hungarian-citizenship": [
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p8-s3",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 9.0773
+   },
+   {
+    "chunk_id": "STIP_HUNG_PHD_CALL_2027_28-p8-s1",
+    "doc_id": "STIP_HUNG_PHD_CALL_2027_28",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 6.4904
+   },
+   {
+    "chunk_id": "STIP_HUNG_PHD_CALL_2027_28-p25-s2",
+    "doc_id": "STIP_HUNG_PHD_CALL_2027_28",
+    "page": 25,
+    "page_label": "p. 25",
+    "score": 5.0812
+   },
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p23-s1",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 23,
+    "page_label": "p. 23",
+    "score": 4.038
+   },
+   {
+    "chunk_id": "STIP_HUNG_PHD_CALL_2027_28-p25-s1",
+    "doc_id": "STIP_HUNG_PHD_CALL_2027_28",
+    "page": 25,
+    "page_label": "p. 25",
+    "score": 3.4176
+   }
+  ],
+  "stipendium_hungaricum-no-protected-status": [
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p8-s3",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 9.0773
+   },
+   {
+    "chunk_id": "STIP_HUNG_PHD_CALL_2027_28-p8-s1",
+    "doc_id": "STIP_HUNG_PHD_CALL_2027_28",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 6.4904
+   },
+   {
+    "chunk_id": "STIP_HUNG_PHD_CALL_2027_28-p25-s2",
+    "doc_id": "STIP_HUNG_PHD_CALL_2027_28",
+    "page": 25,
+    "page_label": "p. 25",
+    "score": 5.0812
+   },
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p23-s1",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 23,
+    "page_label": "p. 23",
+    "score": 4.038
+   },
+   {
+    "chunk_id": "STIP_HUNG_PHD_CALL_2027_28-p25-s1",
+    "doc_id": "STIP_HUNG_PHD_CALL_2027_28",
+    "page": 25,
+    "page_label": "p. 25",
+    "score": 3.4176
+   }
+  ],
+  "stipendium_hungaricum-min-age": [
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p8-s3",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 4.9324
+   },
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p19-s2",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 19,
+    "page_label": "p. 19",
+    "score": 4.3138
+   },
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p19-s1",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 19,
+    "page_label": "p. 19",
+    "score": 3.8922
+   },
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p16-s1",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 16,
+    "page_label": "p. 16",
+    "score": 1.4658
+   },
+   {
+    "chunk_id": "STIP_HUNG_PHD_CALL_2027_28-p8-s1",
+    "doc_id": "STIP_HUNG_PHD_CALL_2027_28",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 1.28
+   }
+  ],
+  "stipendium_hungaricum-phd-same-round": [
+   {
+    "chunk_id": "STIP_HUNG_PHD_CALL_2027_28-p8-s1",
+    "doc_id": "STIP_HUNG_PHD_CALL_2027_28",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 6.2772
+   },
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p8-s3",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 5.8294
+   },
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p9-s1",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 9,
+    "page_label": "p. 9",
+    "score": 4.702
+   },
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p5-s2",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 5,
+    "page_label": "p. 5",
+    "score": 2.5485
+   },
+   {
+    "chunk_id": "STIP_HUNG_BA_MA_CALL_2027_28-p5-s1",
+    "doc_id": "STIP_HUNG_BA_MA_CALL_2027_28",
+    "page": 5,
+    "page_label": "p. 5",
+    "score": 2.1706
+   }
+  ],
+  "turkiye_burslari-grade-undergraduate": [
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 4.1646
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s2",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -3.6743
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p2-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -11.2432
+   }
+  ],
+  "turkiye_burslari-grade-master": [
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 2.8815
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s2",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -10.2634
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p2-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -11.2919
+   }
+  ],
+  "turkiye_burslari-grade-doctorate": [
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 2.8815
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s2",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -10.2634
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p2-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -11.2919
+   }
+  ],
+  "turkiye_burslari-grade-health-sciences": [
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 5.0413
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s2",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -11.2633
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p2-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -11.2856
+   }
+  ],
+  "turkiye_burslari-age-undergraduate": [
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s2",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 8.3601
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -6.4841
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p2-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -11.1121
+   }
+  ],
+  "turkiye_burslari-age-master": [
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s2",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 8.4132
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -9.2562
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p2-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -11.2497
+   }
+  ],
+  "turkiye_burslari-age-doctorate": [
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s2",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 8.1619
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -10.0141
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p2-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -11.1875
+   }
+  ],
+  "turkiye_burslari-no-turkish-citizens": [
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s2",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 6.4908
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -10.6286
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p2-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -10.7618
+   }
+  ],
+  "turkiye_burslari-not-enrolled-in-turkey": [
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s2",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": 7.8246
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p1-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -3.7471
+   },
+   {
+    "chunk_id": "TURKIYE_BURSLARI_CRITERIA_2026-p2-s1",
+    "doc_id": "TURKIYE_BURSLARI_CRITERIA_2026",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -6.9377
+   }
+  ]
+ }
+}

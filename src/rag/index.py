@@ -31,6 +31,9 @@ from src.schemas.documents import CorpusChunk
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = REPO_ROOT / "data" / "processed" / "index"
+CARDS_DIR = REPO_ROOT / "data" / "program_cards"
+EVIDENCE_PATH = CACHE_DIR / "rule_evidence.json"
+EVIDENCE_K = 5
 
 Embedder = Callable[[list[str]], np.ndarray]
 
@@ -136,18 +139,86 @@ def load_index(
     return RetrievalIndex(strategy=strategy, model_name=model_name, chunks=chunks, vectors=vectors, key=key)
 
 
+def cards_key(cards_dir: Path = CARDS_DIR) -> str:
+    h = hashlib.sha256()
+    for f in sorted(Path(cards_dir).glob("*.json")):
+        h.update(f.name.encode() + b"\0" + f.read_bytes() + b"\0")
+    return h.hexdigest()
+
+
+def _evidence_key(index_key_: str, cards_key_: str) -> str:
+    from src.rag.service import RERANK_DEPTH
+
+    return hashlib.sha256(f"{index_key_}|{cards_key_}|k={EVIDENCE_K}|depth={RERANK_DEPTH}".encode()).hexdigest()
+
+
+def load_rule_evidence(path: Path = EVIDENCE_PATH) -> dict:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def evidence_status(cards_dir: Path = CARDS_DIR, path: Path = EVIDENCE_PATH,
+                    model_name: str = DEFAULT_EMBED_MODEL) -> str:
+    """'current', 'stale' (the corpus, the cards or the settings changed) or 'missing'."""
+    if not Path(path).exists():
+        return "missing"
+    try:
+        stored = load_rule_evidence(path)["key"]
+    except (OSError, ValueError, KeyError):
+        return "stale"
+    current = _evidence_key(index_key(_chunks("section", None, None), model_name, "section"), cards_key(cards_dir))
+    return "current" if stored == current else "stale"
+
+
+def rule_query(requirement) -> str:
+    """The search text for a requirement: its context line, then its text. A list item such as "Applicants applying
+    for bachelor's ... in the same application round," means nothing without "Applications will not be considered
+    in the following cases:"; searched alone it matched the other Stipendium call's title instead of its own page."""
+    return f"{requirement.context} {requirement.text}" if requirement.context else requirement.text
+
+
+def build_rule_evidence(service=None, path: Path = EVIDENCE_PATH) -> dict:
+    """Search every card requirement's text within its program once, and store the top results.
+
+    Fails if a requirement's own source page is not among its results: the evidence must contain the rule itself.
+    """
+    from src.programs.cards import load_cards
+    from src.rag.service import RetrievalService
+
+    service = service or RetrievalService.load()
+    rules, missing = {}, []
+    for card in load_cards().values():
+        for r in card.requirements:
+            results = service.search(rule_query(r), program_ids={card.program_id}, k=EVIDENCE_K)
+            rules[r.requirement_id] = [
+                {"chunk_id": x.chunk.chunk_id, "doc_id": x.citation.doc_id, "page": x.citation.page,
+                 "page_label": x.citation.page_label, "score": round(x.score, 4)}
+                for x in results
+            ]
+            if (r.source.doc_id, r.source.page) not in {(x.citation.doc_id, x.citation.page) for x in results}:
+                missing.append(f"{r.requirement_id} ({r.source.doc_id} {r.source.page_label})")
+    if missing:
+        raise RuntimeError(f"own page not in the top {EVIDENCE_K} for: " + "; ".join(missing))
+    data = {"key": _evidence_key(service.index.key, cards_key()), "k": EVIDENCE_K,
+            "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "rules": rules}
+    _atomic_write(Path(path), lambda p: Path(p).write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8"))
+    return data
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     group = ap.add_mutually_exclusive_group(required=True)
-    group.add_argument("--build", action="store_true")
+    group.add_argument("--build", action="store_true", help="build what is missing or stale (reuses saved vectors)")
+    group.add_argument("--rebuild", action="store_true", help="re-embed everything, then rebuild the rule evidence")
     group.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
     if args.check:
-        status = cache_status()
-        print(f"saved index: {status}")
-        return 0 if status == "current" else 1
-    idx = load_index(rebuild=True)
+        status, ev = cache_status(), evidence_status()
+        print(f"saved index: {status} | rule evidence: {ev}")
+        return 0 if status == ev == "current" else 1
+    idx = load_index(rebuild=args.rebuild)
     print(f"saved index: {len(idx.chunks)} chunks, key {idx.key[:12]}")
+    data = build_rule_evidence()
+    print(f"rule evidence: {len(data['rules'])} requirements, top {data['k']} each")
     return 0
 
 

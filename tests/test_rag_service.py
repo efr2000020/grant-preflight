@@ -90,3 +90,25 @@ def test_real_corpus_finds_the_work_experience_page():
                              program_ids={"chevening_scholarship"}, k=3)
     assert results[0].citation.doc_id == "CHEVENING_WORK_EXPERIENCE_2026" and results[0].citation.page == 1
     assert check_citations([r.citation for r in results], retrieved_ids(results)) == []
+
+
+def test_evidence_for_uses_stored_results_without_searching():
+    import time
+
+    from src.programs.cards import get_card
+
+    calls = []
+
+    def scorer(q, texts):
+        calls.append(q)
+        return [0.0] * len(texts)
+
+    service = RetrievalService(load_index(), embed_query=CountingEmbedder(), scorer=scorer)
+    req = next(r for r in get_card("chevening_scholarship").requirements if r.requirement_id.endswith("work-experience"))
+    t = time.perf_counter()
+    results = service.evidence_for(req.requirement_id)
+    assert time.perf_counter() - t < 0.5 and calls == []
+    assert (req.source.doc_id, req.source.page) in {(r.citation.doc_id, r.citation.page) for r in results}
+    assert check_citations([r.citation for r in results], retrieved_ids(results)) == []
+    with pytest.raises(ValueError, match="Unknown requirement"):
+        service.evidence_for("no-such-rule")

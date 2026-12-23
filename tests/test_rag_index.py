@@ -91,3 +91,45 @@ def test_dense_retriever_with_saved_vectors_matches_embedding(tmp_path):
     assert [h.chunk.chunk_id for h in fresh.search(q, 5)] == [h.chunk.chunk_id for h in saved.search(q, 5)]
     with pytest.raises(ValueError, match="vectors for"):
         DenseRetriever(idx.chunks, None, emb, vectors=idx.vectors[:1])
+
+
+# ---------- rule evidence looked up when the corpus is built (Task 3) ----------
+
+
+def test_every_rule_has_stored_evidence_including_its_own_page():
+    from src.programs.cards import load_cards
+    from src.rag.index import load_rule_evidence
+
+    evidence = load_rule_evidence()
+    for card in load_cards().values():
+        for r in card.requirements:
+            refs = evidence["rules"].get(r.requirement_id)
+            assert refs, f"no evidence stored for {r.requirement_id}"
+            assert (r.source.doc_id, r.source.page) in {(e["doc_id"], e["page"]) for e in refs}, r.requirement_id
+
+
+def test_stored_evidence_is_current():
+    from src.rag.index import evidence_status
+
+    assert evidence_status() == "current"
+
+
+def test_changed_card_makes_evidence_stale(tmp_path):
+    import shutil
+
+    from src.rag.index import CARDS_DIR, evidence_status
+
+    cards = tmp_path / "cards"
+    shutil.copytree(CARDS_DIR, cards)
+    first = sorted(cards.glob("*.json"))[0]
+    first.write_text(first.read_text(encoding="utf-8").replace('"', '"', 1) + "\n", encoding="utf-8")
+    assert evidence_status(cards_dir=cards) == "stale"
+
+
+def test_setup_check_fails_when_retrieval_files_are_stale(monkeypatch):
+    import src.verify_setup as vs
+
+    monkeypatch.setattr("src.rag.index.cache_status", lambda *a, **k: "current")
+    monkeypatch.setattr("src.rag.index.evidence_status", lambda *a, **k: "stale")
+    ok, message = vs.check_retrieval_files()
+    assert not ok and "python -m src.rag.index --build" in message
