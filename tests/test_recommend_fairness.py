@@ -77,11 +77,15 @@ def test_equal_programs_share_a_rank_and_ids_do_not_decide_order(monkeypatch):
     r = recommend(make(target_fields=[]))
     ranks = [i.rank for i in r.items]
     assert len(set(ranks)) < len(ranks)  # ties exist and are shown as ties
-    renamed = {pid: c.model_copy(update={"program_id": "zz_" + pid}) for pid, c in CARDS.items()}
-    # Renaming changes requirement ids' prefixes; rebuild them so the cards stay valid.
-    for new in renamed.values():
-        new.requirements[:] = [q.model_copy(update={"requirement_id": "zz_" + q.requirement_id})
-                               for q in new.requirements]
+    # New copies all the way down: the cards from load_cards() are shared and must not change.
+    renamed = {
+        pid: c.model_copy(update={
+            "program_id": "zz_" + pid,
+            "requirements": [q.model_copy(update={"requirement_id": "zz_" + q.requirement_id})
+                             for q in c.requirements],
+        })
+        for pid, c in CARDS.items()
+    }
     monkeypatch.setattr("src.programs.recommend.FIELD_DATA", {"zz_" + k: v for k, v in FIELD_DATA.items()})
     r2 = recommend(make(target_fields=[]), cards={c.program_id: c for c in renamed.values()})
     assert [(i.rank, i.program_id.removeprefix("zz_")) for i in r2.items] == order(r)
