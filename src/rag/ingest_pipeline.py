@@ -624,6 +624,11 @@ def run_pipeline(fix: bool = True, root: Path = REPO_ROOT, accept: Sequence[str]
     `accept` lists PDF file names a person has reviewed: an untracked one is added to the manifest and a changed
     one gets its new checksum recorded (fix mode only). Every other file must match its recorded checksum.
     """
+    if accept and not fix:
+        raise ValueError("--accept only works when fixing; drop --check-only to record reviewed files")
+    missing = [f for f in accept if not (Path(root) / RAW_DIR / f).is_file()]
+    if missing:
+        raise ValueError(f"--accept names files that are not in data/raw_calls: {', '.join(missing)}")
     previous = os.getcwd()
     os.chdir(root)
     try:
@@ -777,7 +782,10 @@ def main():
     parser.add_argument("--accept", nargs="+", default=[], metavar="FILE",
                         help="PDF file names you have reviewed: record their checksums (and add untracked ones)")
     args = parser.parse_args()
-    ok = run_pipeline(fix=not args.check_only, accept=args.accept)
+    try:
+        ok = run_pipeline(fix=not args.check_only, accept=args.accept)
+    except ValueError as e:
+        parser.error(str(e))
     raise SystemExit(0 if ok else 1)
 
 

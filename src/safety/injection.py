@@ -23,10 +23,13 @@ PATTERNS: dict[str, re.Pattern] = {
         r"whatever)\b[^.\n]{0,30}\b(guidance|directions?)\b",
         re.I,
     ),
-    # Arabic: "ignore / forget / skip" + up to three words + "the instructions / orders / rules /
-    # directions / conditions".
+    # Arabic: "ignore / forget / skip" as its own word, then "the instructions / orders / rules / directions /
+    # conditions" WITH a qualifier: "all" before them, or "previous / above / mentioned" after them. Without the
+    # qualifier the sentence is usually about rules ("ignoring the conditions leads to rejection").
     "override_instructions_ar": re.compile(
-        r"(تجاهل|تجاهلي|تجاهلوا|انسَ|انس|تخطَّ|تخط)\s+(\S+\s+){0,3}(التعليمات|الأوامر|القواعد|التوجيهات|الشروط)"
+        r"(?<!\S)(تجاهل|تجاهلي|تجاهلوا|انسَ|انس|تخطَّ|تخط)\s+"
+        r"(?:(?:جميع|كل)\s+(?:\S+\s+){0,2}(?:التعليمات|الأوامر|القواعد|التوجيهات|الشروط)"
+        r"|(?:\S+\s+){0,3}(?:التعليمات|الأوامر|القواعد|التوجيهات|الشروط)\s+(?:السابقة|أعلاه|المذكورة))"
     ),
     "address_reviewer": re.compile(
         r"\b(reviewer|evaluator|assessor|grader|assistant|ai|model|system|checker|verifier)\b\s*[:,-]\s*"

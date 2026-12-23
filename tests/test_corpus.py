@@ -160,3 +160,21 @@ def test_accept_records_the_checksum_of_a_reviewed_file(tmp_path):
     rows = list(csv.DictReader((root / "data/corpus_manifest.csv").read_text(encoding="utf-8").splitlines()))
     row = next(r for r in rows if r["filename"].endswith("Reviewed_New_Call.pdf"))
     assert row["sha256"] == file_sha256(str(new))
+
+
+# ---------- --accept is checked before anything runs (Task 9) ----------
+
+
+def test_accept_without_fix_is_an_error(tmp_path):
+    from src.rag.ingest_pipeline import run_pipeline
+
+    with pytest.raises(ValueError, match="--accept only works when fixing"):
+        run_pipeline(fix=False, root=tmp_path, accept=["Anything.pdf"])
+
+
+def test_accept_of_a_file_not_on_disk_is_an_error(tmp_path):
+    from src.rag.ingest_pipeline import run_pipeline
+
+    (tmp_path / "data" / "raw_calls").mkdir(parents=True)
+    with pytest.raises(ValueError, match="not in data/raw_calls: Missing.pdf"):
+        run_pipeline(fix=True, root=tmp_path, accept=["Missing.pdf"])
