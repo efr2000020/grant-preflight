@@ -13,7 +13,12 @@ from pathlib import Path
 import pytest
 
 from src.programs.cards import load_cards
-from src.programs.recommend import FIELD_DATA, GROUP_ORDER, recommend, top_for_deep_check
+from src.programs.recommend import (
+    FIELD_DATA,
+    GROUP_ORDER,
+    recommend,
+    top_for_deep_check,
+)
 from src.schemas.applicant import ApplicantProfile
 
 ROOT = Path(__file__).resolve().parents[1]

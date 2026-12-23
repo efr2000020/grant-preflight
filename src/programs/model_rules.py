@@ -14,7 +14,7 @@ from dataclasses import dataclass
 
 from src.programs.cards import load_cards
 from src.programs.filter import applies
-from src.rag.service import Retrieved, RetrievalService
+from src.rag.service import RetrievalService, Retrieved
 from src.schemas.applicant import ApplicantProfile
 from src.schemas.programs import Requirement
 

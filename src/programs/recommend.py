@@ -23,7 +23,7 @@ from src.programs.filter import applies, filter_program
 from src.schemas.applicant import ApplicantProfile
 from src.schemas.evidence import CorpusCitation
 from src.schemas.programs import ProgramCard
-from src.schemas.run import FilterResult, RecommendationItem, RecommendationResult
+from src.schemas.run import RecommendationItem, RecommendationResult
 
 NOT_FOR_APPLICANTS = {"existing_holders", "post_award"}
 FIELDS_PATH = Path(__file__).resolve().parents[2] / "data" / "program_fields.json"
@@ -136,10 +136,12 @@ def recommend(profile: ApplicantProfile, cards: dict[str, ProgramCard] | None = 
                     sources.append(e)
         key = (GROUP_ORDER.index(group), FIELD_ORDER[fmatch], cstep)
         # Display order inside a tie: sooner deadline first, then name. Neither changes the shared rank.
-        rows.append((key, card.deadline or date.max, card.name, dict(
-            program_id=card.program_id, group=group, field_match=fmatch, window=window, window_note=note,
-            filter=result, rules_checked=n, rules_total=_rules_total(card, profile), why=why[:5],
-            sources=sources)))
+        fields = {
+            "program_id": card.program_id, "group": group, "field_match": fmatch, "window": window,
+            "window_note": note, "filter": result, "rules_checked": n,
+            "rules_total": _rules_total(card, profile), "why": why[:5], "sources": sources,
+        }
+        rows.append((key, card.deadline or date.max, card.name, fields))
 
     rows.sort(key=lambda r: r[:3])
     items, prev_key, rank = [], None, 0
