@@ -1,0 +1,8 @@
+{
+  "key": "c89ebe6c47d991bd141224afa089f6a76e5533c4ed43e3ba3e2ca76ce54674a0",
+  "n": 627,
+  "dim": 384,
+  "model": "BAAI/bge-small-en-v1.5",
+  "strategy": "fixed",
+  "built_at": "2026-12-23T22:27:53+00:00"
+}

@@ -24,3 +24,4 @@ Each owner is responsible for their module's code and tests. The reviewer runs t
 - Prompts are versioned files in `prompts/v1/`, `prompts/v2/`, … — never hard-coded in code.
 
 Changes to `src/schemas/` affect every module, so they go through a PR that the whole team looks at.
+- Data and RAG hand-off for the agent layer: [`docs/data_and_rag_handoff.md`](data_and_rag_handoff.md).
