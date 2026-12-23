@@ -104,7 +104,8 @@ def test_evidence_for_uses_stored_results_without_searching():
         return [0.0] * len(texts)
 
     service = RetrievalService(load_index(), embed_query=CountingEmbedder(), scorer=scorer)
-    req = next(r for r in get_card("chevening_scholarship").requirements if r.requirement_id.endswith("work-experience"))
+    reqs = get_card("chevening_scholarship").requirements
+    req = next(r for r in reqs if r.requirement_id.endswith("work-experience"))
     t = time.perf_counter()
     results = service.evidence_for(req.requirement_id)
     assert time.perf_counter() - t < 0.5 and calls == []
