@@ -28,6 +28,10 @@ PAGES = [
 MANIFEST = {"DOC_A": {"publication_date": "2026-01-01"}, "DOC_B": {"publication_date": "2026-01-01"}}
 
 
+def status(tmp_path, pages=PAGES, model="model-x"):
+    return cache_status("section", model_name=model, pages=pages, manifest=MANIFEST, cache_dir=tmp_path)
+
+
 def build(tmp_path, pages=PAGES, model="model-x", emb=None):
     emb = emb or CountingEmbedder()
     idx = load_index("section", embedders=(emb, emb), model_name=model, pages=pages, manifest=MANIFEST,
@@ -47,20 +51,20 @@ def test_cache_hit_embeds_nothing(tmp_path):
 def test_changed_text_is_stale_and_rebuilt(tmp_path):
     build(tmp_path)
     changed = [dict(PAGES[0], clean_text=PAGES[0]["clean_text"] + " one more sentence."), PAGES[1]]
-    assert cache_status("section", model_name="model-x", pages=changed, manifest=MANIFEST, cache_dir=tmp_path) == "stale"
+    assert status(tmp_path, pages=changed) == "stale"
     _, emb = build(tmp_path, pages=changed)
     assert emb.docs > 0
 
 
 def test_other_model_is_stale_and_rebuilt(tmp_path):
     build(tmp_path)
-    assert cache_status("section", model_name="model-y", pages=PAGES, manifest=MANIFEST, cache_dir=tmp_path) != "current"
+    assert status(tmp_path, model="model-y") != "current"
     _, emb = build(tmp_path, model="model-y")
     assert emb.docs > 0
 
 
 def test_missing_cache_is_reported(tmp_path):
-    assert cache_status("section", model_name="model-x", pages=PAGES, manifest=MANIFEST, cache_dir=tmp_path) == "missing"
+    assert status(tmp_path) == "missing"
 
 
 @pytest.mark.parametrize("damage", ["truncate_vectors", "bad_json"])
@@ -71,7 +75,7 @@ def test_damaged_cache_rebuilds(tmp_path, damage):
         npy.write_bytes(npy.read_bytes()[:40])
     else:
         meta.write_text("{not json", encoding="utf-8")
-    assert cache_status("section", model_name="model-x", pages=PAGES, manifest=MANIFEST, cache_dir=tmp_path) != "current"
+    assert status(tmp_path) != "current"
     again, emb = build(tmp_path)
     assert emb.docs == len(idx.chunks)
     assert json.loads(meta.read_text(encoding="utf-8"))["key"] == again.key
