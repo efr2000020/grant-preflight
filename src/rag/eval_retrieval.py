@@ -27,7 +27,13 @@ from collections import Counter
 from pathlib import Path
 
 from src.rag.chunking import STRATEGIES, chunk_pages, load_pages
-from src.rag.retrieval import BM25Retriever, DenseRetriever, Filter, HybridRetriever, Reranked
+from src.rag.retrieval import (
+    BM25Retriever,
+    DenseRetriever,
+    Filter,
+    HybridRetriever,
+    Reranked,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES = REPO_ROOT / "data" / "finetune" / "generated" / "examples_verified.jsonl"

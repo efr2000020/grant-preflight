@@ -11,6 +11,8 @@ pymupdf>=1.24,<2
 rank-bm25>=0.2.2,<0.3
 # Dense retrieval and reranking run on fastembed (ONNX, no PyTorch); sentence-transformers is the fallback.
 fastembed>=0.4,<1
+# Country names in the checker's applicant text (src/programs/excerpt.py), e.g. EG -> Egypt.
+pycountry>=24,<27
 sentence-transformers>=3.0,<7
 chromadb>=0.5,<2
 jinja2>=3.1.4,<4
