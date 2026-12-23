@@ -124,13 +124,20 @@ class DenseRetriever:
         chunks: Sequence[CorpusChunk],
         embed: Callable[[list[str]], np.ndarray] | None = None,
         embed_query: Callable[[list[str]], np.ndarray] | None = None,
+        vectors: np.ndarray | None = None,
     ):
+        """`vectors`: precomputed document vectors in chunk order (src/rag/index.py); then nothing is embedded."""
         self.chunks = list(chunks)
-        if embed is None:
+        if embed is None and embed_query is None:
             embed, embed_query = default_embedders()
         self.embed = embed
         self.embed_query = embed_query or embed
-        self._matrix = self._normalise(self.embed([index_text(c) for c in self.chunks]))
+        if vectors is not None:
+            if len(vectors) != len(self.chunks):
+                raise ValueError(f"{len(vectors)} vectors for {len(self.chunks)} chunks")
+            self._matrix = self._normalise(vectors)
+        else:
+            self._matrix = self._normalise(self.embed([index_text(c) for c in self.chunks]))
         self._query_cache: dict[str, np.ndarray] = {}
 
     @staticmethod
