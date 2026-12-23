@@ -47,8 +47,15 @@ class AgeRule(_Strict):
 
 
 class RequiredCitizenshipRule(_Strict):
+    """Holding any of these citizenships passes.
+
+    `list_complete` False: the documents only show some of the eligible countries (Chevening: only the Egypt
+    page is in the corpus), so a citizenship not listed is unknown, never a fail.
+    """
+
     kind: Literal["required_citizenship"] = "required_citizenship"
     any_of: list[CountryCode] = Field(..., min_length=1)
+    list_complete: bool = Field(True, description="False when the corpus shows only part of the eligible list")
 
 
 class ExcludedCitizenshipRule(_Strict):

@@ -53,3 +53,36 @@ def test_code_rules_only_where_wording_is_absolute():
         if req.check_kind == "code":
             hedged = ("as a rule", "normally", "should", "desirable", "in principle")
             assert not any(w in req.text.lower() for w in hedged), req.requirement_id
+
+
+# ---------- every judgement rule says why it needs the model (Task 5) ----------
+
+REASONS_PATH = Path(__file__).resolve().parents[1] / "data" / "model_reasons.json"
+# The plan's four kinds, plus "date_not_in_corpus": the rule is exact but the documents never say on which
+# date it is measured (Türkiye's age limits, DAAD's "funding period begins").
+REASON_KINDS = {"hedged_wording", "information_not_in_form", "needs_interpretation", "list_not_in_corpus",
+                "date_not_in_corpus"}
+
+
+def _reasons():
+    return json.loads(REASONS_PATH.read_text(encoding="utf-8"))["reasons"]
+
+
+def test_every_model_rule_has_a_reason():
+    model_rules = {r.requirement_id for _, r in REQUIREMENTS if r.check_kind == "model"}
+    reasons = _reasons()
+    assert set(reasons) == model_rules, (sorted(model_rules - set(reasons)), sorted(set(reasons) - model_rules))
+    for rid, entry in reasons.items():
+        assert entry["reason"] in REASON_KINDS, rid
+        assert len(entry["note"]) > 20, rid
+
+
+def test_no_list_rule_when_the_list_is_in_the_corpus():
+    # A rule may only blame a missing list if Egypt really is on no page of its program's documents.
+    for rid, entry in _reasons().items():
+        if entry["reason"] != "list_not_in_corpus":
+            continue
+        program_id = rid.split("-")[0]
+        docs = set(CARDS[program_id].source_doc_ids)
+        found = [k for k, page in PAGES.items() if k[0] in docs and "egypt" in page["clean_text"].lower()]
+        assert not found, f"{rid}: Egypt is listed at {found}; make it an exact rule instead"

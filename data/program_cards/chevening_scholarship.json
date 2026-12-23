@@ -13,6 +13,7 @@
   "official_url": "https://www.chevening.org/resource-hub/guidance/eligibility/",
   "source_doc_ids": [
     "CHEVENING_ELIGIBILITY_2026",
+    "CHEVENING_EGYPT_2027_28",
     "CHEVENING_WORK_EXPERIENCE_2026",
     "CHEVENING_SCHOLARSHIPS_2026"
   ],
@@ -23,16 +24,24 @@
   "requirements": [
     {
       "requirement_id": "chevening_scholarship-eligible-country",
-      "text": "Be a citizen of a Chevening-eligible country or territory.",
+      "text": "Applications for 2027-2028 Chevening Scholarships are now closed.",
+      "context": "Chevening in Egypt",
       "category": "citizenship",
       "applies_to_levels": [],
-      "check_kind": "model",
+      "check_kind": "code",
+      "rule": {
+        "kind": "required_citizenship",
+        "any_of": [
+          "EG"
+        ],
+        "list_complete": false
+      },
       "source": {
         "kind": "corpus",
-        "doc_id": "CHEVENING_ELIGIBILITY_2026",
+        "doc_id": "CHEVENING_EGYPT_2027_28",
         "page": 1,
         "page_label": "p. 1",
-        "section": "You are not eligible for a Chevening Scholarship if you:"
+        "section": "Chevening in Egypt"
       }
     },
     {
@@ -160,7 +169,7 @@
       }
     }
   ],
-    "review_status": "verified",
+  "review_status": "draft",
   "verified_by": "mahmoudeldin41-sudo",
   "last_verified": "2026-12-21"
 }

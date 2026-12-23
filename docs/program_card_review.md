@@ -82,3 +82,21 @@ Claude; approval rests with the data owner.
   parents, so the full check must.
 - Türkiye also excludes people who have lost Turkish citizenship; the form records current
   citizenships only.
+
+# Two country rules made exact (24 December 2026)
+
+Both cards are back to `draft` until Mahmoud re-approves them. While they are drafts, their pages are not
+accepted as verified citations, so the 11 test cases that reach these rules fail the citation check on purpose.
+
+| Rule | Before | Now | Evidence |
+|---|---|---|---|
+| `gks_korea-designated-country` | model: "NIIED designated countries" (p. 8), list not used | code: `required_citizenship`, the 74 countries of the Embassy Track quota table | `GKS_U_GUIDELINES_2027` p. 4, row "19 Egypt 2 1 - 3" (Egypt: 2 General + 1 R-GKS places). 74 rows read from the page, matching its "156 scholars from 74 countries" line |
+| `chevening_scholarship-eligible-country` | model: the eligible-country list was not in the corpus | code: `required_citizenship` EG with `list_complete: false` | New document `CHEVENING_EGYPT_2027_28` (chevening.org/scholarship/egypt/, captured 23 Dec 2026), p. 1 "Chevening in Egypt ... Applications for 2027-2028 Chevening Scholarships are now closed." |
+
+- `list_complete: false` (new field, needs team review) means the documents prove only Egypt: an Egyptian
+  passes, any other citizenship is `unknown` ("check the official country list"), never `fail`.
+- Chevening's "Apply" page (not added to the corpus) lists countries only from Albania to Bhutan and tells
+  applicants to find their country page by citizenship. That is why the Egypt country page, not the Apply
+  page, is the evidence.
+- Every remaining judgement rule now has a written reason in `data/model_reasons.json` (32 rules:
+  19 need interpretation, 5 hedged wording, 4 information not in the form, 4 date not in the corpus).

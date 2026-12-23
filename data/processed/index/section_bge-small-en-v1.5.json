@@ -1,8 +1,8 @@
 {
-  "key": "1b775fd9714ec64f6b1ee82f50d08d32e754fdd3e97f7014397b6f4f921ef84a",
-  "n": 548,
+  "key": "4b35bc4a159b3e9aa9de31333c4b275ed33f6b009c2c4b061bd8e4a5033e1348",
+  "n": 557,
   "dim": 384,
   "model": "BAAI/bge-small-en-v1.5",
   "strategy": "section",
-  "built_at": "2026-12-23T22:02:49+00:00"
+  "built_at": "2026-12-23T22:21:57+00:00"
 }

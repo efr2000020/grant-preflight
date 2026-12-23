@@ -487,6 +487,7 @@
     },
     "RequiredCitizenshipRule": {
       "additionalProperties": false,
+      "description": "Holding any of these citizenships passes.\n\n`list_complete` False: the documents only show some of the eligible countries (Chevening: only the Egypt\npage is in the corpus), so a citizenship not listed is unknown, never a fail.",
       "properties": {
         "kind": {
           "const": "required_citizenship",
@@ -501,6 +502,12 @@
           "minItems": 1,
           "title": "Any Of",
           "type": "array"
+        },
+        "list_complete": {
+          "default": true,
+          "description": "False when the corpus shows only part of the eligible list",
+          "title": "List Complete",
+          "type": "boolean"
         }
       },
       "required": [

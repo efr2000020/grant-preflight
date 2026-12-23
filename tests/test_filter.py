@@ -314,3 +314,28 @@ def test_except_fields_match_whole_words(fields, expected):
     p = profile(goal__target_program_id="stipendium_hungaricum", goal__target_level="bachelor",
                 goal__target_fields=fields, personal__date_of_birth="2010-01-01")
     assert outcome(p, "stipendium_hungaricum", "min-age") == expected
+
+
+# ---------- citizenship lists: complete vs only partly in the corpus (Task 5) ----------
+
+
+def test_citizenship_missing_from_a_partial_list_is_unknown_not_fail():
+    r = req({"kind": "required_citizenship", "any_of": ["EG"], "list_complete": False})
+    assert check_requirement(profile(), r).outcome == "pass"
+    assert check_requirement(profile(personal__citizenships=["JO"]), r).outcome == "unknown"
+
+
+def test_citizenship_missing_from_a_complete_list_fails():
+    r = req({"kind": "required_citizenship", "any_of": ["EG"]})
+    assert check_requirement(profile(personal__citizenships=["JO"]), r).outcome == "fail"
+
+
+def test_gks_designated_countries_are_checked_exactly():
+    assert outcome(profile(), "gks_korea", "designated-country") == "pass"
+    assert outcome(profile(personal__citizenships=["JO"]), "gks_korea", "designated-country") == "pass"
+    assert outcome(profile(personal__citizenships=["FR"]), "gks_korea", "designated-country") == "fail"
+
+
+def test_chevening_eligible_country_passes_egyptians_and_never_fails_others():
+    assert outcome(profile(), "chevening_scholarship", "eligible-country") == "pass"
+    assert outcome(profile(personal__citizenships=["JO"]), "chevening_scholarship", "eligible-country") == "unknown"

@@ -74,6 +74,13 @@ def _required_citizenship(p: ApplicantProfile, r: RequiredCitizenshipRule) -> Ou
     held = set(p.personal.citizenships)
     if held & set(r.any_of):
         return "pass", f"Holds {_countries(sorted(held & set(r.any_of)))} citizenship.", ["personal.citizenships"]
+    if not r.list_complete:
+        return (
+            "unknown",
+            f"The documents only confirm {_countries(r.any_of)}; {_countries(p.personal.citizenships)} is not "
+            "listed in them, so check the official country list.",
+            ["personal.citizenships"],
+        )
     return (
         "fail",
         f"Needs citizenship of {_countries(r.any_of)}; holds {_countries(p.personal.citizenships)}.",

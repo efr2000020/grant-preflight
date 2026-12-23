@@ -1,7 +1,7 @@
 {
- "key": "cce09c3f32aa61157967ad0fccbd7499291a7f4a587caf31a1165564d4d7918d",
+ "key": "b8b34ec9265e5cc083a29039ffd619bd529f61b0985f7a304e10a2075ab29310",
  "k": 5,
- "built_at": "2026-12-23T22:06:03+00:00",
+ "built_at": "2026-12-23T22:23:18+00:00",
  "rules": {
   "chevening_fellowship-citizenship": [
    {
@@ -190,39 +190,39 @@
   ],
   "chevening_scholarship-eligible-country": [
    {
-    "chunk_id": "CHEVENING_ELIGIBILITY_2026-p1-s1",
-    "doc_id": "CHEVENING_ELIGIBILITY_2026",
+    "chunk_id": "CHEVENING_EGYPT_2027_28-p1-s1",
+    "doc_id": "CHEVENING_EGYPT_2027_28",
     "page": 1,
     "page_label": "p. 1",
-    "score": 7.9618
+    "score": 9.9867
    },
    {
-    "chunk_id": "CHEVENING_ELIGIBILITY_2026-p1-s2",
-    "doc_id": "CHEVENING_ELIGIBILITY_2026",
-    "page": 1,
-    "page_label": "p. 1",
-    "score": 5.8723
+    "chunk_id": "CHEVENING_EGYPT_2027_28-p2-s2",
+    "doc_id": "CHEVENING_EGYPT_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 8.4301
    },
    {
-    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p7-s1",
-    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
-    "page": 7,
-    "page_label": "p. 7",
-    "score": -0.1348
+    "chunk_id": "CHEVENING_EGYPT_2027_28-p8-s1",
+    "doc_id": "CHEVENING_EGYPT_2027_28",
+    "page": 8,
+    "page_label": "p. 8",
+    "score": 6.8954
    },
    {
-    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p5-s2",
-    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
-    "page": 5,
-    "page_label": "p. 5",
-    "score": -0.456
+    "chunk_id": "CHEVENING_EGYPT_2027_28-p2-s1",
+    "doc_id": "CHEVENING_EGYPT_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": 4.1544
    },
    {
-    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p4-s2",
-    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
-    "page": 4,
-    "page_label": "p. 4",
-    "score": -0.4998
+    "chunk_id": "CHEVENING_EGYPT_2027_28-p3-s1",
+    "doc_id": "CHEVENING_EGYPT_2027_28",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 3.9819
    }
   ],
   "chevening_scholarship-return-home": [
@@ -345,6 +345,13 @@
     "score": 6.3482
    },
    {
+    "chunk_id": "CHEVENING_EGYPT_2027_28-p2-s2",
+    "doc_id": "CHEVENING_EGYPT_2027_28",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -3.7051
+   },
+   {
     "chunk_id": "CHEVENING_WORK_EXPERIENCE_2026-p1-s1",
     "doc_id": "CHEVENING_WORK_EXPERIENCE_2026",
     "page": 1,
@@ -364,13 +371,6 @@
     "page": 1,
     "page_label": "p. 1",
     "score": -4.556
-   },
-   {
-    "chunk_id": "CHEVENING_SCHOLARSHIPS_2026-p2-s3",
-    "doc_id": "CHEVENING_SCHOLARSHIPS_2026",
-    "page": 2,
-    "page_label": "p. 2",
-    "score": -4.8847
    }
   ],
   "chevening_scholarship-no-british-citizenship": [
@@ -1559,39 +1559,39 @@
   ],
   "gks_korea-designated-country": [
    {
-    "chunk_id": "GKS_U_GUIDELINES_2027-p8-s1",
+    "chunk_id": "GKS_U_GUIDELINES_2027-p4-s1",
     "doc_id": "GKS_U_GUIDELINES_2027",
-    "page": 8,
-    "page_label": "p. 8",
-    "score": 9.2293
+    "page": 4,
+    "page_label": "p. 4",
+    "score": 6.472
    },
    {
-    "chunk_id": "GKS_U_GUIDELINES_2027-p35-s1",
+    "chunk_id": "GKS_U_GUIDELINES_2027-p4-s3",
     "doc_id": "GKS_U_GUIDELINES_2027",
-    "page": 35,
-    "page_label": "p. 35",
-    "score": 7.228
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -2.1512
    },
    {
-    "chunk_id": "GKS_U_GUIDELINES_2027-p35-s3",
+    "chunk_id": "GKS_U_GUIDELINES_2027-p4-s2",
     "doc_id": "GKS_U_GUIDELINES_2027",
-    "page": 35,
-    "page_label": "p. 35",
-    "score": 2.1807
+    "page": 4,
+    "page_label": "p. 4",
+    "score": -2.8802
    },
    {
-    "chunk_id": "GKS_U_GUIDELINES_2027-p38-s3",
+    "chunk_id": "GKS_U_GUIDELINES_2027-p3-s2",
     "doc_id": "GKS_U_GUIDELINES_2027",
-    "page": 38,
-    "page_label": "p. 38",
-    "score": 1.7584
+    "page": 3,
+    "page_label": "p. 3",
+    "score": -3.4147
    },
    {
-    "chunk_id": "GKS_U_GUIDELINES_2027-p10-s1",
+    "chunk_id": "GKS_U_GUIDELINES_2027-p19-s2",
     "doc_id": "GKS_U_GUIDELINES_2027",
-    "page": 10,
-    "page_label": "p. 10",
-    "score": 0.9581
+    "page": 19,
+    "page_label": "p. 19",
+    "score": -4.4306
    }
   ],
   "gks_korea-grades": [
