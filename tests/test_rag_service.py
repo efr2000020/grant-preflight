@@ -113,3 +113,31 @@ def test_evidence_for_uses_stored_results_without_searching():
     assert check_citations([r.citation for r in results], retrieved_ids(results)) == []
     with pytest.raises(ValueError, match="Unknown requirement"):
         service.evidence_for("no-such-rule")
+
+
+# ---------- 24 Dec review ----------
+
+
+def test_an_empty_program_list_is_an_error_not_a_whole_corpus_search(service):
+    with pytest.raises(ValueError, match="No programs"):
+        service.search("English test", program_ids=set(), k=3)
+    with pytest.raises(ValueError, match="No programs"):
+        service.search("English test", program_ids=[], k=3)
+
+
+def test_stale_stored_evidence_is_refused_at_use(service, tmp_path):
+    import json
+
+    stale = tmp_path / "rule_evidence.json"
+    stale.write_text(json.dumps({"key": "built-for-another-corpus", "rules": {"r-1": []}}), encoding="utf-8")
+    service.evidence_path = stale
+    with pytest.raises(RuntimeError, match="python -m src.rag.index --build"):
+        service.evidence_for("r-1")
+
+
+def test_evidence_key_covers_every_retrieval_setting(monkeypatch):
+    from src.rag import index, retrieval
+
+    before = index._evidence_key("i", "c")
+    monkeypatch.setattr(retrieval, "KEEP_TOP", retrieval.KEEP_TOP + 1)
+    assert index._evidence_key("i", "c") != before

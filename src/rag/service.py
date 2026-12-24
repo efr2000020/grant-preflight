@@ -5,7 +5,8 @@
     for r in results: r.chunk.text, r.citation, r.flagged
 
 The setup is the one measured best in docs/retrieval_results.md: section chunks, BM25 + dense
-(BAAI/bge-small-en-v1.5) fused by reciprocal rank fusion, cross-encoder rerank of the top 20 candidates. Every
+(BAAI/bge-small-en-v1.5) fused by reciprocal rank fusion, cross-encoder rerank of the top 20 candidates plus each
+retriever's own top 3 (so a first place in one retriever is never lost in fusion). Every
 result passes the injection screen (src/safety/injection.py) and carries a page citation. Filter by program
 whenever the program is known: unfiltered search finds small programs less often (measured 23 Dec 2026).
 
@@ -20,7 +21,14 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 
 from src.rag.citations import citation_for
-from src.rag.index import RetrievalIndex, load_index
+from src.rag.index import (
+    EVIDENCE_PATH,
+    RetrievalIndex,
+    _evidence_key,
+    cards_key,
+    load_index,
+    load_rule_evidence,
+)
 from src.rag.retrieval import (
     BM25Retriever,
     DenseRetriever,
@@ -68,6 +76,7 @@ class RetrievalService:
         hybrid = HybridRetriever([BM25Retriever(index.chunks), dense])
         self._retriever = Reranked(hybrid, scorer or cross_encoder_scorer(), depth=rerank_depth)
         self._evidence: dict | None = None
+        self.evidence_path = EVIDENCE_PATH
 
     @classmethod
     def load(cls) -> RetrievalService:
@@ -75,10 +84,15 @@ class RetrievalService:
 
     def evidence_for(self, requirement_id: str) -> list[Retrieved]:
         """The stored evidence for one card requirement (python -m src.rag.index --build): no live search."""
-        from src.rag.index import load_rule_evidence
-
         if self._evidence is None:
-            self._evidence = load_rule_evidence()["rules"]
+            stored = load_rule_evidence(self.evidence_path)
+            expected = _evidence_key(self.index.key, cards_key())
+            if stored.get("key") != expected:
+                raise RuntimeError(
+                    "The stored rule evidence was built for another corpus, card set or search setting. "
+                    "Rebuild it: python -m src.rag.index --build"
+                )
+            self._evidence = stored["rules"]
         refs = self._evidence.get(requirement_id)
         if refs is None:
             raise ValueError(f"Unknown requirement id: {requirement_id}")
@@ -98,6 +112,8 @@ class RetrievalService:
             raise ValueError("Questions must be in English: the corpus and the retrieval models are English-only.")
         if not tokenize(query or ""):
             raise ValueError("The query is empty.")
+        if program_ids is not None and not program_ids:
+            raise ValueError("No programs given: pass None to search every program, or at least one program id.")
         unknown = set(program_ids or ()) - self.programs
         if unknown:
             raise ValueError(f"Unknown program id(s): {', '.join(sorted(unknown))}")

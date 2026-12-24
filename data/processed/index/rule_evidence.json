@@ -1,7 +1,7 @@
 {
- "key": "9afd75db0e096366abe60a967ccfd983f2cec5136606c1974fa2a3fac20606fb",
+ "key": "0cc65734e495cf5a9a94b7fc218297ab802d02bc04faa76aafe7b2b25ef288ff",
  "k": 5,
- "built_at": "2026-12-24T18:53:39+00:00",
+ "built_at": "2026-12-24T19:26:52+00:00",
  "rules": {
   "chevening_fellowship-citizenship": [
    {
@@ -1476,11 +1476,11 @@
     "score": -10.4989
    },
    {
-    "chunk_id": "GKS_U_GUIDELINES_2027-p16-s2",
+    "chunk_id": "GKS_U_GUIDELINES_2027-p34-s1",
     "doc_id": "GKS_U_GUIDELINES_2027",
-    "page": 16,
-    "page_label": "p. 16",
-    "score": -10.7562
+    "page": 34,
+    "page_label": "p. 34",
+    "score": -10.7487
    }
   ],
   "gks_korea-no-bachelor-holders": [
@@ -2010,6 +2010,13 @@
     "score": 6.966
    },
    {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s1",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -8.1178
+   },
+   {
     "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p3-s1",
     "doc_id": "MEXT_EGYPT_RESEARCH_2027",
     "page": 3,
@@ -2029,13 +2036,6 @@
     "page": 10,
     "page_label": "p. 10",
     "score": -9.0402
-   },
-   {
-    "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p1-s2",
-    "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
-    "page": 1,
-    "page_label": "p. 1",
-    "score": -9.4915
    }
   ],
   "mext_japan-research-grade-doctorate": [
@@ -2047,6 +2047,13 @@
     "score": 6.966
    },
    {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s1",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -8.1178
+   },
+   {
     "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p3-s1",
     "doc_id": "MEXT_EGYPT_RESEARCH_2027",
     "page": 3,
@@ -2066,13 +2073,6 @@
     "page": 10,
     "page_label": "p. 10",
     "score": -9.0402
-   },
-   {
-    "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p1-s2",
-    "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
-    "page": 1,
-    "page_label": "p. 1",
-    "score": -9.4915
    }
   ],
   "mext_japan-research-affiliation": [
@@ -2232,6 +2232,13 @@
     "score": 9.6467
    },
    {
+    "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p3-s3",
+    "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 8.2169
+   },
+   {
     "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p4-s2",
     "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
     "page": 4,
@@ -2251,13 +2258,6 @@
     "page": 3,
     "page_label": "p. 3",
     "score": 6.4436
-   },
-   {
-    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p3-s3",
-    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
-    "page": 3,
-    "page_label": "p. 3",
-    "score": 6.3431
    }
   ],
   "mext_japan-kosen-egyptian": [

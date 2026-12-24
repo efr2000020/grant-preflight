@@ -147,9 +147,12 @@ def cards_key(cards_dir: Path = CARDS_DIR) -> str:
 
 
 def _evidence_key(index_key_: str, cards_key_: str) -> str:
+    from src.rag import retrieval
     from src.rag.service import RERANK_DEPTH
 
-    return hashlib.sha256(f"{index_key_}|{cards_key_}|k={EVIDENCE_K}|depth={RERANK_DEPTH}".encode()).hexdigest()
+    # Every setting that changes which pages a rule gets, so a change makes the stored evidence stale.
+    settings = f"k={EVIDENCE_K}|depth={RERANK_DEPTH}|keep_top={retrieval.KEEP_TOP}|rrf={retrieval.RRF_K}"
+    return hashlib.sha256(f"{index_key_}|{cards_key_}|{settings}".encode()).hexdigest()
 
 
 def load_rule_evidence(path: Path = EVIDENCE_PATH) -> dict:
