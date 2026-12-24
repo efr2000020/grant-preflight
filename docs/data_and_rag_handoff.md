@@ -18,6 +18,11 @@ python -m src.rag.index --check     # current / stale / missing
 python -m src.rag.index --build     # reuses saved vectors when the chunks are unchanged (5-6 min otherwise)
 ```
 
+After any change to a PDF, `data/excluded_pages.json`, a program card or the search settings, run
+`python -m src.rag.ingest_pipeline` (the corpus gate) and then `python -m src.rag.index --build`. The agents will
+not run on outdated evidence: `evidence_for` raises an error naming that command instead of returning old pages.
+If only the saved vectors are outdated, the first search rebuilds them itself, which takes 3-5 minutes.
+
 ## What the agents call
 
 | Step | Call | Returns | Time (measured, CPU) |
@@ -27,7 +32,7 @@ python -m src.rag.index --build     # reuses saved vectors when the chunks are u
 | Rules left for the model | `rules_for_model(profile, program_ids, service)` (`src/programs/model_rules.py`) | `ModelCheck(program_id, requirement, evidence)`; evidence was looked up in advance | 6 ms per rule's evidence |
 | Text for the tuned checker | `applicant_excerpt(profile, requirement)` and `checker_user_message(requirement, excerpt)` (`src/programs/excerpt.py`) | the user turn, in the exact training format | under 1 ms |
 | Map the checker's answer | `to_rule_outcome(label)` | met -> pass, not_met -> fail, needs_human_review -> unknown; anything else raises | |
-| Free question about a program | `RetrievalService.load().search(question, program_ids=[...], k=5)` (`src/rag/service.py`) | `Retrieved(chunk, citation, score, flagged)`, screened for injected text and cited | load 0.7 s once; about 1 s per question (cross-encoder rerank) |
+| Free question about a program | `RetrievalService.load().search(question, program_ids=[...], k=5)` (`src/rag/service.py`) | `Retrieved(chunk, citation, score, flagged)`, screened for injected text and cited | load 0.7 s once; about 1-1.4 s per question (cross-encoder rerank) |
 
 Both form types use the same pieces:
 
@@ -35,6 +40,14 @@ Both form types use the same pieces:
   `rules_for_model(profile, [result.filter.program_id], service)`.
 - **Open submission** (`mode = recommend`): `run_preflight` -> `result.recommendation`; then
   `rules_for_model(profile, top_for_deep_check(result.recommendation), service)`.
+
+Search: always pass the programs in play. An empty list is an error (it used to search every program); pass
+`None` only for a deliberate whole-corpus search, which is much weaker for applicant questions. Questions must be
+in English. The reranker sees the fused top 20 plus each retriever's own top 3, so an exact quote that keyword
+search ranks first is never lost.
+
+Every text value in the form (summaries, job titles, employers, institutions, fields) is screened for
+instructions before it reaches any model; wrap what you put in a prompt with `wrap_untrusted` as well.
 
 Rules: exact rules are decided in code and never sent to a model. Only judgement rules (`check_kind = model`)
 go to the tuned checker, one rule at a time. Every citation passes `check_citations` (`src/schemas/evidence.py`).
