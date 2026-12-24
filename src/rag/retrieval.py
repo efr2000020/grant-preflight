@@ -34,11 +34,11 @@ def _fastembed_available() -> bool:
 
 
 RRF_K = 60
+KEEP_TOP = 3  # each retriever's first places always reach the reranker (see HybridRetriever.candidates)
 
 _TOKEN = re.compile(r"[a-z0-9]+(?:[.'’][a-z0-9]+)*")
 _STOP = frozenset(
-    "a an and are as at be by for from has have in is it its of on or that the their this to was were will with "
-    "you your must may can should not".split()
+    ["a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "have", "in", "is", "it", "its", "of", "on", "or", "that", "the", "their", "this", "to", "was", "were", "will", "with", "you", "your", "must", "may", "can", "should", "not"]
 ) - {"not"}
 
 
@@ -115,7 +115,9 @@ def default_embedders(model_name: str = DEFAULT_EMBED_MODEL):
 
 
 def sentence_transformer_embedder(model_name: str = DEFAULT_EMBED_MODEL) -> Callable[[list[str]], np.ndarray]:
-    from sentence_transformers import SentenceTransformer  # loaded only when dense retrieval is used
+    from sentence_transformers import (
+        SentenceTransformer,  # loaded only when dense retrieval is used
+    )
 
     model = SentenceTransformer(model_name)
 
@@ -184,6 +186,23 @@ class HybridRetriever:
         ranked = sorted(fused.items(), key=lambda kv: (-kv[1], kv[0]))[:k]
         return [Hit(by_id[cid], score) for cid, score in ranked]
 
+    def candidates(self, query: str, k: int, flt: Filter | None = None, keep_top: int = KEEP_TOP) -> list[Hit]:
+        """Fused top k, plus each retriever's own top `keep_top` if fusion left them out.
+
+        Fusion rewards chunks that every retriever ranks moderately well, so a chunk ranked first by one retriever
+        and missed by another can fall below k (measured: a word-for-word rule quote, BM25 rank 1, fused rank 21).
+        The reranker then never sees it. Adding each retriever's first places keeps it in play; the reranker
+        decides the order.
+        """
+        hits = self.search(query, k, flt)
+        seen = {h.chunk.chunk_id for h in hits}
+        for r in self.retrievers:
+            for hit in r.search(query, keep_top, flt):
+                if hit.chunk.chunk_id not in seen:
+                    seen.add(hit.chunk.chunk_id)
+                    hits.append(Hit(hit.chunk, 0.0))
+        return hits
+
 
 def cross_encoder_scorer(model_name: str = DEFAULT_RERANK_MODEL) -> Callable[[str, list[str]], list[float]]:
     if _fastembed_available():
@@ -210,7 +229,8 @@ class Reranked:
         self.name = f"{base.name}+rerank"
 
     def search(self, query: str, k: int = 10, flt: Filter | None = None) -> list[Hit]:
-        candidates = self.base.search(query, self.depth, flt)
+        pool = getattr(self.base, "candidates", None)
+        candidates = pool(query, self.depth, flt) if pool else self.base.search(query, self.depth, flt)
         if not candidates:
             return []
         scores = self.scorer(query, [index_text(h.chunk) for h in candidates])

@@ -70,7 +70,7 @@ def test_missing_cache_is_reported(tmp_path):
 @pytest.mark.parametrize("damage", ["truncate_vectors", "bad_json"])
 def test_damaged_cache_rebuilds(tmp_path, damage):
     idx, _ = build(tmp_path)
-    npy, meta = sorted(tmp_path.glob("*.npy"))[0], sorted(tmp_path.glob("*.json"))[0]
+    npy, meta = min(tmp_path.glob("*.npy")), min(tmp_path.glob("*.json"))
     if damage == "truncate_vectors":
         npy.write_bytes(npy.read_bytes()[:40])
     else:
@@ -121,8 +121,11 @@ def test_changed_card_makes_evidence_stale(tmp_path):
 
     cards = tmp_path / "cards"
     shutil.copytree(CARDS_DIR, cards)
-    first = sorted(cards.glob("*.json"))[0]
-    first.write_text(first.read_text(encoding="utf-8").replace('"', '"', 1) + "\n", encoding="utf-8")
+    first = min(cards.glob("*.json"))
+    # A real edit, not just whitespace: the program's name changes, so its card hash must change.
+    card = json.loads(first.read_text(encoding="utf-8"))
+    card["name"] += " (edited)"
+    first.write_text(json.dumps(card, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     assert evidence_status(cards_dir=cards) == "stale"
 
 

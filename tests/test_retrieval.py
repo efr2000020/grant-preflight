@@ -21,6 +21,7 @@ from src.rag.retrieval import (
     Hit,
     HybridRetriever,
     Reranked,
+    index_text,
     tokenize,
 )
 
@@ -225,3 +226,33 @@ def test_every_program_is_found_with_the_chosen_setup():
     unfiltered = evaluate(service._retriever, qs, by_program=False)
     assert all(v["recall@10"] == 1.0 for v in filtered["per_program"].values()), filtered["per_program"]
     assert all(v["recall@10"] >= 0.85 for v in unfiltered["per_program"].values()), unfiltered["per_program"]
+
+
+# ---------- a first place in one retriever always reaches the reranker (24 Dec review) ----------
+
+
+def _one_strong_many_moderate(chunks):
+    # "star" is first for keyword search and missing from dense search; 25 other chunks sit at the same middling
+    # rank in both, so fusion ranks every one of them above "star" (2/(60+r) > 1/61 for r <= 58).
+    star, rest = chunks["fixed"][0], chunks["fixed"][1:26]
+    keyword = _Fixed("bm25", [Hit(star, 9.0)] + [Hit(c, 1.0) for c in rest])
+    dense = _Fixed("dense", [Hit(c, 1.0) for c in rest])
+    return star, HybridRetriever([keyword, dense])
+
+
+def test_fusion_alone_can_push_a_first_place_below_the_rerank_depth(chunks):
+    star, hybrid = _one_strong_many_moderate(chunks)
+    assert star.chunk_id not in {h.chunk.chunk_id for h in hybrid.search("q", 20)}
+
+
+def test_each_retrievers_first_places_reach_the_reranker(chunks):
+    star, hybrid = _one_strong_many_moderate(chunks)
+    seen = []
+
+    def scorer(query, texts):
+        seen.extend(texts)
+        return [1.0 if t == index_text(star) else 0.0 for t in texts]
+
+    top = Reranked(hybrid, scorer=scorer, depth=20).search("q", 5)
+    assert top[0].chunk.chunk_id == star.chunk_id
+    assert len(seen) <= 20 + 3 * 2  # at most each retriever's top 3 on top of the depth

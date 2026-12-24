@@ -17,7 +17,7 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from src.rag.ingest_pipeline import run_pipeline  # noqa: E402
+from src.rag.ingest_pipeline import run_pipeline
 
 REQUIRED_PACKAGES = ["pydantic", "openai", "langgraph", "pypdf", "pymupdf", "rank_bm25", "chromadb", "streamlit"]
 
@@ -51,7 +51,7 @@ def main(argv: list[str] | None = None) -> int:
 
 def check_retrieval_files() -> tuple[bool, str]:
     """The saved embeddings and rule evidence must match the current corpus and cards (src/rag/index.py)."""
-    import src.rag.index as index
+    from src.rag import index
 
     status, evidence = index.cache_status(), index.evidence_status()
     message = f"saved index: {status}; rule evidence: {evidence}"
