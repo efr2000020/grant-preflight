@@ -109,3 +109,14 @@ Review fixes, 24 December 2026 (before approval):
   materials science and agriculture are "may fit" (neutral): the page lists area names only. DAAD's arts list now
   follows the page's "Fine Art/Design/Film" (graphic, interior, fashion, product and industrial design). Urban
   planning stays unmatched: the page names Urban Design only.
+
+Approved, 24 December 2026 (Mahmoud's instruction, after a page-by-page check by Claude):
+- Checked against the PDF pages as rendered, not only the extracted text: GKS pp. 4 and 8 (all 74 table rows and
+  their codes; Egypt row 19: General 2, R-GKS 1, total 3; the UIC exception), Chevening Egypt p. 1 (rule text,
+  heading, capture stamp 23/12/26 and address), Eiffel p. 2 (the seven areas) and DAAD p. 1 (the four arts
+  programmes, "Fine Art/Design/Film").
+- Every rule on both cards (15) quotes its page word for word, with the page label used by the other cards.
+- Field matching rebuilt before approval: word stems (e.g. "biolog*", "econom*") so word forms match; `no_match`
+  only for fields clearly outside all seven Eiffel areas; any field the data cannot place is neutral (it does not
+  move the program). Tested on 100+ field names (`tests/test_recommend_fairness.py`).
+- `gks_korea`, `chevening_scholarship` and `data/program_fields.json` set to `verified`.

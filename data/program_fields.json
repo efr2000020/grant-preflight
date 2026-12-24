@@ -1,6 +1,6 @@
 {
-  "about": "Fields of study per program, quoted from the corpus. Field data never excludes a program; it only orders programs inside a group and adds a cited reason. match_terms are the team's reading of each area (lower-case words matched whole in the applicant's target fields) and need review.",
-  "review_status": "draft",
+  "about": "Fields of study per program, quoted from the corpus. Field data never excludes a program; it only orders programs inside a group and adds a cited reason. match_terms are the team's reading of each area (lower-case words matched whole, or by word start when they end in *) and need review.",
+  "review_status": "verified",
   "programs": {
     "france_eiffel": {
       "status": "listed",
@@ -11,98 +11,129 @@
         {
           "name": "Biology and Health",
           "match_terms": [
-            "biology",
+            "biolog*",
+            "biochem*",
+            "biomed*",
+            "biotech*",
+            "bioinformatic*",
+            "biophys*",
+            "biostatistic*",
             "health",
-            "medicine",
-            "medical",
-            "pharmacy",
-            "dentistry",
-            "nursing",
-            "biotechnology",
-            "biomedical",
+            "medic*",
+            "pharma*",
+            "dent*",
+            "nurs*",
+            "veterin*",
+            "microbio*",
+            "genet*",
+            "neuro*",
+            "immun*",
+            "physiolog*",
+            "anatom*",
+            "epidemiolog*",
+            "nutrition",
             "life sciences"
           ]
         },
         {
           "name": "Ecological Transition",
           "match_terms": [
-            "ecology",
-            "ecological",
-            "environment",
-            "environmental",
-            "climate",
-            "sustainability",
+            "ecolog*",
+            "environment*",
+            "climat*",
+            "sustainab*",
             "energy",
-            "renewable"
+            "renewable*"
           ]
         },
         {
           "name": "Mathematics and Digital Technology",
           "match_terms": [
-            "mathematics",
-            "statistics",
-            "computer science",
-            "computer engineering",
-            "computing",
-            "data science",
+            "mathemat*",
+            "statistic*",
+            "comput*",
+            "data",
             "artificial intelligence",
             "machine learning",
-            "informatics",
+            "informatic*",
             "information technology",
             "information systems",
-            "cybersecurity",
+            "cyber*",
             "software",
-            "digital technology"
+            "digital technology",
+            "operations research",
+            "actuar*"
           ]
         },
         {
           "name": "Engineering Sciences",
           "match_terms": [
-            "engineering"
+            "engineer*",
+            "mechatron*",
+            "robotic*"
           ]
         },
         {
           "name": "French History, Language, and Civilization",
           "match_terms": [
             "french",
-            "francophone"
+            "francophon*"
           ]
         },
         {
           "name": "Law and Political Science",
           "match_terms": [
             "law",
+            "laws",
             "legal",
-            "political science",
-            "politics",
-            "international relations"
+            "politic*",
+            "international relations",
+            "public policy"
           ]
         },
         {
           "name": "Economics and Management",
           "match_terms": [
-            "economics",
-            "management",
-            "business",
-            "finance",
-            "accounting",
-            "marketing"
+            "econom*",
+            "manag*",
+            "business*",
+            "financ*",
+            "account*",
+            "marketing",
+            "bank*",
+            "supply chain",
+            "logistic*",
+            "commerce"
           ]
         }
       ],
       "page_label": "p. 2",
-      "unclear_terms": [
-        "chemistry",
-        "physics",
-        "geology",
-        "earth science",
-        "earth sciences",
-        "materials science",
-        "agriculture",
-        "agronomy",
-        "food science"
+      "outside_terms": [
+        "art",
+        "arts",
+        "fine art*",
+        "design",
+        "music",
+        "film",
+        "theatre",
+        "theater",
+        "dance",
+        "literature",
+        "history",
+        "language",
+        "languages",
+        "linguistic*",
+        "translation",
+        "arabic",
+        "education",
+        "psycholog*",
+        "sociolog*",
+        "journalism",
+        "theolog*",
+        "philosoph*",
+        "religio*"
       ],
-      "unclear_note": "Exact or applied sciences that are not one of the four named technical areas; the page lists area names only, so the full check decides."
+      "matching_note": "match_terms ending in * match any word starting that way. Only outside_terms give no_match (clearly outside all seven areas); a field matching nothing is neutral: the page lists area names only, so the full check decides."
     },
     "daad": {
       "status": "all_fields_except",

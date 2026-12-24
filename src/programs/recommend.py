@@ -63,8 +63,14 @@ def _field_data(card: ProgramCard) -> dict:
 
 
 def _hits(terms: list[str], fields: list[str]) -> bool:
+    """Whole-word match; a term ending in * matches any word that starts with it ("bio*" -> "biochemistry")."""
     text = " ".join(f.lower() for f in fields)
-    return any(re.search(rf"\b{re.escape(t)}\b", text) for t in terms)
+    for t in terms:
+        stem = t.endswith("*")
+        pattern = rf"\b{re.escape(t.rstrip('*'))}" + (r"\w*" if stem else r"\b")
+        if re.search(pattern, text):
+            return True
+    return False
 
 
 def field_match(card: ProgramCard, fields: list[str]) -> tuple[str, str | None, CorpusCitation | None]:
@@ -82,9 +88,9 @@ def field_match(card: ProgramCard, fields: list[str]) -> tuple[str, str | None, 
         hit = [a["name"] for a in data["areas"] if _hits(a["match_terms"], fields)]
         if hit:
             return "match", f"Your field ({your}) fits its listed area: {'; '.join(hit)} {src}", cite
-        if _hits(data.get("unclear_terms", []), fields):
-            return "neutral", f"Your field ({your}) may fit its listed areas; the full check decides {src}", cite
-        return "no_match", f"Your field ({your}) is not among its listed areas; the full check decides {src}", cite
+        if _hits(data.get("outside_terms", []), fields):
+            return "no_match", f"Your field ({your}) is not among its listed areas; the full check decides {src}", cite
+        return "neutral", f"Your field ({your}) may fit its listed areas; the full check decides {src}", cite
     excluded = [a["name"] for a in data["areas"] if _hits(a["match_terms"], fields)]
     if excluded:
         return "no_match", f"Your field ({your}) belongs to {excluded[0]}; the full check decides {src}", cite

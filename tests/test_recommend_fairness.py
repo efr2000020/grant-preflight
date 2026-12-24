@@ -180,7 +180,7 @@ def test_field_data_quotes_its_pages_and_covers_every_program():
     ("Digital marketing", "match", "neutral"),     # via marketing (Economics and Management)
     ("Graphic design", "no_match", "no_match"),    # DAAD: "Fine Art/Design/Film" programmes
     ("Interior design", "no_match", "no_match"),
-    ("Urban planning", "no_match", "neutral"),     # DAAD names Urban Design, not planning
+    ("Urban planning", "neutral", "neutral"),      # not named by Eiffel, not clearly outside; DAAD names Urban Design only
     ("Chemistry", "neutral", "neutral"),           # exact science, but none of Eiffel's named areas
     ("Physics", "neutral", "neutral"),
     ("Agriculture", "neutral", "neutral"),
@@ -191,3 +191,38 @@ def test_reviewed_field_matches(field, eiffel, daad):
 
     assert field_match(CARDS["france_eiffel"], [field])[0] == eiffel
     assert field_match(CARDS["daad"], [field])[0] == daad
+
+
+# A field is only "no_match" when it is clearly outside every listed area; a field the data cannot place is
+# neutral, so an applicant is never pushed down because their field's wording was not foreseen.
+@pytest.mark.parametrize("field", [
+    "Mathematical sciences", "Biological sciences", "Biochemistry", "Microbiology", "Genetics", "Neuroscience",
+    "Pharmaceutical sciences", "Economic development", "Banking", "Political sciences", "Laws", "Mechatronics",
+    "Data analytics", "Operations research", "Public policy", "Robotics", "Epidemiology",
+])
+def test_eiffel_word_forms_and_related_fields_match(field):
+    from src.programs.recommend import field_match
+
+    assert field_match(CARDS["france_eiffel"], [field])[0] == "match", field
+
+
+@pytest.mark.parametrize("field", ["Archaeology", "Hospitality", "Sports science", "Library science", "Aviation"])
+def test_eiffel_fields_it_cannot_place_are_neutral_not_pushed_down(field):
+    from src.programs.recommend import field_match
+
+    assert field_match(CARDS["france_eiffel"], [field])[0] == "neutral", field
+
+
+@pytest.mark.parametrize("field", ["Fine arts", "English literature", "Education", "Psychology", "Sociology",
+                                   "Journalism", "Music", "Theology", "Philosophy", "Arabic language"])
+def test_eiffel_fields_clearly_outside_the_seven_areas(field):
+    from src.programs.recommend import field_match
+
+    assert field_match(CARDS["france_eiffel"], [field])[0] == "no_match", field
+
+
+def test_a_stem_never_matches_an_unrelated_word():
+    from src.programs.recommend import field_match
+
+    assert field_match(CARDS["france_eiffel"], ["Biography writing"])[0] != "match"
+    assert field_match(CARDS["france_eiffel"], ["Bioinformatics"])[0] == "match"
