@@ -23,6 +23,7 @@ from src.schemas.applicant import ApplicantProfile, Degree
 from src.schemas.programs import Requirement
 
 MAX_WORDS = 78
+HEAD_MAX_WORDS = 25  # the study-goal line; the rest of the budget is for the facts the rule needs
 NOT_GIVEN = "not given on the form"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 HANDOFF = REPO_ROOT / "eval" / "checker_handoff" / "excerpts.jsonl"
@@ -140,6 +141,9 @@ def _head(p: ApplicantProfile) -> str:
     text = f"Applicant {p.applicant_id} applies for {LEVEL[p.goal.target_level]} study"
     text += f" in {fields}" if fields else ""
     text += f", starting {p.goal.target_start_year}" if p.goal.target_start_year else ""
+    words = text.split()
+    if len(words) > HEAD_MAX_WORDS:  # the rule's own facts come first; the goal line gives way
+        text = " ".join(words[: HEAD_MAX_WORDS - 1]) + " ..."
     return text + "."
 
 

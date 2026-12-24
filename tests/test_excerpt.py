@@ -136,3 +136,14 @@ def test_handoff_file_has_one_line_per_case_and_model_rule():
 class _NoEvidence:
     def evidence_for(self, requirement_id):
         return []
+
+
+def test_long_target_fields_never_crowd_out_what_the_rule_needs():
+    # 24 Dec review: five long target fields filled all 78 words and the grade rule's grade was cut.
+    d = json.loads(json.dumps(BASE))
+    long_field = "Sustainable urban water infrastructure engineering and climate adaptation policy for coastal megacities"
+    d["goal"]["target_fields"] = [long_field] * 5
+    text = applicant_excerpt(ApplicantProfile.model_validate(d), _req("gks_korea-grades"))
+    assert len(text.split()) <= MAX_WORDS
+    assert "GPA" in text or "%" in text
+    assert text.startswith(f"Applicant {d['applicant_id']} applies for master's study in Sustainable")
