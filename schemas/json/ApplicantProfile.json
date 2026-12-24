@@ -1,0 +1,553 @@
+{
+  "$defs": {
+    "Degree": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "secondary",
+            "associate",
+            "bachelor",
+            "master",
+            "doctorate",
+            "postdoc"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "field_of_study": {
+          "maxLength": 200,
+          "minLength": 2,
+          "title": "Field Of Study",
+          "type": "string"
+        },
+        "institution": {
+          "maxLength": 200,
+          "minLength": 2,
+          "title": "Institution",
+          "type": "string"
+        },
+        "country": {
+          "title": "Country",
+          "type": "string"
+        },
+        "start_date": {
+          "format": "date",
+          "title": "Start Date",
+          "type": "string"
+        },
+        "end_date": {
+          "description": "Completion date, or the expected one if not completed",
+          "format": "date",
+          "title": "End Date",
+          "type": "string"
+        },
+        "completed": {
+          "title": "Completed",
+          "type": "boolean"
+        },
+        "grade_percent": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grade Percent"
+        },
+        "gpa": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gpa"
+        },
+        "gpa_scale": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. 4.0 or 5.0",
+          "title": "Gpa Scale"
+        },
+        "egyptian_classification": {
+          "anyOf": [
+            {
+              "enum": [
+                "pass",
+                "good",
+                "very_good",
+                "excellent"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Egyptian Classification"
+        }
+      },
+      "required": [
+        "level",
+        "field_of_study",
+        "institution",
+        "country",
+        "start_date",
+        "end_date",
+        "completed"
+      ],
+      "title": "Degree",
+      "type": "object"
+    },
+    "FreeTextItem": {
+      "additionalProperties": false,
+      "description": "A project, course or certificate. Read by the model, never trusted as instructions.",
+      "properties": {
+        "title": {
+          "maxLength": 200,
+          "minLength": 2,
+          "title": "Title",
+          "type": "string"
+        },
+        "issuer": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issuer"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "maximum": 2100,
+              "minimum": 1950,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 1500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "FreeTextItem",
+      "type": "object"
+    },
+    "LanguageTest": {
+      "additionalProperties": false,
+      "properties": {
+        "test": {
+          "enum": [
+            "ielts_academic",
+            "toefl_ibt",
+            "toefl_itp",
+            "duolingo",
+            "pte_academic",
+            "cambridge_english",
+            "egyptian_university_english",
+            "goethe",
+            "testdaf",
+            "delf_dalf",
+            "topik",
+            "jlpt",
+            "tomer",
+            "other"
+          ],
+          "title": "Test",
+          "type": "string"
+        },
+        "overall_score": {
+          "minimum": 0,
+          "title": "Overall Score",
+          "type": "number"
+        },
+        "test_date": {
+          "format": "date",
+          "title": "Test Date",
+          "type": "string"
+        },
+        "level_label": {
+          "anyOf": [
+            {
+              "maxLength": 20,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For level-based tests, e.g. 'B2' or 'TOPIK 4'",
+          "title": "Level Label"
+        }
+      },
+      "required": [
+        "test",
+        "overall_score",
+        "test_date"
+      ],
+      "title": "LanguageTest",
+      "type": "object"
+    },
+    "PersonalInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "date_of_birth": {
+          "format": "date",
+          "title": "Date Of Birth",
+          "type": "string"
+        },
+        "citizenships": {
+          "description": "Every citizenship held, e.g. ['EG', 'HU']",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Citizenships",
+          "type": "array"
+        },
+        "country_of_residence": {
+          "title": "Country Of Residence",
+          "type": "string"
+        },
+        "status_in_residence_country": {
+          "default": "none",
+          "description": "'none' when living in a country of citizenship; otherwise the legal status held there",
+          "enum": [
+            "none",
+            "temporary_visa",
+            "permanent_resident",
+            "refugee_or_protected",
+            "asylum_seeker"
+          ],
+          "title": "Status In Residence Country",
+          "type": "string"
+        }
+      },
+      "required": [
+        "date_of_birth",
+        "citizenships",
+        "country_of_residence"
+      ],
+      "title": "PersonalInfo",
+      "type": "object"
+    },
+    "StudyGoal": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "check_one",
+            "recommend"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "target_program_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "program_id from the corpus; required in check_one mode",
+          "title": "Target Program Id"
+        },
+        "target_level": {
+          "enum": [
+            "secondary",
+            "associate",
+            "bachelor",
+            "master",
+            "doctorate",
+            "postdoc"
+          ],
+          "title": "Target Level",
+          "type": "string"
+        },
+        "target_fields": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Target Fields",
+          "type": "array"
+        },
+        "target_start_year": {
+          "anyOf": [
+            {
+              "maximum": 2035,
+              "minimum": 2026,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Start Year"
+        },
+        "preferred_countries": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Preferred Countries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "mode",
+        "target_level"
+      ],
+      "title": "StudyGoal",
+      "type": "object"
+    },
+    "WorkExperience": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "maxLength": 200,
+          "minLength": 2,
+          "title": "Role",
+          "type": "string"
+        },
+        "organization": {
+          "maxLength": 200,
+          "minLength": 2,
+          "title": "Organization",
+          "type": "string"
+        },
+        "sector": {
+          "enum": [
+            "academia",
+            "industry",
+            "government",
+            "ngo",
+            "self_employed",
+            "other"
+          ],
+          "title": "Sector",
+          "type": "string"
+        },
+        "position_type": {
+          "enum": [
+            "full_time",
+            "part_time",
+            "internship",
+            "volunteer",
+            "freelance"
+          ],
+          "title": "Position Type",
+          "type": "string"
+        },
+        "start_date": {
+          "format": "date",
+          "title": "Start Date",
+          "type": "string"
+        },
+        "end_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "None means the job is ongoing",
+          "title": "End Date"
+        },
+        "hours_per_week": {
+          "exclusiveMinimum": 0,
+          "maximum": 80,
+          "title": "Hours Per Week",
+          "type": "number"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 1500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "role",
+        "organization",
+        "sector",
+        "position_type",
+        "start_date",
+        "hours_per_week"
+      ],
+      "title": "WorkExperience",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "applicant_id": {
+      "description": "Synthetic id, never a real name",
+      "pattern": "^APP-[A-Z0-9-]{3,40}$",
+      "title": "Applicant Id",
+      "type": "string"
+    },
+    "submitted_on": {
+      "format": "date",
+      "title": "Submitted On",
+      "type": "string"
+    },
+    "accepted_disclaimer": {
+      "description": "The applicant saw the 'not official advice' disclaimer",
+      "title": "Accepted Disclaimer",
+      "type": "boolean"
+    },
+    "goal": {
+      "$ref": "#/$defs/StudyGoal"
+    },
+    "personal": {
+      "$ref": "#/$defs/PersonalInfo"
+    },
+    "education": {
+      "items": {
+        "$ref": "#/$defs/Degree"
+      },
+      "maxItems": 10,
+      "title": "Education",
+      "type": "array"
+    },
+    "language_tests": {
+      "items": {
+        "$ref": "#/$defs/LanguageTest"
+      },
+      "maxItems": 10,
+      "title": "Language Tests",
+      "type": "array"
+    },
+    "work_experience": {
+      "items": {
+        "$ref": "#/$defs/WorkExperience"
+      },
+      "maxItems": 20,
+      "title": "Work Experience",
+      "type": "array"
+    },
+    "projects": {
+      "items": {
+        "$ref": "#/$defs/FreeTextItem"
+      },
+      "maxItems": 20,
+      "title": "Projects",
+      "type": "array"
+    },
+    "courses": {
+      "items": {
+        "$ref": "#/$defs/FreeTextItem"
+      },
+      "maxItems": 30,
+      "title": "Courses",
+      "type": "array"
+    },
+    "certificates": {
+      "items": {
+        "$ref": "#/$defs/FreeTextItem"
+      },
+      "maxItems": 30,
+      "title": "Certificates",
+      "type": "array"
+    },
+    "experience_summary": {
+      "anyOf": [
+        {
+          "maxLength": 3000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Experience Summary"
+    },
+    "motivation_statement": {
+      "anyOf": [
+        {
+          "maxLength": 4000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Motivation Statement"
+    }
+  },
+  "required": [
+    "applicant_id",
+    "submitted_on",
+    "accepted_disclaimer",
+    "goal",
+    "personal"
+  ],
+  "title": "ApplicantProfile",
+  "type": "object"
+}

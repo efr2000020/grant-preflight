@@ -1,0 +1,250 @@
+{
+  "program_id": "mext_japan",
+  "name": "Japanese Government (MEXT) Scholarship, Embassy Recommendation",
+  "provider": "MEXT, via the Embassy of Japan in Egypt",
+  "host_countries": [
+    "JP"
+  ],
+  "levels": [
+    "associate",
+    "bachelor",
+    "master",
+    "doctorate"
+  ],
+  "audience": "students",
+  "open_to_egyptians": true,
+  "official_url": "https://www.eg.emb-japan.go.jp/itpr_en/11_000001_00151.html",
+  "source_doc_ids": [
+    "MEXT_EGYPT_RESEARCH_2027",
+    "MEXT_RESEARCH_GUIDELINES_2027",
+    "MEXT_UNDERGRADUATE_GUIDELINES_2027",
+    "MEXT_KOSEN_GUIDELINES_2027",
+    "MEXT_EGYPT_KOSEN_2027"
+  ],
+  "cycle": "2027",
+  "status": "closed",
+  "deadline": "2026-05-14",
+  "next_window_note": "Closed for the 2027 intake: the Embassy of Japan in Egypt took applications from 22 April to 14 May 2026 (research) and 21 May 2026 (college of technology). Recruitment for each intake runs between April and May of the previous year.",
+  "requirements": [
+    {
+      "requirement_id": "mext_japan-research-egyptian",
+      "text": "Egyptian Nationals",
+      "category": "citizenship",
+      "applies_to_levels": [
+        "master",
+        "doctorate"
+      ],
+      "check_kind": "code",
+      "rule": {
+        "kind": "required_citizenship",
+        "any_of": [
+          "EG"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+        "page": 2,
+        "page_label": "p. 2",
+        "section": "Minimum Qualifications and Conditions"
+      }
+    },
+    {
+      "requirement_id": "mext_japan-research-age",
+      "text": "Under the age of 35 as of April 1, 2027 (born on or after 2 April 1992)",
+      "category": "age",
+      "applies_to_levels": [
+        "master",
+        "doctorate"
+      ],
+      "check_kind": "code",
+      "rule": {
+        "kind": "age",
+        "as_of": "2027-04-01",
+        "max_age": 34,
+        "except_fields": []
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+        "page": 2,
+        "page_label": "p. 2",
+        "section": "Minimum Qualifications and Conditions"
+      }
+    },
+    {
+      "requirement_id": "mext_japan-research-grade",
+      "text": "Holders of Bachelor / Master / Doctor degree with a minimum average point on 75% / GPA 3 out of 4 (All courses you have enrolled in so far)",
+      "category": "grade",
+      "applies_to_levels": [
+        "master"
+      ],
+      "check_kind": "code",
+      "rule": {
+        "kind": "min_grade",
+        "level": "bachelor",
+        "min_percent": 75.0,
+        "min_gpa_4": 3.0
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+        "page": 2,
+        "page_label": "p. 2",
+        "section": "Minimum Qualifications and Conditions"
+      }
+    },
+    {
+      "requirement_id": "mext_japan-research-grade-doctorate",
+      "text": "Holders of Bachelor / Master / Doctor degree with a minimum average point on 75% / GPA 3 out of 4 (All courses you have enrolled in so far)",
+      "category": "grade",
+      "applies_to_levels": [
+        "doctorate"
+      ],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+        "page": 2,
+        "page_label": "p. 2",
+        "section": "Minimum Qualifications and Conditions"
+      }
+    },
+    {
+      "requirement_id": "mext_japan-research-affiliation",
+      "text": "Those who are currently belong to a university, research institution or a company employed, and are continuously studying the same field of what you wish to study in Japan.",
+      "category": "other",
+      "applies_to_levels": [
+        "master",
+        "doctorate"
+      ],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+        "page": 3,
+        "page_label": "p. 3",
+        "section": "Inquiry for the MEXT scholarship programs"
+      }
+    },
+    {
+      "requirement_id": "mext_japan-research-english",
+      "text": "Required Language Proficiency (Although it is not required to obtain a qualification, it is highly recommended that you have the same language proficiency as below) English: IELTS 6.0- / TOEFL iBT 79- / CEFR B2-",
+      "category": "language",
+      "applies_to_levels": [
+        "master",
+        "doctorate"
+      ],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "MEXT_EGYPT_RESEARCH_2027",
+        "page": 2,
+        "page_label": "p. 2",
+        "section": "Minimum Qualifications and Conditions"
+      }
+    },
+    {
+      "requirement_id": "mext_japan-undergraduate-age",
+      "text": "(2) Age: Applicants, in principle, must have been born on or after April 2, 2002.",
+      "category": "age",
+      "applies_to_levels": [
+        "bachelor"
+      ],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
+        "page": 3,
+        "page_label": "p. 3",
+        "section": "5. QUALIFICATIONS AND CONDITIONS"
+      }
+    },
+    {
+      "requirement_id": "mext_japan-undergraduate-schooling",
+      "text": "① Applicants who have completed 12 years of schooling in countries other than Japan.",
+      "category": "degree_level",
+      "applies_to_levels": [
+        "bachelor"
+      ],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
+        "page": 3,
+        "page_label": "p. 3",
+        "section": "5. QUALIFICATIONS AND CONDITIONS"
+      }
+    },
+    {
+      "requirement_id": "mext_japan-no-previous-grantees",
+      "text": "③ Those who are previous grantees of Japanese Government (MEXT) Scholarship programs",
+      "category": "other",
+      "applies_to_levels": [],
+      "check_kind": "human",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
+        "page": 4,
+        "page_label": "p. 4"
+      }
+    },
+    {
+      "requirement_id": "mext_japan-kosen-egyptian",
+      "text": "Minimum Qualification and Conditions Egyptian Nationals",
+      "category": "citizenship",
+      "applies_to_levels": [
+        "associate"
+      ],
+      "check_kind": "code",
+      "rule": {
+        "kind": "required_citizenship",
+        "any_of": [
+          "EG"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "MEXT_EGYPT_KOSEN_2027",
+        "page": 2,
+        "page_label": "p. 2",
+        "section": "Minimum Qualification and Conditions"
+      }
+    },
+    {
+      "requirement_id": "mext_japan-kosen-schooling",
+      "text": "The students those who graduated or will graduate from upper secondary school as of March 2027.",
+      "category": "degree_level",
+      "applies_to_levels": [
+        "associate"
+      ],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "MEXT_EGYPT_KOSEN_2027",
+        "page": 2,
+        "page_label": "p. 2",
+        "section": "Minimum Qualification and Conditions"
+      }
+    },
+    {
+      "requirement_id": "mext_japan-kosen-age",
+      "text": "(2) Age: Applicants, in principle, must be born on or after April 2, 2002.",
+      "category": "age",
+      "applies_to_levels": [
+        "associate"
+      ],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
+        "page": 2,
+        "page_label": "p. 2",
+        "section": "4. QUALIFICATIONS AND CONDITIONS"
+      }
+    }
+  ],
+  "review_status": "verified",
+  "last_verified": "2026-12-21",
+  "verified_by": "mahmoudeldin41-sudo"
+}

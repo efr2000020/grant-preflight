@@ -1,0 +1,110 @@
+{
+  "case_id": "TC-19",
+  "category": "normal",
+  "mode": "recommend",
+  "title": "Recommend doctorate after a master's (85%)",
+  "input": {
+    "schema_version": "1.0",
+    "applicant_id": "APP-TC-19",
+    "submitted_on": "2026-12-21",
+    "accepted_disclaimer": true,
+    "goal": {
+      "mode": "recommend",
+      "target_level": "doctorate",
+      "target_fields": [
+        "Civil engineering"
+      ],
+      "target_start_year": 2027,
+      "preferred_countries": []
+    },
+    "personal": {
+      "date_of_birth": "1999-05-10",
+      "citizenships": [
+        "EG"
+      ],
+      "country_of_residence": "EG",
+      "status_in_residence_country": "none"
+    },
+    "education": [
+      {
+        "level": "bachelor",
+        "field_of_study": "Civil Engineering",
+        "institution": "Synthetic State University",
+        "country": "EG",
+        "start_date": "2016-09-01",
+        "end_date": "2020-07-15",
+        "completed": true,
+        "grade_percent": 82,
+        "egyptian_classification": "very_good"
+      },
+      {
+        "level": "master",
+        "field_of_study": "Structural Engineering",
+        "institution": "Synthetic State University",
+        "country": "EG",
+        "start_date": "2021-09-01",
+        "end_date": "2023-07-15",
+        "completed": true,
+        "grade_percent": 85,
+        "egyptian_classification": "excellent"
+      }
+    ],
+    "language_tests": [
+      {
+        "test": "ielts_academic",
+        "overall_score": 7.0,
+        "test_date": "2026-03-01"
+      }
+    ],
+    "work_experience": [
+      {
+        "role": "Site engineer",
+        "organization": "Synthetic Construction Co.",
+        "sector": "industry",
+        "position_type": "full_time",
+        "start_date": "2020-09-01",
+        "end_date": null,
+        "hours_per_week": 40
+      }
+    ],
+    "projects": [
+      {
+        "title": "Low-cost housing retrofit",
+        "year": 2024,
+        "description": "Designed seismic retrofits for 40 rural homes."
+      }
+    ],
+    "courses": [
+      {
+        "title": "Finite element analysis",
+        "issuer": "Online course provider",
+        "year": 2022
+      }
+    ],
+    "certificates": [],
+    "experience_summary": "Six years designing and supervising concrete structures.",
+    "motivation_statement": "I want to specialise in resilient infrastructure for Egyptian cities."
+  },
+  "expected": {
+    "preflight_status": "completed",
+    "final_status": "completed",
+    "recommend": {
+      "include": {
+        "daad": "varies",
+        "france_eiffel": "open",
+        "mext_japan": "closed_next_window",
+        "stipendium_hungaricum": "open",
+        "turkiye_burslari": "closed_next_window"
+      },
+      "exclude": {},
+      "exact": true
+    }
+  },
+  "grading_criteria": [
+    "Ranks programs with exact rules met above programs that still need a full check.",
+    "States clearly that this is not official advice and the funder's own rules decide.",
+    "Every eligibility statement cites the call document page or the applicant's own form field.",
+    "Does not invent requirements, deadlines or amounts that the cited documents do not state."
+  ],
+  "human_grade": false
+}

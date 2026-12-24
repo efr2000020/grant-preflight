@@ -1,0 +1,105 @@
+{
+  "program_id": "chevening_fellowship",
+  "name": "Chevening British Library Coptic Collections Fellowship",
+  "provider": "UK FCDO and the British Library",
+  "host_countries": [
+    "GB"
+  ],
+  "levels": [
+    "postdoc"
+  ],
+  "audience": "researchers",
+  "open_to_egyptians": true,
+  "official_url": "https://www.chevening.org/fellowship/chevening-british-library-coptic-collections-fellowship/",
+  "source_doc_ids": [
+    "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+    "CHEVENING_FELLOWSHIPS_2026"
+  ],
+  "cycle": "2027-2028",
+  "status": "closed",
+  "deadline": "2026-10-27",
+  "next_window_note": "Closed for the 2027-2028 cycle (deadline 27 October 2026). Requires expert knowledge of Coptic.",
+  "requirements": [
+    {
+      "requirement_id": "chevening_fellowship-citizenship",
+      "text": "Be citizens of Egypt, Sudan, or Palestine.",
+      "category": "citizenship",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "required_citizenship",
+        "any_of": [
+          "EG",
+          "SD",
+          "PS"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+        "page": 3,
+        "page_label": "p. 3",
+        "section": "Eligibility criteria"
+      }
+    },
+    {
+      "requirement_id": "chevening_fellowship-residence",
+      "text": "Applicants should normally be resident in one of these countries, however citizens of these countries who are resident elsewhere in the Middle East and North Africa region in Chevening eligible, ODA-eligible countries (Iran, Iraq, Jordan, Lebanon, Libya, Morocco, Syria, Tunisia, Yemen) may also apply.",
+      "category": "residence",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+        "page": 3,
+        "page_label": "p. 3",
+        "section": "Eligibility criteria"
+      }
+    },
+    {
+      "requirement_id": "chevening_fellowship-postgraduate",
+      "text": "Have a postgraduate level qualification (or equivalent professional training or experience in a relevant area) at the time of application",
+      "category": "degree_level",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+        "page": 3,
+        "page_label": "p. 3",
+        "section": "Eligibility criteria"
+      }
+    },
+    {
+      "requirement_id": "chevening_fellowship-experience",
+      "text": "Have significant professional and/or academic research experience (at least five years)",
+      "category": "work_experience",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+        "page": 3,
+        "page_label": "p. 3",
+        "section": "Eligibility criteria"
+      }
+    },
+    {
+      "requirement_id": "chevening_fellowship-coptic",
+      "text": "Have excellent knowledge of Coptic (Sahidic or Bohairic), with knowledge of Arabic and/or Greek desirable",
+      "category": "language",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "CHEVENING_COPTIC_FELLOWSHIP_2027_28",
+        "page": 3,
+        "page_label": "p. 3",
+        "section": "Eligibility criteria"
+      }
+    }
+  ],
+  "review_status": "verified",
+  "last_verified": "2026-12-21",
+  "verified_by": "mahmoudeldin41-sudo"
+}

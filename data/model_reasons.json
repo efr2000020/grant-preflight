@@ -1,0 +1,133 @@
+{
+  "about": "Why each judgement rule (check_kind 'model') is left to the model. Each note was written after reading the cited page. Kinds: hedged_wording, information_not_in_form, needs_interpretation, list_not_in_corpus, date_not_in_corpus.",
+  "reasons": {
+    "chevening_fellowship-coptic": {
+      "reason": "information_not_in_form",
+      "note": "The form has no Coptic test or level; only free text (courses, certificates, summary) can show it, and Arabic/Greek is only 'desirable'."
+    },
+    "chevening_fellowship-experience": {
+      "reason": "needs_interpretation",
+      "note": "'Significant professional and/or academic research experience' is not hours of work; judging five years of research experience needs the job descriptions."
+    },
+    "chevening_fellowship-postgraduate": {
+      "reason": "needs_interpretation",
+      "note": "A postgraduate degree passes in code terms, but 'or equivalent professional training or experience in a relevant area' needs judgement."
+    },
+    "chevening_fellowship-residence": {
+      "reason": "hedged_wording",
+      "note": "Says applicants 'should normally' live in the listed countries and allows MENA residents too; code must not exclude on 'normally'."
+    },
+    "daad-degree-recency": {
+      "reason": "hedged_wording",
+      "note": "Starts with 'As a rule' and says 'should', so a degree older than 6 years must not be excluded in code."
+    },
+    "daad-first-degree": {
+      "reason": "date_not_in_corpus",
+      "note": "The call says the first degree must be done 'by the time the funding period begins' but the page gives no start date for the funding period."
+    },
+    "daad-research-not-in-germany": {
+      "reason": "needs_interpretation",
+      "note": "'Entire doctorate at a German university' needs the applicant's study plan; one ongoing degree country cannot show a split doctorate."
+    },
+    "daad-research-who": {
+      "reason": "needs_interpretation",
+      "note": "Doctorate outside Germany, or a post-doc up to 4 years after the doctorate; which counts as a 'research institution' and where an ongoing doctorate is done needs reading."
+    },
+    "erasmus_mundus-first-degree": {
+      "reason": "needs_interpretation",
+      "note": "A first degree passes, but 'a recognised equivalent level of learning according to national legislation' needs judgement."
+    },
+    "erasmus_mundus-mobility": {
+      "reason": "information_not_in_form",
+      "note": "Depends on the two study countries of the chosen EMJM programme, which the form does not hold; the applicant's residence alone cannot decide it."
+    },
+    "france_eiffel-fields": {
+      "reason": "needs_interpretation",
+      "note": "The seven eligible areas are on FRANCE_EIFFEL_2027 p. 2; matching the applicant's free-text field to them needs judgement (field data added in Task 8)."
+    },
+    "france_eiffel-new-doctoral": {
+      "reason": "needs_interpretation",
+      "note": "'Not already studying in France and not enrolled in a French institution' needs current enrolment, which the form only shows through degree dates and countries."
+    },
+    "fulbright_egypt-english": {
+      "reason": "needs_interpretation",
+      "note": "'Excellent command of English' gives no test or score, so no exact threshold exists."
+    },
+    "fulbright_egypt-faculty": {
+      "reason": "needs_interpretation",
+      "note": "Full-time faculty at an Egyptian university or researcher at an Egyptian research center; the form has the job and sector but not the employer's country or rank."
+    },
+    "fulbright_egypt_masters-grade-sciences": {
+      "reason": "needs_interpretation",
+      "note": "Applies only to 'applicants in the sciences'; deciding whether the applicant's field is a science needs judgement."
+    },
+    "gks_korea-grades": {
+      "reason": "information_not_in_form",
+      "note": "Any one of three options passes; option 2 (top 20% of the class) is not in the form, so a low percentage alone cannot fail it."
+    },
+    "gks_korea-graduation-by": {
+      "reason": "needs_interpretation",
+      "note": "A document deadline for expected graduates (certificate by 31 December 2026), not a separate eligibility test; the model reads it with the expected end date."
+    },
+    "invest_your_talent_italy-english-b2": {
+      "reason": "needs_interpretation",
+      "note": "The call asks for a certification 'starting from level B2' without naming tests or score conversions."
+    },
+    "invest_your_talent_italy-no-italian-degree": {
+      "reason": "needs_interpretation",
+      "note": "'Currently studying at an Italian university' can include exchange or non-degree study that the form's degree list does not hold."
+    },
+    "invest_your_talent_italy-permanent-residence": {
+      "reason": "needs_interpretation",
+      "note": "Egypt is on the list (IYT_CALL_2026_27 p. 2), but the rule ties citizenship to permanent residence in the same country; the form does not say whether residence is permanent."
+    },
+    "mext_japan-kosen-age": {
+      "reason": "hedged_wording",
+      "note": "'In principle' allows exceptions, so code must not exclude on the birth date."
+    },
+    "mext_japan-kosen-schooling": {
+      "reason": "needs_interpretation",
+      "note": "'Graduated or will graduate from upper secondary school as of March 2027' gives a month, not a day, and maps to the form's secondary level only by reading."
+    },
+    "mext_japan-research-affiliation": {
+      "reason": "needs_interpretation",
+      "note": "Being 'continuously studying the same field' you wish to study in Japan needs a comparison of free-text fields and jobs."
+    },
+    "mext_japan-research-english": {
+      "reason": "hedged_wording",
+      "note": "The page says a qualification is 'not required' and only 'highly recommended'."
+    },
+    "mext_japan-research-grade-doctorate": {
+      "reason": "needs_interpretation",
+      "note": "The 75% / GPA 3 average is over 'all courses you have enrolled in so far', across degrees; the form holds one grade per degree."
+    },
+    "mext_japan-undergraduate-age": {
+      "reason": "hedged_wording",
+      "note": "'In principle' allows exceptions, so code must not exclude on the birth date."
+    },
+    "mext_japan-undergraduate-schooling": {
+      "reason": "information_not_in_form",
+      "note": "Needs 12 years of schooling outside Japan; the form does not hold years of schooling."
+    },
+    "turkiye_burslari-age-doctorate": {
+      "reason": "date_not_in_corpus",
+      "note": "The criteria page gives no date on which age is measured, so 'under 35' cannot be checked exactly."
+    },
+    "turkiye_burslari-age-master": {
+      "reason": "date_not_in_corpus",
+      "note": "The criteria page gives no date on which age is measured, so 'under 30' cannot be checked exactly."
+    },
+    "turkiye_burslari-age-undergraduate": {
+      "reason": "date_not_in_corpus",
+      "note": "The criteria page gives no date on which age is measured, so 'under 21' cannot be checked exactly."
+    },
+    "turkiye_burslari-grade-health-sciences": {
+      "reason": "needs_interpretation",
+      "note": "The 90% minimum applies only to Medicine, Dentistry and Pharmacy candidates; whether the target field is one of them needs judgement."
+    },
+    "turkiye_burslari-not-enrolled-in-turkey": {
+      "reason": "needs_interpretation",
+      "note": "The sentence is garbled ('at the level of education will apply'); it reads as excluding those enrolled in Türkiye at the level they apply for."
+    }
+  }
+}

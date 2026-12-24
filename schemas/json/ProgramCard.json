@@ -1,0 +1,912 @@
+{
+  "$defs": {
+    "AgeRule": {
+      "additionalProperties": false,
+      "description": "Age on `as_of`, in whole years. Either bound may be open.",
+      "properties": {
+        "kind": {
+          "const": "age",
+          "default": "age",
+          "title": "Kind",
+          "type": "string"
+        },
+        "as_of": {
+          "format": "date",
+          "title": "As Of",
+          "type": "string"
+        },
+        "min_age": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Age"
+        },
+        "max_age": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Inclusive: 35 means 'not over 35'",
+          "title": "Max Age"
+        },
+        "except_fields": {
+          "description": "Lower-case keywords; if any target field contains one, the rule cannot exclude (e.g. 'dance')",
+          "items": {
+            "type": "string"
+          },
+          "title": "Except Fields",
+          "type": "array"
+        }
+      },
+      "required": [
+        "as_of"
+      ],
+      "title": "AgeRule",
+      "type": "object"
+    },
+    "CorpusCitation": {
+      "additionalProperties": false,
+      "description": "A chunk of an official scholarship document.",
+      "properties": {
+        "kind": {
+          "const": "corpus",
+          "default": "corpus",
+          "title": "Kind",
+          "type": "string"
+        },
+        "doc_id": {
+          "description": "doc_id from data/corpus_manifest.csv",
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "chunk_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Retrieved chunk id; None only for hand-written program cards",
+          "title": "Chunk Id"
+        },
+        "page": {
+          "description": "page_number in data/processed/clean_pages.jsonl",
+          "minimum": 0,
+          "title": "Page",
+          "type": "integer"
+        },
+        "page_label": {
+          "description": "Page as printed, e.g. 'p. 291'",
+          "title": "Page Label",
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Nearest heading",
+          "title": "Section"
+        }
+      },
+      "required": [
+        "doc_id",
+        "page",
+        "page_label"
+      ],
+      "title": "CorpusCitation",
+      "type": "object"
+    },
+    "DegreeRecencyRule": {
+      "additionalProperties": false,
+      "description": "The most recent degree at `level` was completed at most `max_years` before `as_of`.",
+      "properties": {
+        "kind": {
+          "const": "degree_recency",
+          "default": "degree_recency",
+          "title": "Kind",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "secondary",
+            "associate",
+            "bachelor",
+            "master",
+            "doctorate",
+            "postdoc"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "max_years": {
+          "exclusiveMinimum": 0,
+          "title": "Max Years",
+          "type": "number"
+        },
+        "as_of": {
+          "format": "date",
+          "title": "As Of",
+          "type": "string"
+        }
+      },
+      "required": [
+        "level",
+        "max_years",
+        "as_of"
+      ],
+      "title": "DegreeRecencyRule",
+      "type": "object"
+    },
+    "ExcludedCitizenshipRule": {
+      "additionalProperties": false,
+      "description": "Holding any of these citizenships, even alongside another, excludes the applicant.",
+      "properties": {
+        "kind": {
+          "const": "excluded_citizenship",
+          "default": "excluded_citizenship",
+          "title": "Kind",
+          "type": "string"
+        },
+        "countries": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Countries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "countries"
+      ],
+      "title": "ExcludedCitizenshipRule",
+      "type": "object"
+    },
+    "ExcludedResidenceRule": {
+      "additionalProperties": false,
+      "description": "Living in any of these countries at the time of application excludes the applicant.",
+      "properties": {
+        "kind": {
+          "const": "excluded_residence",
+          "default": "excluded_residence",
+          "title": "Kind",
+          "type": "string"
+        },
+        "countries": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Countries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "countries"
+      ],
+      "title": "ExcludedResidenceRule",
+      "type": "object"
+    },
+    "ExcludedStatusRule": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "excluded_status",
+          "default": "excluded_status",
+          "title": "Kind",
+          "type": "string"
+        },
+        "statuses": {
+          "items": {
+            "enum": [
+              "none",
+              "temporary_visa",
+              "permanent_resident",
+              "refugee_or_protected",
+              "asylum_seeker"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Statuses",
+          "type": "array"
+        },
+        "in_countries": {
+          "description": "Empty means in any country",
+          "items": {
+            "type": "string"
+          },
+          "title": "In Countries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "statuses"
+      ],
+      "title": "ExcludedStatusRule",
+      "type": "object"
+    },
+    "GradeRule": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "min_grade",
+          "default": "min_grade",
+          "title": "Kind",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "secondary",
+            "associate",
+            "bachelor",
+            "master",
+            "doctorate",
+            "postdoc"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "min_percent": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Percent"
+        },
+        "min_classification": {
+          "anyOf": [
+            {
+              "enum": [
+                "pass",
+                "good",
+                "very_good",
+                "excellent"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Classification"
+        },
+        "min_gpa_4": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 4,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Alternative minimum on a 4.0 GPA scale ('75% / GPA 3')",
+          "title": "Min Gpa 4"
+        }
+      },
+      "required": [
+        "level"
+      ],
+      "title": "GradeRule",
+      "type": "object"
+    },
+    "LanguageOption": {
+      "additionalProperties": false,
+      "properties": {
+        "test": {
+          "enum": [
+            "ielts_academic",
+            "toefl_ibt",
+            "toefl_itp",
+            "duolingo",
+            "pte_academic",
+            "cambridge_english",
+            "egyptian_university_english",
+            "goethe",
+            "testdaf",
+            "delf_dalf",
+            "topik",
+            "jlpt",
+            "tomer",
+            "other"
+          ],
+          "title": "Test",
+          "type": "string"
+        },
+        "min_score": {
+          "minimum": 0,
+          "title": "Min Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "test",
+        "min_score"
+      ],
+      "title": "LanguageOption",
+      "type": "object"
+    },
+    "LanguageRule": {
+      "additionalProperties": false,
+      "description": "Any one of the listed tests at or above its minimum, taken within `max_age_years` of `as_of`.",
+      "properties": {
+        "kind": {
+          "const": "language_min",
+          "default": "language_min",
+          "title": "Kind",
+          "type": "string"
+        },
+        "any_of": {
+          "items": {
+            "$ref": "#/$defs/LanguageOption"
+          },
+          "minItems": 1,
+          "title": "Any Of",
+          "type": "array"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of"
+        },
+        "max_age_years": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Test validity window, e.g. 2 years",
+          "title": "Max Age Years"
+        }
+      },
+      "required": [
+        "any_of"
+      ],
+      "title": "LanguageRule",
+      "type": "object"
+    },
+    "MaxDegreeRule": {
+      "additionalProperties": false,
+      "description": "Holding a completed degree at this level or higher excludes the applicant (e.g. GKS-U: no bachelor's holders).",
+      "properties": {
+        "kind": {
+          "const": "max_degree",
+          "default": "max_degree",
+          "title": "Kind",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "secondary",
+            "associate",
+            "bachelor",
+            "master",
+            "doctorate",
+            "postdoc"
+          ],
+          "title": "Level",
+          "type": "string"
+        }
+      },
+      "required": [
+        "level"
+      ],
+      "title": "MaxDegreeRule",
+      "type": "object"
+    },
+    "MinDegreeRule": {
+      "additionalProperties": false,
+      "description": "A degree at this level or higher.\n\n`completed_by` None: the degree must already be completed on the submission date.\n`completed_by` a date: a completed degree, or one whose expected end_date is on or before that date.",
+      "properties": {
+        "kind": {
+          "const": "min_degree",
+          "default": "min_degree",
+          "title": "Kind",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "secondary",
+            "associate",
+            "bachelor",
+            "master",
+            "doctorate",
+            "postdoc"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "completed_by": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degree must be completed (or expected) by this date",
+          "title": "Completed By"
+        }
+      },
+      "required": [
+        "level"
+      ],
+      "title": "MinDegreeRule",
+      "type": "object"
+    },
+    "RequiredCitizenshipRule": {
+      "additionalProperties": false,
+      "description": "Holding any of these citizenships passes.\n\n`list_complete` False: the documents only show some of the eligible countries (Chevening: only the Egypt\npage is in the corpus), so a citizenship not listed is unknown, never a fail.",
+      "properties": {
+        "kind": {
+          "const": "required_citizenship",
+          "default": "required_citizenship",
+          "title": "Kind",
+          "type": "string"
+        },
+        "any_of": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Any Of",
+          "type": "array"
+        },
+        "list_complete": {
+          "default": true,
+          "description": "False when the corpus shows only part of the eligible list",
+          "title": "List Complete",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "any_of"
+      ],
+      "title": "RequiredCitizenshipRule",
+      "type": "object"
+    },
+    "Requirement": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "description": "'<program_id>-<short-name>'",
+          "pattern": "^[a-z0-9_]+-[A-Za-z0-9_.-]+$",
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "text": {
+          "description": "Copied word for word from the cited page",
+          "minLength": 10,
+          "title": "Text",
+          "type": "string"
+        },
+        "context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Verbatim heading the text depends on, e.g. 'The following ... are NOT eligible:'",
+          "title": "Context"
+        },
+        "category": {
+          "enum": [
+            "citizenship",
+            "residence",
+            "status",
+            "age",
+            "degree_level",
+            "degree_recency",
+            "grade",
+            "language",
+            "work_experience",
+            "field",
+            "documents",
+            "commitment",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "applies_to_levels": {
+          "description": "Empty means every level the program offers",
+          "items": {
+            "enum": [
+              "secondary",
+              "associate",
+              "bachelor",
+              "master",
+              "doctorate",
+              "postdoc"
+            ],
+            "type": "string"
+          },
+          "title": "Applies To Levels",
+          "type": "array"
+        },
+        "check_kind": {
+          "enum": [
+            "code",
+            "model",
+            "human"
+          ],
+          "title": "Check Kind",
+          "type": "string"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "age": "#/$defs/AgeRule",
+                  "degree_recency": "#/$defs/DegreeRecencyRule",
+                  "excluded_citizenship": "#/$defs/ExcludedCitizenshipRule",
+                  "excluded_residence": "#/$defs/ExcludedResidenceRule",
+                  "excluded_status": "#/$defs/ExcludedStatusRule",
+                  "language_min": "#/$defs/LanguageRule",
+                  "max_degree": "#/$defs/MaxDegreeRule",
+                  "min_degree": "#/$defs/MinDegreeRule",
+                  "min_grade": "#/$defs/GradeRule",
+                  "required_citizenship": "#/$defs/RequiredCitizenshipRule",
+                  "residence": "#/$defs/ResidenceRule",
+                  "work_experience_min": "#/$defs/WorkExperienceRule"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/AgeRule"
+                },
+                {
+                  "$ref": "#/$defs/RequiredCitizenshipRule"
+                },
+                {
+                  "$ref": "#/$defs/ExcludedCitizenshipRule"
+                },
+                {
+                  "$ref": "#/$defs/ExcludedStatusRule"
+                },
+                {
+                  "$ref": "#/$defs/ResidenceRule"
+                },
+                {
+                  "$ref": "#/$defs/ExcludedResidenceRule"
+                },
+                {
+                  "$ref": "#/$defs/MinDegreeRule"
+                },
+                {
+                  "$ref": "#/$defs/MaxDegreeRule"
+                },
+                {
+                  "$ref": "#/$defs/DegreeRecencyRule"
+                },
+                {
+                  "$ref": "#/$defs/GradeRule"
+                },
+                {
+                  "$ref": "#/$defs/LanguageRule"
+                },
+                {
+                  "$ref": "#/$defs/WorkExperienceRule"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule"
+        },
+        "source": {
+          "$ref": "#/$defs/CorpusCitation"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "text",
+        "category",
+        "check_kind",
+        "source"
+      ],
+      "title": "Requirement",
+      "type": "object"
+    },
+    "ResidenceRule": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "residence",
+          "default": "residence",
+          "title": "Kind",
+          "type": "string"
+        },
+        "any_of": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Any Of",
+          "type": "array"
+        }
+      },
+      "required": [
+        "any_of"
+      ],
+      "title": "ResidenceRule",
+      "type": "object"
+    },
+    "WorkExperienceRule": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "work_experience_min",
+          "default": "work_experience_min",
+          "title": "Kind",
+          "type": "string"
+        },
+        "min_hours": {
+          "description": "Total working hours, e.g. 2800 for Chevening",
+          "exclusiveMinimum": 0,
+          "title": "Min Hours",
+          "type": "number"
+        },
+        "as_of": {
+          "format": "date",
+          "title": "As Of",
+          "type": "string"
+        },
+        "after_first_degree": {
+          "default": true,
+          "description": "Only count work after the first degree was completed",
+          "title": "After First Degree",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "min_hours",
+        "as_of"
+      ],
+      "title": "WorkExperienceRule",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "program_id": {
+      "pattern": "^[a-z0-9_]+$",
+      "title": "Program Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "provider": {
+      "title": "Provider",
+      "type": "string"
+    },
+    "host_countries": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Host Countries",
+      "type": "array"
+    },
+    "levels": {
+      "description": "Levels a student can apply for",
+      "items": {
+        "enum": [
+          "secondary",
+          "associate",
+          "bachelor",
+          "master",
+          "doctorate",
+          "postdoc"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Levels",
+      "type": "array"
+    },
+    "audience": {
+      "enum": [
+        "students",
+        "researchers",
+        "faculty",
+        "existing_holders",
+        "post_award"
+      ],
+      "title": "Audience",
+      "type": "string"
+    },
+    "open_to_egyptians": {
+      "title": "Open To Egyptians",
+      "type": "boolean"
+    },
+    "official_url": {
+      "pattern": "^https://",
+      "title": "Official Url",
+      "type": "string"
+    },
+    "source_doc_ids": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Source Doc Ids",
+      "type": "array"
+    },
+    "cycle": {
+      "description": "e.g. '2027-2028'",
+      "title": "Cycle",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "open",
+        "closed",
+        "rolling",
+        "varies"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "opens_on": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Opens On"
+    },
+    "deadline": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Deadline"
+    },
+    "next_window_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "For closed programs, e.g. 'usually opens in August'",
+      "title": "Next Window Note"
+    },
+    "requirements": {
+      "items": {
+        "$ref": "#/$defs/Requirement"
+      },
+      "title": "Requirements",
+      "type": "array"
+    },
+    "review_status": {
+      "default": "draft",
+      "description": "'verified' only after a person has checked every citation against the PDF",
+      "enum": [
+        "draft",
+        "verified"
+      ],
+      "title": "Review Status",
+      "type": "string"
+    },
+    "last_verified": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Verified"
+    },
+    "verified_by": {
+      "anyOf": [
+        {
+          "minLength": 2,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Team member who checked every citation",
+      "title": "Verified By"
+    }
+  },
+  "required": [
+    "program_id",
+    "name",
+    "provider",
+    "host_countries",
+    "levels",
+    "audience",
+    "open_to_egyptians",
+    "official_url",
+    "source_doc_ids",
+    "cycle",
+    "status"
+  ],
+  "title": "ProgramCard",
+  "type": "object"
+}

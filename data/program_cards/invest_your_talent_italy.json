@@ -1,0 +1,150 @@
+{
+  "program_id": "invest_your_talent_italy",
+  "name": "Invest Your Talent in Italy (IYT)",
+  "provider": "Italian Ministry of Foreign Affairs, ICE Agency and Uni-Italia",
+  "host_countries": [
+    "IT"
+  ],
+  "levels": [
+    "master"
+  ],
+  "audience": "students",
+  "open_to_egyptians": true,
+  "official_url": "https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf",
+  "source_doc_ids": [
+    "IYT_CALL_2026_27"
+  ],
+  "cycle": "2026-2027",
+  "status": "closed",
+  "deadline": "2026-05-11",
+  "next_window_note": "The 2026-2027 call ran from 20 April to 11 May 2026; the next call has not been published yet.",
+  "requirements": [
+    {
+      "requirement_id": "invest_your_talent_italy-citizenship",
+      "text": "The scholarships offered through the Program are reserved for citizens of the following countries, who are permanently resident there:",
+      "category": "citizenship",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "required_citizenship",
+        "any_of": [
+          "AR",
+          "AM",
+          "AZ",
+          "BD",
+          "BR",
+          "CL",
+          "CO",
+          "EG",
+          "ET",
+          "GH",
+          "IN",
+          "ID",
+          "IR",
+          "KZ",
+          "MX",
+          "MN",
+          "PY",
+          "PE",
+          "CN",
+          "TN",
+          "TR",
+          "UY",
+          "VN"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "IYT_CALL_2026_27",
+        "page": 2,
+        "page_label": "p. 2",
+        "section": "ADMISSION REQUIREMENTS"
+      }
+    },
+    {
+      "requirement_id": "invest_your_talent_italy-permanent-residence",
+      "text": "The scholarships offered through the Program are reserved for citizens of the following countries, who are permanently resident there:",
+      "category": "residence",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "IYT_CALL_2026_27",
+        "page": 2,
+        "page_label": "p. 2",
+        "section": "ADMISSION REQUIREMENTS"
+      }
+    },
+    {
+      "requirement_id": "invest_your_talent_italy-no-italian-degree",
+      "text": "Students who are currently studying at an Italian university and those who have obtained an Italian university degree are NOT eligible to participate in the IYT Program.",
+      "category": "other",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "IYT_CALL_2026_27",
+        "page": 3,
+        "page_label": "p. 3",
+        "section": "3.4 Language skills"
+      }
+    },
+    {
+      "requirement_id": "invest_your_talent_italy-degree-completed",
+      "text": "Students who are about to graduate are not eligible.",
+      "context": "3.1 Academic qualification",
+      "category": "degree_level",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "min_degree",
+        "level": "bachelor",
+        "completed_by": "2026-05-11"
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "IYT_CALL_2026_27",
+        "page": 3,
+        "page_label": "p. 3",
+        "section": "3.4 Language skills"
+      }
+    },
+    {
+      "requirement_id": "invest_your_talent_italy-age",
+      "text": "Applicants must have been born on or after 1st January 2000, except for applicants for scholarship renewal.",
+      "category": "age",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "age",
+        "as_of": "2026-12-31",
+        "max_age": 26,
+        "except_fields": []
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "IYT_CALL_2026_27",
+        "page": 3,
+        "page_label": "p. 3",
+        "section": "3.4 Language skills"
+      }
+    },
+    {
+      "requirement_id": "invest_your_talent_italy-english-b2",
+      "text": "certification of English language proficiency starting from level B2",
+      "category": "language",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "IYT_CALL_2026_27",
+        "page": 3,
+        "page_label": "p. 3",
+        "section": "3.4 Language skills"
+      }
+    }
+  ],
+  "review_status": "verified",
+  "last_verified": "2026-12-21",
+  "verified_by": "mahmoudeldin41-sudo"
+}

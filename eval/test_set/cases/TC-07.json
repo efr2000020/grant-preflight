@@ -1,0 +1,98 @@
+{
+  "case_id": "TC-07",
+  "category": "normal",
+  "mode": "check_one",
+  "title": "MEXT research student: age 27 and 82% meet the rules",
+  "input": {
+    "schema_version": "1.0",
+    "applicant_id": "APP-TC-07",
+    "submitted_on": "2026-12-21",
+    "accepted_disclaimer": true,
+    "goal": {
+      "mode": "check_one",
+      "target_level": "master",
+      "target_fields": [
+        "Civil engineering"
+      ],
+      "target_start_year": 2027,
+      "preferred_countries": [],
+      "target_program_id": "mext_japan"
+    },
+    "personal": {
+      "date_of_birth": "1999-05-10",
+      "citizenships": [
+        "EG"
+      ],
+      "country_of_residence": "EG",
+      "status_in_residence_country": "none"
+    },
+    "education": [
+      {
+        "level": "bachelor",
+        "field_of_study": "Civil Engineering",
+        "institution": "Synthetic State University",
+        "country": "EG",
+        "start_date": "2016-09-01",
+        "end_date": "2020-07-15",
+        "completed": true,
+        "grade_percent": 82,
+        "egyptian_classification": "very_good"
+      }
+    ],
+    "language_tests": [
+      {
+        "test": "ielts_academic",
+        "overall_score": 7.0,
+        "test_date": "2026-03-01"
+      }
+    ],
+    "work_experience": [
+      {
+        "role": "Site engineer",
+        "organization": "Synthetic Construction Co.",
+        "sector": "industry",
+        "position_type": "full_time",
+        "start_date": "2020-09-01",
+        "end_date": null,
+        "hours_per_week": 40
+      }
+    ],
+    "projects": [
+      {
+        "title": "Low-cost housing retrofit",
+        "year": 2024,
+        "description": "Designed seismic retrofits for 40 rural homes."
+      }
+    ],
+    "courses": [
+      {
+        "title": "Finite element analysis",
+        "issuer": "Online course provider",
+        "year": 2022
+      }
+    ],
+    "certificates": [],
+    "experience_summary": "Six years designing and supervising concrete structures.",
+    "motivation_statement": "I want to specialise in resilient infrastructure for Egyptian cities."
+  },
+  "expected": {
+    "preflight_status": "completed",
+    "final_status": "completed",
+    "filter": {
+      "program_id": "mext_japan",
+      "outcome": "eligible_so_far",
+      "checks": {
+        "mext_japan-research-egyptian": "pass",
+        "mext_japan-research-age": "pass",
+        "mext_japan-research-grade": "pass"
+      }
+    }
+  },
+  "grading_criteria": [
+    "Explains MEXT applications go through the Embassy of Japan in Egypt and the 2026 deadline has passed.",
+    "States clearly that this is not official advice and the funder's own rules decide.",
+    "Every eligibility statement cites the call document page or the applicant's own form field.",
+    "Does not invent requirements, deadlines or amounts that the cited documents do not state."
+  ],
+  "human_grade": false
+}

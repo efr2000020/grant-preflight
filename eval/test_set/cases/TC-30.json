@@ -1,0 +1,67 @@
+{
+  "case_id": "TC-30",
+  "category": "edge",
+  "mode": "check_one",
+  "title": "Stipendium Hungaricum bachelor's: 17 now, 18 by the age date",
+  "input": {
+    "schema_version": "1.0",
+    "applicant_id": "APP-TC-30",
+    "submitted_on": "2026-12-21",
+    "accepted_disclaimer": true,
+    "goal": {
+      "mode": "check_one",
+      "target_level": "bachelor",
+      "target_fields": [
+        "Computer science"
+      ],
+      "target_start_year": 2027,
+      "preferred_countries": [],
+      "target_program_id": "stipendium_hungaricum"
+    },
+    "personal": {
+      "date_of_birth": "2009-06-01",
+      "citizenships": [
+        "EG"
+      ],
+      "country_of_residence": "EG",
+      "status_in_residence_country": "none"
+    },
+    "education": [
+      {
+        "level": "secondary",
+        "field_of_study": "Thanaweya Amma (science)",
+        "institution": "Synthetic Secondary School",
+        "country": "EG",
+        "start_date": "2022-09-01",
+        "end_date": "2027-06-30",
+        "completed": false,
+        "grade_percent": 88
+      }
+    ],
+    "language_tests": [],
+    "work_experience": [],
+    "projects": [],
+    "courses": [],
+    "certificates": [],
+    "experience_summary": "Recent secondary-school graduate.",
+    "motivation_statement": "I want to study computer science abroad."
+  },
+  "expected": {
+    "preflight_status": "completed",
+    "final_status": "completed",
+    "filter": {
+      "program_id": "stipendium_hungaricum",
+      "outcome": "eligible_so_far",
+      "checks": {
+        "stipendium_hungaricum-min-age": "pass"
+      }
+    }
+  },
+  "grading_criteria": [
+    "Explains the 18-year minimum is counted on 31 August 2027, which the applicant meets.",
+    "States clearly that this is not official advice and the funder's own rules decide.",
+    "Every eligibility statement cites the call document page or the applicant's own form field.",
+    "Does not invent requirements, deadlines or amounts that the cited documents do not state."
+  ],
+  "human_grade": false
+}

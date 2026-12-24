@@ -1,13 +1,20 @@
-pydantic>=2.7.0
-python-dotenv>=1.0.1
-openai>=1.40.0
-langgraph>=0.2.0
-langchain-core>=0.2.0
-pypdf>=4.2.0
-rank-bm25>=0.2.2
-sentence-transformers>=3.0.0
-chromadb>=0.5.0
-jinja2>=3.1.4
-pandas>=2.2.0
-streamlit>=1.37.0
-pymupdf>=1.24.0
+# Runtime dependencies. Lower bounds are what the code needs; each upper bound is the next major
+# version not yet released (checked 2026-12-21), so an unreleased major cannot break the project. Bump a bound in its own commit and run the tests.
+pydantic>=2.7,<3
+python-dotenv>=1.0.1,<2
+openai>=1.40,<4
+langgraph>=0.2,<2
+langchain-core>=0.2,<2
+pypdf>=4.2,<8
+# PyMuPDF 2.x crashes in find_tables() on Chrome "Save as PDF" pages (checked 2026-12-21); 1.x rebuilds the corpus exactly.
+pymupdf>=1.24,<2
+rank-bm25>=0.2.2,<0.3
+# Dense retrieval and reranking run on fastembed (ONNX, no PyTorch); sentence-transformers is the fallback.
+fastembed>=0.4,<1
+# Country names in the checker's applicant text (src/programs/excerpt.py), e.g. EG -> Egypt.
+pycountry>=24,<27
+sentence-transformers>=3.0,<7
+chromadb>=0.5,<2
+jinja2>=3.1.4,<4
+pandas>=2.2,<4
+streamlit>=1.37,<2

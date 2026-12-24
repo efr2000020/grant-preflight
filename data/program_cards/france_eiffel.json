@@ -1,0 +1,71 @@
+{
+  "program_id": "france_eiffel",
+  "name": "France Excellence Eiffel Scholarship",
+  "provider": "French Ministry for Europe and Foreign Affairs / Campus France",
+  "host_countries": [
+    "FR"
+  ],
+  "levels": [
+    "master",
+    "doctorate"
+  ],
+  "audience": "students",
+  "open_to_egyptians": true,
+  "official_url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+  "source_doc_ids": [
+    "FRANCE_EIFFEL_2027"
+  ],
+  "cycle": "2027",
+  "status": "open",
+  "deadline": "2027-01-06",
+  "next_window_note": "Students cannot apply directly: the French institution that admits them submits the application. 6 January 2027 is the institutions' deadline; each institution sets an earlier internal deadline for students, and many of these fall in November or December 2026.",
+  "requirements": [
+    {
+      "requirement_id": "france_eiffel-nominated",
+      "text": "This prestigious program funds international students nominated by a French institution.",
+      "category": "other",
+      "applies_to_levels": [],
+      "check_kind": "human",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FRANCE_EIFFEL_2027",
+        "page": 4,
+        "page_label": "p. 4",
+        "section": "2. Duration of the Eiffel scholarship"
+      }
+    },
+    {
+      "requirement_id": "france_eiffel-fields",
+      "text": "Seven thematic areas are eligible",
+      "category": "field",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FRANCE_EIFFEL_2027",
+        "page": 2,
+        "page_label": "p. 2",
+        "section": "4. Length of scholarship period"
+      }
+    },
+    {
+      "requirement_id": "france_eiffel-new-doctoral",
+      "text": "“New candidates” are those not already studying in France and not enrolled in a French institution of higher education.",
+      "category": "other",
+      "applies_to_levels": [
+        "doctorate"
+      ],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FRANCE_EIFFEL_2027",
+        "page": 3,
+        "page_label": "p. 3",
+        "section": "5. Covered services"
+      }
+    }
+  ],
+    "review_status": "verified",
+  "verified_by": "mahmoudeldin41-sudo",
+  "last_verified": "2026-12-21"
+}

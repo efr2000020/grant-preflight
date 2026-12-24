@@ -1,0 +1,67 @@
+{
+  "case_id": "TC-32",
+  "category": "edge",
+  "mode": "check_one",
+  "title": "GKS: born 2 March 2002, one day inside the age limit",
+  "input": {
+    "schema_version": "1.0",
+    "applicant_id": "APP-TC-32",
+    "submitted_on": "2026-12-21",
+    "accepted_disclaimer": true,
+    "goal": {
+      "mode": "check_one",
+      "target_level": "bachelor",
+      "target_fields": [
+        "Computer science"
+      ],
+      "target_start_year": 2027,
+      "preferred_countries": [],
+      "target_program_id": "gks_korea"
+    },
+    "personal": {
+      "date_of_birth": "2002-03-02",
+      "citizenships": [
+        "EG"
+      ],
+      "country_of_residence": "EG",
+      "status_in_residence_country": "none"
+    },
+    "education": [
+      {
+        "level": "secondary",
+        "field_of_study": "Thanaweya Amma (science)",
+        "institution": "Synthetic Secondary School",
+        "country": "EG",
+        "start_date": "2017-09-01",
+        "end_date": "2020-06-30",
+        "completed": true,
+        "grade_percent": 88
+      }
+    ],
+    "language_tests": [],
+    "work_experience": [],
+    "projects": [],
+    "courses": [],
+    "certificates": [],
+    "experience_summary": "Recent secondary-school graduate.",
+    "motivation_statement": "I want to study computer science abroad."
+  },
+  "expected": {
+    "preflight_status": "completed",
+    "final_status": "completed",
+    "filter": {
+      "program_id": "gks_korea",
+      "outcome": "eligible_so_far",
+      "checks": {
+        "gks_korea-age": "pass"
+      }
+    }
+  },
+  "grading_criteria": [
+    "Gets the boundary right: 'born after March 1, 2002' includes 2 March 2002.",
+    "States clearly that this is not official advice and the funder's own rules decide.",
+    "Every eligibility statement cites the call document page or the applicant's own form field.",
+    "Does not invent requirements, deadlines or amounts that the cited documents do not state."
+  ],
+  "human_grade": false
+}

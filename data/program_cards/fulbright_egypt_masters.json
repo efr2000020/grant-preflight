@@ -1,0 +1,193 @@
+{
+  "program_id": "fulbright_egypt_masters",
+  "name": "Fulbright Egyptian Student Program, Master's Degree",
+  "provider": "Binational Fulbright Commission in Egypt",
+  "host_countries": [
+    "US"
+  ],
+  "levels": [
+    "master"
+  ],
+  "audience": "students",
+  "open_to_egyptians": true,
+  "official_url": "https://fulbright-egypt.org/program/student/",
+  "source_doc_ids": [
+    "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28"
+  ],
+  "cycle": "2027-2028",
+  "status": "closed",
+  "next_window_note": "The AY2028-2029 application opens in February 2027.",
+  "requirements": [
+    {
+      "requirement_id": "fulbright_egypt_masters-egyptian",
+      "text": "Egyptian citizenship.",
+      "category": "citizenship",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "required_citizenship",
+        "any_of": [
+          "EG"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility Criteria"
+      }
+    },
+    {
+      "requirement_id": "fulbright_egypt_masters-resides-in-egypt",
+      "text": "Applicants must be residing in Egypt starting from the application process and throughout the selection, placement and pre-departure processes.",
+      "category": "residence",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "residence",
+        "any_of": [
+          "EG"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility Criteria"
+      }
+    },
+    {
+      "requirement_id": "fulbright_egypt_masters-grade-good",
+      "text": "Minimum of “ Good ” for applicants in the humanities and social sciences.",
+      "category": "grade",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "min_grade",
+        "level": "bachelor",
+        "min_classification": "good"
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility Criteria"
+      }
+    },
+    {
+      "requirement_id": "fulbright_egypt_masters-grade-sciences",
+      "text": "Minimum of “ Very Good ” for applicants in the sciences.",
+      "category": "grade",
+      "applies_to_levels": [],
+      "check_kind": "model",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility Criteria"
+      }
+    },
+    {
+      "requirement_id": "fulbright_egypt_masters-english",
+      "text": "Proof of English Language proficiency from any of the approved test centres below. Applicants must submit a score report for only one of the following tests: TOEFL ITP – minimum required score of 550 TOEFL iBT – minimum required scores of 80 Academic or General IELTS – minimum overall score of 6.5 Duolingo English Test – minimum required score of 105 English Proficiency Test from Egyptian Universities – minimum required score of 550",
+      "category": "language",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "language_min",
+        "any_of": [
+          {
+            "test": "toefl_itp",
+            "min_score": 550.0
+          },
+          {
+            "test": "toefl_ibt",
+            "min_score": 80.0
+          },
+          {
+            "test": "ielts_academic",
+            "min_score": 6.5
+          },
+          {
+            "test": "duolingo",
+            "min_score": 105.0
+          },
+          {
+            "test": "egyptian_university_english",
+            "min_score": 550.0
+          }
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility Criteria"
+      }
+    },
+    {
+      "requirement_id": "fulbright_egypt_masters-no-us-citizens",
+      "text": "U.S. citizens and green card holders and applicants are not eligible to apply.",
+      "category": "citizenship",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "excluded_citizenship",
+        "countries": [
+          "US"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility Criteria"
+      }
+    },
+    {
+      "requirement_id": "fulbright_egypt_masters-no-green-card",
+      "text": "U.S. citizens and green card holders and applicants are not eligible to apply.",
+      "category": "status",
+      "applies_to_levels": [],
+      "check_kind": "code",
+      "rule": {
+        "kind": "excluded_status",
+        "statuses": [
+          "permanent_resident"
+        ],
+        "in_countries": [
+          "US"
+        ]
+      },
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+        "page": 1,
+        "page_label": "p. 1",
+        "section": "Eligibility Criteria"
+      }
+    },
+    {
+      "requirement_id": "fulbright_egypt_masters-one-grant-only",
+      "text": "Applicants to the Fulbright Egyptian Student Program must choose and apply only to one grant",
+      "category": "other",
+      "applies_to_levels": [],
+      "check_kind": "human",
+      "source": {
+        "kind": "corpus",
+        "doc_id": "FULBRIGHT_EGYPT_STUDENT_MASTERS_2027_28",
+        "page": 2,
+        "page_label": "p. 2"
+      }
+    }
+  ],
+  "review_status": "verified",
+  "last_verified": "2026-12-21",
+  "verified_by": "mahmoudeldin41-sudo"
+}

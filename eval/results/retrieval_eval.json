@@ -1,0 +1,2946 @@
+[
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "bm25",
+    "queries": "excerpt",
+    "program_filter": true,
+    "n": 140,
+    "recall@1": 0.5571428571428572,
+    "recall@3": 0.8,
+    "recall@5": 0.8571428571428571,
+    "recall@10": 0.9214285714285714,
+    "mrr@10": 0.6797902494331064,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.9166666666666666
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 0.8571428571428571
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 0.96875
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.9444444444444444
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.8205128205128205
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "bm25",
+    "queries": "excerpt",
+    "program_filter": false,
+    "n": 140,
+    "recall@1": 0.30714285714285716,
+    "recall@3": 0.4642857142857143,
+    "recall@5": 0.5214285714285715,
+    "recall@10": 0.6428571428571429,
+    "mrr@10": 0.4035402494331068,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.6666666666666666
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 0.42857142857142855
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 0.59375
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.7222222222222222
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 0.8571428571428571
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 0.5
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.6666666666666666
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "bm25",
+    "queries": "rule",
+    "program_filter": true,
+    "n": 281,
+    "recall@1": 0.8647686832740213,
+    "recall@3": 0.9928825622775801,
+    "recall@5": 0.9928825622775801,
+    "recall@10": 1.0,
+    "mrr@10": 0.9256227758007116,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "bm25",
+    "queries": "rule",
+    "program_filter": false,
+    "n": 281,
+    "recall@1": 0.8469750889679716,
+    "recall@3": 0.9928825622775801,
+    "recall@5": 0.9928825622775801,
+    "recall@10": 0.99644128113879,
+    "mrr@10": 0.9151838671411626,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 0.993421052631579
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "bm25",
+    "queries": "card",
+    "program_filter": true,
+    "n": 79,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr@10": 1.0,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "bm25",
+    "queries": "card",
+    "program_filter": false,
+    "n": 79,
+    "recall@1": 0.9873417721518988,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr@10": 0.9936708860759493,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "bm25",
+    "queries": "new_programs",
+    "program_filter": true,
+    "n": 15,
+    "recall@1": 0.6,
+    "recall@3": 0.8,
+    "recall@5": 0.8,
+    "recall@10": 0.8666666666666667,
+    "mrr@10": 0.6962962962962962,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "bm25",
+    "queries": "new_programs",
+    "program_filter": false,
+    "n": 15,
+    "recall@1": 0.3333333333333333,
+    "recall@3": 0.4,
+    "recall@5": 0.4,
+    "recall@10": 0.5333333333333333,
+    "mrr@10": 0.38333333333333336,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 0.3333333333333333
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 0.3333333333333333
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 0.3333333333333333
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "dense",
+    "queries": "excerpt",
+    "program_filter": true,
+    "n": 140,
+    "recall@1": 0.3,
+    "recall@3": 0.6285714285714286,
+    "recall@5": 0.8,
+    "recall@10": 0.8928571428571429,
+    "mrr@10": 0.49780045351473956,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 0.8571428571428571
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.8888888888888888
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 0.8571428571428571
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.7435897435897436
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "dense",
+    "queries": "excerpt",
+    "program_filter": false,
+    "n": 140,
+    "recall@1": 0.15,
+    "recall@3": 0.2571428571428571,
+    "recall@5": 0.35714285714285715,
+    "recall@10": 0.42142857142857143,
+    "mrr@10": 0.2276275510204081,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.4166666666666667
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 0.14285714285714285
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 0.40625
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.1111111111111111
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 0.35714285714285715
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 0.3333333333333333
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.6923076923076923
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "dense",
+    "queries": "rule",
+    "program_filter": true,
+    "n": 281,
+    "recall@1": 0.5266903914590747,
+    "recall@3": 0.7544483985765125,
+    "recall@5": 0.8327402135231317,
+    "recall@10": 0.9074733096085409,
+    "mrr@10": 0.6576526577416257,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.9166666666666666
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 0.9375
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 0.9523809523809523
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 0.8486842105263158
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "dense",
+    "queries": "rule",
+    "program_filter": false,
+    "n": 281,
+    "recall@1": 0.43416370106761565,
+    "recall@3": 0.6298932384341637,
+    "recall@5": 0.693950177935943,
+    "recall@10": 0.7829181494661922,
+    "mrr@10": 0.5479113709540755,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.6666666666666666
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 0.9375
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 0.7674418604651163
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 0.7619047619047619
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 0.8666666666666667
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 0.5
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 0.8157894736842105
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "dense",
+    "queries": "card",
+    "program_filter": true,
+    "n": 79,
+    "recall@1": 0.7088607594936709,
+    "recall@3": 0.8987341772151899,
+    "recall@5": 0.9367088607594937,
+    "recall@10": 0.9746835443037974,
+    "mrr@10": 0.8070675105485232,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 0.8
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 0.875
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "dense",
+    "queries": "card",
+    "program_filter": false,
+    "n": 79,
+    "recall@1": 0.43037974683544306,
+    "recall@3": 0.6329113924050633,
+    "recall@5": 0.7088607594936709,
+    "recall@10": 0.7341772151898734,
+    "mrr@10": 0.5457102672292545,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 0.6
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 0.75
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 0.75
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 0.5
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 0.3333333333333333
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 0.42857142857142855
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 0.75
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 0.8333333333333334
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 0.9166666666666666
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 0.5555555555555556
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "dense",
+    "queries": "new_programs",
+    "program_filter": true,
+    "n": 15,
+    "recall@1": 0.4666666666666667,
+    "recall@3": 0.6666666666666666,
+    "recall@5": 0.7333333333333333,
+    "recall@10": 0.8,
+    "mrr@10": 0.5817460317460318,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 0.3333333333333333
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "dense",
+    "queries": "new_programs",
+    "program_filter": false,
+    "n": 15,
+    "recall@1": 0.4666666666666667,
+    "recall@3": 0.6666666666666666,
+    "recall@5": 0.7333333333333333,
+    "recall@10": 0.8,
+    "mrr@10": 0.5817460317460318,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 0.3333333333333333
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid",
+    "queries": "excerpt",
+    "program_filter": true,
+    "n": 140,
+    "recall@1": 0.5,
+    "recall@3": 0.7928571428571428,
+    "recall@5": 0.8714285714285714,
+    "recall@10": 0.9285714285714286,
+    "mrr@10": 0.6586507936507936,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.9166666666666666
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 0.9375
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.9444444444444444
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.8461538461538461
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid",
+    "queries": "excerpt",
+    "program_filter": false,
+    "n": 140,
+    "recall@1": 0.22142857142857142,
+    "recall@3": 0.40714285714285714,
+    "recall@5": 0.5071428571428571,
+    "recall@10": 0.65,
+    "mrr@10": 0.34279195011337865,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.6666666666666666
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 0.42857142857142855
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 0.625
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.5555555555555556
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 0.5714285714285714
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 0.6111111111111112
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.7948717948717948
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid",
+    "queries": "rule",
+    "program_filter": true,
+    "n": 281,
+    "recall@1": 0.6690391459074733,
+    "recall@3": 0.8825622775800712,
+    "recall@5": 0.9323843416370107,
+    "recall@10": 0.9786476868327402,
+    "mrr@10": 0.7860066090493136,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 0.9605263157894737
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid",
+    "queries": "rule",
+    "program_filter": false,
+    "n": 281,
+    "recall@1": 0.604982206405694,
+    "recall@3": 0.7864768683274022,
+    "recall@5": 0.8327402135231317,
+    "recall@10": 0.8932384341637011,
+    "mrr@10": 0.7020745071456815,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.8333333333333334
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 0.9375
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 0.9069767441860465
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 0.8571428571428571
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 0.9333333333333333
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 0.6818181818181818
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 0.9210526315789473
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid",
+    "queries": "card",
+    "program_filter": true,
+    "n": 79,
+    "recall@1": 0.8227848101265823,
+    "recall@3": 0.9493670886075949,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr@10": 0.8938818565400845,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid",
+    "queries": "card",
+    "program_filter": false,
+    "n": 79,
+    "recall@1": 0.620253164556962,
+    "recall@3": 0.7215189873417721,
+    "recall@5": 0.8227848101265823,
+    "recall@10": 0.8987341772151899,
+    "mrr@10": 0.7024763914004419,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 0.8
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 0.75
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 0.75
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 0.7142857142857143
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 0.8333333333333334
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 0.8888888888888888
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid",
+    "queries": "new_programs",
+    "program_filter": true,
+    "n": 15,
+    "recall@1": 0.6,
+    "recall@3": 0.7333333333333333,
+    "recall@5": 0.7333333333333333,
+    "recall@10": 0.8,
+    "mrr@10": 0.6622222222222222,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid",
+    "queries": "new_programs",
+    "program_filter": false,
+    "n": 15,
+    "recall@1": 0.6,
+    "recall@3": 0.6666666666666666,
+    "recall@5": 0.6666666666666666,
+    "recall@10": 0.7333333333333333,
+    "mrr@10": 0.6305555555555554,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 0.3333333333333333
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid+rerank",
+    "queries": "excerpt",
+    "program_filter": true,
+    "n": 140,
+    "recall@1": 0.4642857142857143,
+    "recall@3": 0.7714285714285715,
+    "recall@5": 0.8928571428571429,
+    "recall@10": 0.9357142857142857,
+    "mrr@10": 0.630702947845805,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.9166666666666666
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 0.96875
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.8333333333333334
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.8974358974358975
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid+rerank",
+    "queries": "excerpt",
+    "program_filter": false,
+    "n": 140,
+    "recall@1": 0.2357142857142857,
+    "recall@3": 0.4357142857142857,
+    "recall@5": 0.5428571428571428,
+    "recall@10": 0.6142857142857143,
+    "mrr@10": 0.3545323129251702,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.6666666666666666
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 0.42857142857142855
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 0.40625
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.6111111111111112
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 0.6428571428571429
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 0.5
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.8461538461538461
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid+rerank",
+    "queries": "rule",
+    "program_filter": true,
+    "n": 281,
+    "recall@1": 0.8042704626334519,
+    "recall@3": 0.9537366548042705,
+    "recall@5": 0.9786476868327402,
+    "recall@10": 0.9857651245551602,
+    "mrr@10": 0.880441168163588,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 0.9523809523809523
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 0.9802631578947368
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid+rerank",
+    "queries": "rule",
+    "program_filter": false,
+    "n": 281,
+    "recall@1": 0.7935943060498221,
+    "recall@3": 0.9395017793594306,
+    "recall@5": 0.9715302491103203,
+    "recall@10": 0.9857651245551602,
+    "mrr@10": 0.8699966107439416,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 0.9523809523809523
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 0.9545454545454546
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 0.9868421052631579
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid+rerank",
+    "queries": "card",
+    "program_filter": true,
+    "n": 79,
+    "recall@1": 0.9367088607594937,
+    "recall@3": 0.9873417721518988,
+    "recall@5": 0.9873417721518988,
+    "recall@10": 0.9873417721518988,
+    "mrr@10": 0.9620253164556962,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 0.75
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid+rerank",
+    "queries": "card",
+    "program_filter": false,
+    "n": 79,
+    "recall@1": 0.9113924050632911,
+    "recall@3": 0.9493670886075949,
+    "recall@5": 0.9620253164556962,
+    "recall@10": 0.9746835443037974,
+    "mrr@10": 0.9344936708860759,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 0.75
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 0.8571428571428571
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid+rerank",
+    "queries": "new_programs",
+    "program_filter": true,
+    "n": 15,
+    "recall@1": 0.6,
+    "recall@3": 0.9333333333333333,
+    "recall@5": 0.9333333333333333,
+    "recall@10": 1.0,
+    "mrr@10": 0.7666666666666668,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "fixed",
+    "chunks": 623,
+    "retriever": "hybrid+rerank",
+    "queries": "new_programs",
+    "program_filter": false,
+    "n": 15,
+    "recall@1": 0.5333333333333333,
+    "recall@3": 0.7333333333333333,
+    "recall@5": 0.8,
+    "recall@10": 0.8666666666666667,
+    "mrr@10": 0.6484126984126983,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "bm25",
+    "queries": "excerpt",
+    "program_filter": true,
+    "n": 140,
+    "recall@1": 0.5357142857142857,
+    "recall@3": 0.7928571428571428,
+    "recall@5": 0.8642857142857143,
+    "recall@10": 0.9357142857142857,
+    "mrr@10": 0.6724149659863944,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.9166666666666666
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 0.96875
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.9444444444444444
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.8461538461538461
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "bm25",
+    "queries": "excerpt",
+    "program_filter": false,
+    "n": 140,
+    "recall@1": 0.30714285714285716,
+    "recall@3": 0.45,
+    "recall@5": 0.5,
+    "recall@10": 0.65,
+    "mrr@10": 0.40433673469387765,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.75
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 0.42857142857142855
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 0.625
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.6111111111111112
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 0.8571428571428571
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 0.5
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.6923076923076923
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "bm25",
+    "queries": "rule",
+    "program_filter": true,
+    "n": 281,
+    "recall@1": 0.8612099644128114,
+    "recall@3": 0.9857651245551602,
+    "recall@5": 0.99644128113879,
+    "recall@10": 1.0,
+    "mrr@10": 0.9207337739366209,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "bm25",
+    "queries": "rule",
+    "program_filter": false,
+    "n": 281,
+    "recall@1": 0.8576512455516014,
+    "recall@3": 0.9857651245551602,
+    "recall@5": 0.99644128113879,
+    "recall@10": 1.0,
+    "mrr@10": 0.9182483194938713,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "bm25",
+    "queries": "card",
+    "program_filter": true,
+    "n": 79,
+    "recall@1": 0.9620253164556962,
+    "recall@3": 0.9873417721518988,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr@10": 0.9772151898734177,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "bm25",
+    "queries": "card",
+    "program_filter": false,
+    "n": 79,
+    "recall@1": 0.9620253164556962,
+    "recall@3": 0.9873417721518988,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr@10": 0.9751054852320675,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "bm25",
+    "queries": "new_programs",
+    "program_filter": true,
+    "n": 15,
+    "recall@1": 0.4666666666666667,
+    "recall@3": 0.8,
+    "recall@5": 0.8,
+    "recall@10": 0.8,
+    "mrr@10": 0.6222222222222222,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 0.3333333333333333
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "bm25",
+    "queries": "new_programs",
+    "program_filter": false,
+    "n": 15,
+    "recall@1": 0.26666666666666666,
+    "recall@3": 0.4,
+    "recall@5": 0.4666666666666667,
+    "recall@10": 0.6,
+    "mrr@10": 0.35582010582010576,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 0.3333333333333333
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 0.3333333333333333
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "dense",
+    "queries": "excerpt",
+    "program_filter": true,
+    "n": 140,
+    "recall@1": 0.35,
+    "recall@3": 0.6285714285714286,
+    "recall@5": 0.7714285714285715,
+    "recall@10": 0.8785714285714286,
+    "mrr@10": 0.5170436507936511,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 0.8571428571428571
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 0.96875
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.8333333333333334
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.6923076923076923
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "dense",
+    "queries": "excerpt",
+    "program_filter": false,
+    "n": 140,
+    "recall@1": 0.19285714285714287,
+    "recall@3": 0.2785714285714286,
+    "recall@5": 0.32857142857142857,
+    "recall@10": 0.39285714285714285,
+    "mrr@10": 0.2488038548752834,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.4166666666666667
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 0.14285714285714285
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 0.40625
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.05555555555555555
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 0.35714285714285715
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 0.4444444444444444
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.5641025641025641
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "dense",
+    "queries": "rule",
+    "program_filter": true,
+    "n": 281,
+    "recall@1": 0.5088967971530249,
+    "recall@3": 0.7544483985765125,
+    "recall@5": 0.8362989323843416,
+    "recall@10": 0.9039145907473309,
+    "mrr@10": 0.6449796644636502,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.9166666666666666
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 0.8289473684210527
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "dense",
+    "queries": "rule",
+    "program_filter": false,
+    "n": 281,
+    "recall@1": 0.4234875444839858,
+    "recall@3": 0.6120996441281139,
+    "recall@5": 0.6903914590747331,
+    "recall@10": 0.7829181494661922,
+    "mrr@10": 0.5367141162514828,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.6666666666666666
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 0.9375
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 0.7906976744186046
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 0.8571428571428571
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 0.8666666666666667
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 0.5
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 0.7960526315789473
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "dense",
+    "queries": "card",
+    "program_filter": true,
+    "n": 79,
+    "recall@1": 0.6962025316455697,
+    "recall@3": 0.8481012658227848,
+    "recall@5": 0.9367088607594937,
+    "recall@10": 0.9620253164556962,
+    "mrr@10": 0.791365280289331,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 0.8
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 0.9166666666666666
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "dense",
+    "queries": "card",
+    "program_filter": false,
+    "n": 79,
+    "recall@1": 0.43037974683544306,
+    "recall@3": 0.569620253164557,
+    "recall@5": 0.6708860759493671,
+    "recall@10": 0.7848101265822784,
+    "mrr@10": 0.5242616033755275,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 0.6
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 0.75
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 0.3333333333333333
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 0.42857142857142855
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 0.75
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 0.8333333333333334
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 0.75
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 0.8888888888888888
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "dense",
+    "queries": "new_programs",
+    "program_filter": true,
+    "n": 15,
+    "recall@1": 0.6,
+    "recall@3": 0.8,
+    "recall@5": 0.8666666666666667,
+    "recall@10": 0.8666666666666667,
+    "mrr@10": 0.7022222222222222,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "dense",
+    "queries": "new_programs",
+    "program_filter": false,
+    "n": 15,
+    "recall@1": 0.6,
+    "recall@3": 0.8,
+    "recall@5": 0.8666666666666667,
+    "recall@10": 0.8666666666666667,
+    "mrr@10": 0.7022222222222222,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid",
+    "queries": "excerpt",
+    "program_filter": true,
+    "n": 140,
+    "recall@1": 0.5,
+    "recall@3": 0.7928571428571428,
+    "recall@5": 0.8571428571428571,
+    "recall@10": 0.9071428571428571,
+    "mrr@10": 0.6542261904761904,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 0.90625
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.8888888888888888
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.7948717948717948
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid",
+    "queries": "excerpt",
+    "program_filter": false,
+    "n": 140,
+    "recall@1": 0.22142857142857142,
+    "recall@3": 0.42142857142857143,
+    "recall@5": 0.5,
+    "recall@10": 0.6357142857142857,
+    "mrr@10": 0.34581632653061245,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.5833333333333334
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 0.2857142857142857
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 0.59375
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.6111111111111112
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 0.5714285714285714
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 0.6111111111111112
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.7948717948717948
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid",
+    "queries": "rule",
+    "program_filter": true,
+    "n": 281,
+    "recall@1": 0.6832740213523132,
+    "recall@3": 0.896797153024911,
+    "recall@5": 0.9217081850533808,
+    "recall@10": 0.9679715302491103,
+    "mrr@10": 0.7890908320623625,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 0.9407894736842105
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid",
+    "queries": "rule",
+    "program_filter": false,
+    "n": 281,
+    "recall@1": 0.6014234875444839,
+    "recall@3": 0.7793594306049823,
+    "recall@5": 0.8149466192170819,
+    "recall@10": 0.8718861209964412,
+    "mrr@10": 0.6936183132802349,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.75
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 0.9375
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 0.9069767441860465
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 0.8571428571428571
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 0.9333333333333333
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 0.5454545454545454
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 0.9078947368421053
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid",
+    "queries": "card",
+    "program_filter": true,
+    "n": 79,
+    "recall@1": 0.8481012658227848,
+    "recall@3": 0.9873417721518988,
+    "recall@5": 0.9873417721518988,
+    "recall@10": 1.0,
+    "mrr@10": 0.9127988748241913,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid",
+    "queries": "card",
+    "program_filter": false,
+    "n": 79,
+    "recall@1": 0.5949367088607594,
+    "recall@3": 0.7974683544303798,
+    "recall@5": 0.810126582278481,
+    "recall@10": 0.8607594936708861,
+    "mrr@10": 0.6894816154309825,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 0.6
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 0.75
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 0.42857142857142855
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 0.75
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 0.8333333333333334
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid",
+    "queries": "new_programs",
+    "program_filter": true,
+    "n": 15,
+    "recall@1": 0.6666666666666666,
+    "recall@3": 0.7333333333333333,
+    "recall@5": 0.7333333333333333,
+    "recall@10": 0.8,
+    "mrr@10": 0.6984126984126983,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid",
+    "queries": "new_programs",
+    "program_filter": false,
+    "n": 15,
+    "recall@1": 0.5333333333333333,
+    "recall@3": 0.6666666666666666,
+    "recall@5": 0.6666666666666666,
+    "recall@10": 0.8666666666666667,
+    "mrr@10": 0.6261904761904762,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 0.6666666666666666
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid+rerank",
+    "queries": "excerpt",
+    "program_filter": true,
+    "n": 140,
+    "recall@1": 0.5142857142857142,
+    "recall@3": 0.7142857142857143,
+    "recall@5": 0.8357142857142857,
+    "recall@10": 0.95,
+    "mrr@10": 0.6431377551020407,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.8888888888888888
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.8717948717948718
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid+rerank",
+    "queries": "excerpt",
+    "program_filter": false,
+    "n": 140,
+    "recall@1": 0.2857142857142857,
+    "recall@3": 0.40714285714285714,
+    "recall@5": 0.4857142857142857,
+    "recall@10": 0.6357142857142857,
+    "mrr@10": 0.37638038548752834,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 0.5833333333333334
+      },
+      "chevening_scholarship": {
+        "n": 7,
+        "recall@10": 0.2857142857142857
+      },
+      "daad": {
+        "n": 32,
+        "recall@10": 0.5
+      },
+      "erasmus_mundus": {
+        "n": 18,
+        "recall@10": 0.6111111111111112
+      },
+      "france_eiffel": {
+        "n": 14,
+        "recall@10": 0.7142857142857143
+      },
+      "fulbright_egypt": {
+        "n": 18,
+        "recall@10": 0.5555555555555556
+      },
+      "stipendium_hungaricum": {
+        "n": 39,
+        "recall@10": 0.8461538461538461
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid+rerank",
+    "queries": "rule",
+    "program_filter": true,
+    "n": 281,
+    "recall@1": 0.800711743772242,
+    "recall@3": 0.9537366548042705,
+    "recall@5": 0.9786476868327402,
+    "recall@10": 0.9893238434163701,
+    "mrr@10": 0.8780291476021013,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 0.9802631578947368
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid+rerank",
+    "queries": "rule",
+    "program_filter": false,
+    "n": 281,
+    "recall@1": 0.7793594306049823,
+    "recall@3": 0.9466192170818505,
+    "recall@5": 0.9786476868327402,
+    "recall@10": 0.9857651245551602,
+    "mrr@10": 0.8654550076258261,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 16,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 43,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 21,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 15,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 22,
+        "recall@10": 0.9545454545454546
+      },
+      "stipendium_hungaricum": {
+        "n": 152,
+        "recall@10": 0.9802631578947368
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid+rerank",
+    "queries": "card",
+    "program_filter": true,
+    "n": 79,
+    "recall@1": 0.8987341772151899,
+    "recall@3": 0.9873417721518988,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr@10": 0.9440928270042194,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid+rerank",
+    "queries": "card",
+    "program_filter": false,
+    "n": 79,
+    "recall@1": 0.8607594936708861,
+    "recall@3": 0.9620253164556962,
+    "recall@5": 0.9746835443037974,
+    "recall@10": 1.0,
+    "mrr@10": 0.9155063291139243,
+    "per_program": {
+      "chevening_fellowship": {
+        "n": 5,
+        "recall@10": 1.0
+      },
+      "chevening_scholarship": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "daad": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "erasmus_mundus": {
+        "n": 4,
+        "recall@10": 1.0
+      },
+      "france_eiffel": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "fulbright_egypt_masters": {
+        "n": 8,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 7,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 12,
+        "recall@10": 1.0
+      },
+      "stipendium_hungaricum": {
+        "n": 6,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 9,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid+rerank",
+    "queries": "new_programs",
+    "program_filter": true,
+    "n": 15,
+    "recall@1": 0.6,
+    "recall@3": 0.8,
+    "recall@5": 0.9333333333333333,
+    "recall@10": 1.0,
+    "mrr@10": 0.7416666666666667,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 1.0
+      }
+    }
+  },
+  {
+    "chunking": "section",
+    "chunks": 553,
+    "retriever": "hybrid+rerank",
+    "queries": "new_programs",
+    "program_filter": false,
+    "n": 15,
+    "recall@1": 0.6,
+    "recall@3": 0.8666666666666667,
+    "recall@5": 0.9333333333333333,
+    "recall@10": 1.0,
+    "mrr@10": 0.7472222222222222,
+    "per_program": {
+      "fulbright_egypt_masters": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "gks_korea": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "invest_your_talent_italy": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "mext_japan": {
+        "n": 3,
+        "recall@10": 1.0
+      },
+      "turkiye_burslari": {
+        "n": 3,
+        "recall@10": 1.0
+      }
+    }
+  }
+]

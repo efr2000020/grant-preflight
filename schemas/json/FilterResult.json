@@ -1,0 +1,170 @@
+{
+  "$defs": {
+    "CorpusCitation": {
+      "additionalProperties": false,
+      "description": "A chunk of an official scholarship document.",
+      "properties": {
+        "kind": {
+          "const": "corpus",
+          "default": "corpus",
+          "title": "Kind",
+          "type": "string"
+        },
+        "doc_id": {
+          "description": "doc_id from data/corpus_manifest.csv",
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "chunk_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Retrieved chunk id; None only for hand-written program cards",
+          "title": "Chunk Id"
+        },
+        "page": {
+          "description": "page_number in data/processed/clean_pages.jsonl",
+          "minimum": 0,
+          "title": "Page",
+          "type": "integer"
+        },
+        "page_label": {
+          "description": "Page as printed, e.g. 'p. 291'",
+          "title": "Page Label",
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Nearest heading",
+          "title": "Section"
+        }
+      },
+      "required": [
+        "doc_id",
+        "page",
+        "page_label"
+      ],
+      "title": "CorpusCitation",
+      "type": "object"
+    },
+    "FormCitation": {
+      "additionalProperties": false,
+      "description": "A field of the applicant's form, addressed by a path such as 'education[0].grade_percent'.",
+      "properties": {
+        "kind": {
+          "const": "form",
+          "default": "form",
+          "title": "Kind",
+          "type": "string"
+        },
+        "field_path": {
+          "minLength": 1,
+          "title": "Field Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field_path"
+      ],
+      "title": "FormCitation",
+      "type": "object"
+    },
+    "RuleCheck": {
+      "additionalProperties": false,
+      "description": "One requirement checked against the profile.",
+      "properties": {
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "corpus": "#/$defs/CorpusCitation",
+                "form": "#/$defs/FormCitation"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/CorpusCitation"
+              },
+              {
+                "$ref": "#/$defs/FormCitation"
+              }
+            ]
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "outcome",
+        "reason"
+      ],
+      "title": "RuleCheck",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Hard-filter verdict for one program. Only cited code rules can exclude.",
+  "properties": {
+    "program_id": {
+      "title": "Program Id",
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "eligible_so_far",
+        "excluded",
+        "needs_full_check"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/RuleCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "program_id",
+    "outcome"
+  ],
+  "title": "FilterResult",
+  "type": "object"
+}

@@ -1,10 +1,28 @@
+"""Unified PDF ingestion, auto-repair and verification gate for the scholarship corpus.
+
+    python -m src.rag.ingest_pipeline              # rebuild data/processed/clean_pages.jsonl (and fix the manifest)
+    python -m src.rag.ingest_pipeline --check-only # audit only, change nothing
+    python -m src.rag.ingest_pipeline --accept NEW.pdf  # record a reviewed new or updated PDF
+
+Provenance: each manifest row records the sha256 of the file a person reviewed. A changed file or an untracked
+PDF fails the gate and nothing is written, so a tampered or planted document cannot reach retrieval.
+
+Paths are resolved from the repo root, so the command works from any working directory.
+"""
+
 import argparse
 import csv
+import hashlib
 import json
 import os
 import re
 from collections import Counter
+from collections.abc import Sequence
+from pathlib import Path
+
 import pymupdf
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 MANIFEST_PATH = "data/corpus_manifest.csv"
 RAW_DIR = "data/raw_calls"
@@ -13,8 +31,45 @@ CLEAN_JSONL_PATH = "data/processed/clean_pages.jsonl"
 MANIFEST_COLS = [
     "doc_id", "program_id", "country_region", "application_cycle", "cycle_status",
     "deadline_date", "doc_type", "title", "source_url", "publication_date",
-    "date_source", "license", "is_2026", "filename"
+    "date_source", "license", "is_2026", "filename",
+    "access_date", "date_basis", "audience", "intake_level", "sha256",
 ]
+
+# Table-of-contents lines end in dot leaders and a page number. They match every query in BM25
+# and point to no real content, so they are stripped. A page left with almost nothing is skipped.
+TOC_LINE = re.compile(r"\.{6,}\s*\d+\s*$")
+TOC_MIN_KEEP_CHARS = 120
+
+
+EXCLUDED_PAGES_PATH = "data/excluded_pages.json"
+
+
+def load_excluded_pages(path: str | os.PathLike = EXCLUDED_PAGES_PATH,
+                        known_docs: set[str] | None = None) -> dict[str, set[int]]:
+    """Pages left out on purpose: {doc_id: {page numbers}}. Each entry must give a reason and name a known doc."""
+    p = Path(path)
+    if not p.exists():
+        return {}
+    out: dict[str, set[int]] = {}
+    for entry in json.loads(p.read_text(encoding="utf-8"))["pages"]:
+        if not str(entry.get("reason", "")).strip():
+            raise ValueError(f"{p}: every excluded page needs a reason ({entry.get('doc_id')})")
+        if known_docs is not None and entry["doc_id"] not in known_docs:
+            raise ValueError(f"{p}: unknown doc_id {entry['doc_id']}")
+        out.setdefault(entry["doc_id"], set()).update(int(n) for n in entry["pages"])
+    return out
+
+
+def strip_toc_lines(text: str) -> tuple[str, int]:
+    """Remove table-of-contents lines (and a bare 'Contents' heading once three or more are found)."""
+    lines = text.split("\n")
+    toc = [i for i, line in enumerate(lines) if TOC_LINE.search(line)]
+    if len(toc) < 3:
+        return text, 0
+    drop = set(toc)
+    drop.update(i for i, line in enumerate(lines) if line.strip().lstrip("#").strip().lower() in SKIP_EXACT_HEADERS)
+    kept = "\n".join(line for i, line in enumerate(lines) if i not in drop)
+    return re.sub(r"\n{3,}", "\n\n", kept).strip(), len(toc)
 
 KEEP_HYPHEN_PREFIXES = {
     "non", "one", "two", "three", "four", "five", "six", "full", "part",
@@ -96,10 +151,26 @@ def infer_program_metadata(filename: str, doc: pymupdf.Document) -> dict:
         "license": "Public Scholarship Document (verify license)",
         "is_2026": "true" if pub_year == "2026" else "false",
         "filename": filename.replace("\\", "/"),
+        "access_date": "",
+        "date_basis": "auto_inferred",
+        "audience": "unknown",
+        "intake_level": "",
     }
 
 
-def sync_manifest_with_disk(manifest_rows: list[dict], fix: bool) -> tuple[list[dict], list[str]]:
+def file_sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def sync_manifest_with_disk(
+    manifest_rows: list[dict], fix: bool, accept: Sequence[str] = ()
+) -> tuple[list[dict], list[str]]:
+    """Report PDFs on disk that the manifest does not list. Only files a person has reviewed and passed with
+    --accept are added (a planted PDF must never reach the corpus on a routine --fix)."""
     notes = []
     by_file = {os.path.basename(r["filename"]): r for r in manifest_rows}
     disk_pdfs = sorted(f for f in os.listdir(RAW_DIR) if f.lower().endswith(".pdf") and not f.startswith("."))
@@ -107,15 +178,16 @@ def sync_manifest_with_disk(manifest_rows: list[dict], fix: bool) -> tuple[list[
     for fname in disk_pdfs:
         if fname not in by_file:
             full_path = os.path.join(RAW_DIR, fname)
-            doc = pymupdf.open(full_path)
-            new_row = infer_program_metadata(full_path, doc)
-            doc.close()
-            if fix:
+            if fix and fname in accept:
+                notes.extend(compress_bloated_pdf(full_path, fix=True))  # before hashing: compression rewrites
+                doc = pymupdf.open(full_path)
+                new_row = infer_program_metadata(full_path, doc)
+                doc.close()
                 manifest_rows.append(new_row)
                 by_file[fname] = new_row
-                notes.append(f"ADDED untracked PDF to manifest: {fname} (doc_id={new_row['doc_id']})")
+                notes.append(f"ADDED reviewed PDF to manifest: {fname} (doc_id={new_row['doc_id']})")
             else:
-                notes.append(f"UNTRACKED PDF on disk: {fname} (run with --fix to add to manifest)")
+                notes.append(f"UNTRACKED PDF on disk: {fname} (review it, then run with --fix --accept {fname})")
 
     for r in manifest_rows:
         if not os.path.exists(r["filename"]):
@@ -165,25 +237,54 @@ def repair_hyphens(text: str) -> str:
     return re.sub(r"\b([A-Za-z]{2,})-\n([a-z]{2,})\b", _repl, text)
 
 
+MARGIN_BAND = 0.08  # top and bottom 8% of the page height
+
+
+def margin_key(line: str) -> str:
+    """A line with every digit replaced, so a running footer matches on every page ("3 of 6", "4 of 6")."""
+    return re.sub(r"\d", "#", re.sub(r"\s+", " ", line).strip())
+
+
 def detect_repeated_margin_lines(doc: pymupdf.Document) -> set[str]:
+    """margin_key of lines that repeat on at least 65% of pages (and at least 3): page headers and footers.
+
+    Two kinds: (1) the same text anywhere on the page, without a year in it (titles, breadcrumbs), as before;
+    (2) text in the top or bottom band of the page, compared with digits ignored, so footers that carry a date
+    and a page counter ("Updated 2026-12-13 ... 3 of 6") are found too.
+    """
     if len(doc) < 3:
         return set()
     line_counts = Counter()
     for page in doc:
-        h = page.rect.height
+        height = page.rect.height or 1.0
         seen_on_page = set()
         for line in page.get_text("text").splitlines():
             s = re.sub(r"\s+", " ", line).strip()
             if 3 <= len(s) <= 90 and not re.search(r"\d{4}", s):
-                seen_on_page.add(s)
+                seen_on_page.add(margin_key(s))
+        for block in page.get_text("dict")["blocks"]:
+            for ln in block.get("lines", []):
+                y0, y1 = ln["bbox"][1] / height, ln["bbox"][3] / height
+                s = " ".join("".join(sp["text"] for sp in ln.get("spans", [])).split())
+                if 3 <= len(s) <= 160 and (y1 <= MARGIN_BAND or y0 >= 1 - MARGIN_BAND):
+                    seen_on_page.add(margin_key(s))
         for s in seen_on_page:
             line_counts[s] += 1
     threshold = max(3, int(len(doc) * 0.65))
     return {s for s, c in line_counts.items() if c >= threshold and s.lower() not in SKIP_EXACT_HEADERS}
 
 
+# Typographic ligatures, and bullets drawn from symbol fonts (Wingdings/Symbol private-use code points).
+LIGATURES = str.maketrans({"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl",
+                           "\ufb05": "st", "\ufb06": "st",
+                           "\uf09f": "•", "\uf0b7": "•", "\uf0a7": "•", "\uf076": "•", "\uf0d8": "•", "\uf0fc": "•",
+                           "\uf081": "①", "\uf082": "②", "\uf083": "③", "\uf09e": "·"})  # checked against GKS-U p. 15
+# Real long words in upper case; the glued-capitals check looks for words run together by extraction.
+LONG_CAPS_WORDS = {"QUALIFICATIONS", "RECOMMENDATION", "MONBUKAGAKUSHO", "INCOMPATIBILITY"}
+
+
 def clean_prose_text(text: str, repeated_lines: set[str] | None = None) -> str:
-    text = text.replace("\xa0", " ").replace("\u202f", " ")
+    text = text.replace("\xa0", " ").replace("\u202f", " ").translate(LIGATURES)
     # 1. Strip complete and page-split inline bracketed URLs BEFORE hyphen repair
     text = re.sub(r"\[\s*https?://[^\]]*\]", "", text, flags=re.DOTALL)
     text = re.sub(r"\[\s*https?://[^\]]*$", "", text, flags=re.DOTALL)
@@ -197,7 +298,7 @@ def clean_prose_text(text: str, repeated_lines: set[str] | None = None) -> str:
     if repeated_lines:
         filtered = []
         for line in text.splitlines():
-            norm = re.sub(r"\s+", " ", line).strip()
+            norm = margin_key(line)
             if norm in repeated_lines and not norm.startswith("##"):
                 continue
             filtered.append(line)
@@ -219,9 +320,8 @@ def render_span_text(span: dict) -> str:
     for ch in chars:
         c = " " if ch["c"] in ("\xa0", "\u202f") else ch["c"]
         x0, _, x1, _ = ch["bbox"]
-        if prev_x1 is not None and (x0 - prev_x1) > gap_thresh:
-            if out and not out[-1].endswith(" ") and c != " ":
-                out.append(" ")
+        if prev_x1 is not None and (x0 - prev_x1) > gap_thresh and out and not out[-1].endswith(" ") and c != " ":
+            out.append(" ")
         out.append(c)
         prev_x1 = x1
     return "".join(out)
@@ -246,15 +346,16 @@ def classify_heading(text: str, max_sz: float, all_alpha_bold: bool, body_size: 
         return False
     if re.match(r"^(?:[a-z]\)|[ivx]+\)|o\s+)\S*", text):
         return False
-    if re.match(r"^(?:page\s*)?\d+(?:\s*/\s*\d+)?$", text, re.I):
+    if re.match(r"^(?:page\s*)?\d+(?:\s*/\s*\d+)?$", text, re.IGNORECASE):
         return False
     if "=" in text or "@" in text or text.endswith((".", ",", ";")):
         return False
 
     words = text.split()
-    if text.endswith(":"):
-        if not (all_alpha_bold and (max_sz >= body_size + 1.5 or text[:-1].isupper()) and len(words) <= 13):
-            return False
+    if text.endswith(":") and not (
+        all_alpha_bold and (max_sz >= body_size + 1.5 or text[:-1].isupper()) and len(words) <= 13
+    ):
+        return False
 
     if words[-1].lower().strip("():") in TRAILING_CONNECTORS:
         return False
@@ -266,10 +367,7 @@ def classify_heading(text: str, max_sz: float, all_alpha_bold: bool, body_size: 
     if is_numbered and all_alpha_bold:
         return len(words) <= 22
 
-    if all_alpha_bold and max_sz >= body_size - 0.2 and len(words) <= 13:
-        return True
-
-    return False
+    return all_alpha_bold and max_sz >= body_size - 0.2 and len(words) <= 13
 
 
 def point_in_rects(xc: float, yc: float, rects: list[tuple[float, float, float, float]]) -> bool:
@@ -300,7 +398,7 @@ def extract_checklist_pages(doc: pymupdf.Document) -> list[tuple[int, list[str],
                     elif "partial" in btxt.lower():
                         mode = "Partial (exchange) studies"
                 if 130 <= b[0] < 205 or "on a " in btxt.lower() or "non-degree" in btxt.lower():
-                    m = re.search(r"(on a [^.…]+level|for non-degree studies)", btxt, re.I)
+                    m = re.search(r"(on a [^.…]+level|for non-degree studies)", btxt, re.IGNORECASE)
                     if m:
                         level = m.group(1).strip()
 
@@ -375,6 +473,20 @@ def extract_checklist_pages(doc: pymupdf.Document) -> list[tuple[int, list[str],
     return results
 
 
+def _is_margin_line(line: dict, page_height: float, repeated: set[str]) -> bool:
+    """A PDF line in the top or bottom band whose text (digits ignored) repeats on most pages."""
+    y0, y1 = line["bbox"][1] / (page_height or 1.0), line["bbox"][3] / (page_height or 1.0)
+    if not (y1 <= MARGIN_BAND or y0 >= 1 - MARGIN_BAND):
+        return False
+    plain = "".join(ch["c"] for sp in line.get("spans", []) for ch in sp.get("chars", []))
+    if any(mark in plain for mark in ("[", "]", "http")):
+        # Pieces of a bracketed link are left for the link stripper: dropping one half of "[https://...]" would
+        # make the stripper delete everything up to the next "]".
+        return False
+    rendered = "".join(render_span_text(sp) for sp in line.get("spans", []))
+    return margin_key(plain) in repeated or margin_key(rendered) in repeated
+
+
 def extract_standard_pages(doc: pymupdf.Document, doc_id: str) -> list[tuple[int, list[str], str]]:
     repeated_lines = detect_repeated_margin_lines(doc)
     size_counts = Counter()
@@ -404,7 +516,7 @@ def extract_standard_pages(doc: pymupdf.Document, doc_id: str) -> list[tuple[int
             if len(b_lines) == 1:
                 txt = "".join(render_span_text(s) for s in b_lines[0].get("spans", [])).strip()
                 if txt in BULLET_CHARS:
-                    bx0, by0, bx1, by1 = b_lines[0]["bbox"]
+                    _, by0, bx1, by1 = b_lines[0]["bbox"]
                     orphan_bullets.append(((by0 + by1) / 2, bx1, txt, id(b_lines[0])))
 
         headings = []
@@ -416,6 +528,8 @@ def extract_standard_pages(doc: pymupdf.Document, doc_id: str) -> list[tuple[int
             for l in b.get("lines", []):
                 if any(id(l) == bid for _, _, _, bid in orphan_bullets):
                     continue
+                if _is_margin_line(l, page.rect.height, repeated_lines):
+                    continue  # a running header/footer piece, dropped before lines are joined
                 spans = []
                 for s in l.get("spans", []):
                     stxt = render_span_text(s)
@@ -440,9 +554,11 @@ def extract_standard_pages(doc: pymupdf.Document, doc_id: str) -> list[tuple[int
                 prev_sx1 = None
                 for s, stxt in ml["spans"]:
                     sx0, _, sx1, _ = s["bbox"]
-                    if prev_sx1 is not None and (sx0 - prev_sx1) > s.get("size", 10.0) * 0.14:
-                        if parts and not parts[-1].endswith(" ") and not stxt.startswith((" ", ",", ".", ";", ":", ")", "?")):
-                            parts.append(" ")
+                    gap = prev_sx1 is not None and (sx0 - prev_sx1) > s.get("size", 10.0) * 0.14
+                    if gap and parts and not parts[-1].endswith(" ") and not stxt.startswith(
+                        (" ", ",", ".", ";", ":", ")", "?")
+                    ):
+                        parts.append(" ")
                     parts.append(stxt)
                     prev_sx1 = sx1
                 ltxt = re.sub(r"\s+", " ", "".join(parts)).strip()
@@ -555,21 +671,63 @@ def extract_standard_pages(doc: pymupdf.Document, doc_id: str) -> list[tuple[int
     return pages_out
 
 
-def run_pipeline(fix: bool = True) -> bool:
+def run_pipeline(fix: bool = True, root: Path = REPO_ROOT, accept: Sequence[str] = ()) -> bool:
+    """Run from the repo root (manifest rows store repo-relative paths), then restore the caller's cwd.
+
+    `accept` lists PDF file names a person has reviewed: an untracked one is added to the manifest and a changed
+    one gets its new checksum recorded (fix mode only). Every other file must match its recorded checksum.
+    """
+    if accept and not fix:
+        raise ValueError("--accept only works when fixing; drop --check-only to record reviewed files")
+    missing = [f for f in accept if not (Path(root) / RAW_DIR / f).is_file()]
+    if missing:
+        raise ValueError(f"--accept names files that are not in data/raw_calls: {', '.join(missing)}")
+    previous = os.getcwd()
+    os.chdir(root)
+    try:
+        return _run_pipeline(fix, tuple(accept))
+    finally:
+        os.chdir(previous)
+
+
+def check_provenance(manifest_rows: list[dict], fix: bool, accept: Sequence[str]) -> list[str]:
+    """Each listed file must match the checksum recorded when it was reviewed."""
+    failures = []
+    for row in manifest_rows:
+        path, fname = row["filename"], os.path.basename(row["filename"])
+        if not os.path.exists(path):
+            continue  # reported as a missing file
+        actual = file_sha256(path)
+        if fix and fname in accept:
+            row["sha256"] = actual
+        elif not row.get("sha256"):
+            failures.append(f"no recorded checksum: {fname} (review it, then run with --fix --accept {fname})")
+        elif row["sha256"] != actual:
+            failures.append(f"CHANGED since review: {fname} (review it, then run with --fix --accept {fname})")
+    return failures
+
+
+def _run_pipeline(fix: bool, accept: tuple[str, ...] = ()) -> bool:
     os.makedirs(RAW_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(CLEAN_JSONL_PATH), exist_ok=True)
 
     with open(MANIFEST_PATH, newline="", encoding="utf-8") as f:
         manifest_rows = list(csv.DictReader(f))
 
-    manifest_rows, sync_notes = sync_manifest_with_disk(manifest_rows, fix=fix)
+    manifest_rows, sync_notes = sync_manifest_with_disk(manifest_rows, fix=fix, accept=accept)
     for n in sync_notes:
         print(f"  [SYNC] {n}")
+    provenance_failures = check_provenance(manifest_rows, fix, accept)
+    for n in provenance_failures:
+        print(f"  [PROVENANCE] {n}")
 
     total_pages = 0
     ready_docs = 0
     pages_by_program = Counter()
     records = []
+    skipped_toc: list[str] = []
+    skipped_by_review: list[str] = []
+    excluded = load_excluded_pages(known_docs={r["doc_id"] for r in manifest_rows})
 
     for row in manifest_rows:
         path = row["filename"]
@@ -577,7 +735,9 @@ def run_pipeline(fix: bool = True) -> bool:
             print(f"  [ERROR] Missing file for {row['doc_id']}: {path}")
             continue
 
-        for c_note in compress_bloated_pdf(path, fix=fix):
+        # Reviewed files are never rewritten here (that would change their checksum); new files are compressed
+        # when accepted.
+        for c_note in compress_bloated_pdf(path, fix=False):
             print(f"  [MEDIA] {c_note}")
 
         doc = pymupdf.open(path)
@@ -596,7 +756,18 @@ def run_pipeline(fix: bool = True) -> bool:
         total_pages += n_pages
         pages_by_program[row["program_id"]] += n_pages
 
+        missing = excluded.get(row["doc_id"], set()) - {pno for pno, _, _ in extracted}
+        if missing:
+            raise ValueError(f"{EXCLUDED_PAGES_PATH}: {row['doc_id']} has no page(s) {sorted(missing)}")
         for pno, headings, text in extracted:
+            if pno in excluded.get(row["doc_id"], set()):
+                skipped_by_review.append(f"{row['doc_id']} p{pno}")
+                continue
+            text, n_toc = strip_toc_lines(text)
+            if n_toc and len(text) < TOC_MIN_KEEP_CHARS:
+                skipped_toc.append(f"{row['doc_id']} p{pno}")
+                continue
+            text = text.translate(LIGATURES)
             records.append({
                 "doc_id": row["doc_id"],
                 "program_id": row["program_id"],
@@ -613,15 +784,14 @@ def run_pipeline(fix: bool = True) -> bool:
                 "clean_text": text,
             })
 
-    if fix:
+    if fix and not provenance_failures:
         with open(MANIFEST_PATH, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=MANIFEST_COLS)
             w.writeheader()
             w.writerows(manifest_rows)
 
         with open(CLEAN_JSONL_PATH, "w", encoding="utf-8") as out_f:
-            for rec in records:
-                out_f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            out_f.writelines(json.dumps(rec, ensure_ascii=False) + "\n" for rec in records)
 
     # Dynamic quality checks across every document and record
     count_2026 = sum(1 for r in manifest_rows if r["is_2026"].strip().lower() == "true")
@@ -629,7 +799,7 @@ def run_pipeline(fix: bool = True) -> bool:
     bad_urls = sum(len(re.findall(r"\[\s*https?://", r["clean_text"])) for r in records)
     bad_hdrs = sum(len(re.findall(r"\d{1,2}/\d{1,2}/\d{2,4},\s*\d{1,2}:\d{2}", r["clean_text"])) for r in records)
     bad_hyph = sum(len(re.findall(r"[A-Za-z]-\n[a-z]", r["clean_text"])) for r in records)
-    glued_caps = sum(len(re.findall(r"[A-Z]{14,}", r["clean_text"])) for r in records)
+    glued_caps = sum(1 for r in records for w in re.findall(r"[A-Z]{14,}", r["clean_text"]) if w not in LONG_CAPS_WORDS)
     weird_glyphs = sum(len(re.findall(r"[\ue000-\uf8ff\ufffd]", r["clean_text"])) for r in records)
 
     hd_by_doc = Counter()
@@ -640,7 +810,8 @@ def run_pipeline(fix: bool = True) -> bool:
     manifest_files = {os.path.basename(r["filename"]) for r in manifest_rows}
     orphans = disk_files - manifest_files
 
-    print(f"\n  Documents verified : {ready_docs}/{len(manifest_rows)} | Clean pages: {len(records)}/{total_pages}")
+    print(f"\n  Documents verified : {ready_docs}/{len(manifest_rows)} | Clean pages: {len(records)}/{total_pages}"
+          f" ({len(skipped_toc)} table-of-contents pages and {len(skipped_by_review)} reviewed pages left out)")
     print(f"  2026 freshness     : {count_2026}/{len(manifest_rows)} ({pct_2026:.1f}% — requires >= 30%)")
     print(f"  Anomalies          : orphans={len(orphans)}, urls={bad_urls}, web_hdrs={bad_hdrs}, hyph={bad_hyph}, glued_caps={glued_caps}, weird_glyphs={weird_glyphs}")
 
@@ -650,7 +821,7 @@ def run_pipeline(fix: bool = True) -> bool:
 
     passed = (
         ready_docs == len(manifest_rows)
-        and len(records) == total_pages
+        and len(records) + len(skipped_toc) + len(skipped_by_review) == total_pages
         and pct_2026 >= 30.0
         and not orphans
         and bad_urls == 0
@@ -659,6 +830,7 @@ def run_pipeline(fix: bool = True) -> bool:
         and glued_caps == 0
         and weird_glyphs == 0
         and not low_hd_docs
+        and not provenance_failures
     )
     print(f"  GATE RESULT        : {'PASSED' if passed else 'FAILED'}")
     return passed
@@ -667,8 +839,13 @@ def run_pipeline(fix: bool = True) -> bool:
 def main():
     parser = argparse.ArgumentParser(description="Unified PDF ingestion, auto-repair, and RAG verification pipeline")
     parser.add_argument("--check-only", action="store_true", help="Audit without modifying files or rewriting outputs")
+    parser.add_argument("--accept", nargs="+", default=[], metavar="FILE",
+                        help="PDF file names you have reviewed: record their checksums (and add untracked ones)")
     args = parser.parse_args()
-    ok = run_pipeline(fix=not args.check_only)
+    try:
+        ok = run_pipeline(fix=not args.check_only, accept=args.accept)
+    except ValueError as e:
+        parser.error(str(e))
     raise SystemExit(0 if ok else 1)
 
 

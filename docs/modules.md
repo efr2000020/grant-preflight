@@ -16,6 +16,12 @@ Each owner is responsible for their module's code and tests. The reviewer runs t
 
 - `src/schemas/documents.py` — inputs: `Application`, `CallForProposals`, `EligibilityRule`, `ScoringCriterion`, `CorpusChunk`.
 - `src/schemas/outputs.py` — `Citation`, `EligibilityCheck`, `CriterionScore`, `ScoredReviewOutput`, `VerifierVerdict`.
+- `src/schemas/applicant.py` — `ApplicantProfile` v1: the application form (personal block, education, language tests, work history, free-text items, study goal and mode).
+- `src/schemas/programs.py` — `ProgramCard`, `Requirement` and the machine-checkable rules the hard filter runs.
+- `src/schemas/evidence.py` — `CorpusCitation`, `FormCitation` and `check_citations`, the automatic citation check.
+- `src/schemas/run.py` — `RuleCheck`, `FilterResult`, `RecommendationItem`, `RecommendationResult`, `RunStatus`.
+- JSON Schema copies of these live in `schemas/json/`; regenerate them with `python -m src.schemas.export` (a test fails if they are stale). Details: [`docs/schemas.md`](schemas.md).
 - Prompts are versioned files in `prompts/v1/`, `prompts/v2/`, … — never hard-coded in code.
 
 Changes to `src/schemas/` affect every module, so they go through a PR that the whole team looks at.
+- Data and RAG hand-off for the agent layer: [`docs/data_and_rag_handoff.md`](data_and_rag_handoff.md).
