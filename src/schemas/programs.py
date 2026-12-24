@@ -11,7 +11,7 @@ excludes an applicant because of it.
 """
 
 from datetime import date
-from typing import Annotated, Literal, Union
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -148,9 +148,7 @@ class WorkExperienceRule(_Strict):
 
 
 CodeRule = Annotated[
-    Union[AgeRule, RequiredCitizenshipRule, ExcludedCitizenshipRule, ExcludedStatusRule, ResidenceRule,
-          ExcludedResidenceRule, MinDegreeRule, MaxDegreeRule, DegreeRecencyRule, GradeRule, LanguageRule,
-          WorkExperienceRule],
+    AgeRule | RequiredCitizenshipRule | ExcludedCitizenshipRule | ExcludedStatusRule | ResidenceRule | ExcludedResidenceRule | MinDegreeRule | MaxDegreeRule | DegreeRecencyRule | GradeRule | LanguageRule | WorkExperienceRule,
     Field(discriminator="kind"),
 ]
 

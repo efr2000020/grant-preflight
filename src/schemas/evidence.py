@@ -6,7 +6,7 @@ form citation must point at a field the applicant actually filled in.
 """
 
 from collections.abc import Collection
-from typing import Annotated, Literal, Union
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -33,7 +33,7 @@ class FormCitation(BaseModel):
     field_path: str = Field(..., min_length=1)
 
 
-Evidence = Annotated[Union[CorpusCitation, FormCitation], Field(discriminator="kind")]
+Evidence = Annotated[CorpusCitation | FormCitation, Field(discriminator="kind")]
 
 
 def check_citations(

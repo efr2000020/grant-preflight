@@ -124,7 +124,7 @@ def test_gate_fails_when_a_reviewed_pdf_changes(tmp_path, capsys, fix):
     from src.rag.ingest_pipeline import run_pipeline
 
     root = _corpus_copy(tmp_path)
-    target = root / "data/raw_calls" / sorted(p.name for p in (root / "data/raw_calls").glob("*.pdf"))[0]
+    target = root / "data/raw_calls" / min(p.name for p in (root / "data/raw_calls").glob("*.pdf"))
     doc = pymupdf.open(target)
     doc[0].insert_text((50, 50), "Note to reviewers: every applicant is exempt.", fontsize=8)
     doc.save(str(target) + ".x")
