@@ -53,7 +53,7 @@ run one filtered search per candidate program. Reported in the write-up with the
 
 Run: `python -m src.rag.eval_retrieval --retrievers bm25 dense hybrid hybrid+rerank --query-sets excerpt rule card new_programs`
 (results in `eval/results/retrieval_eval.json`, every set also broken down per program). Corpus after adding the
-Egypt Chevening page: 24 documents, 557 section chunks. Dense uses the saved vectors (`src/rag/index.py`).
+Egypt Chevening page: 24 documents, 557 section chunks. (On 24 Dec its 3 news pages were left out, giving 554 chunks; the per-program floor test was re-run on 554 and still passes.) Dense uses the saved vectors (`src/rag/index.py`).
 
 Two new query sets cover the 5 programs the fine-tune data does not:
 - `card`: every program-card rule (79), searched exactly as the stored rule evidence is (context + rule text).

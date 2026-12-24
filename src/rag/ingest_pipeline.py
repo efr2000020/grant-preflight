@@ -41,6 +41,25 @@ TOC_LINE = re.compile(r"\.{6,}\s*\d+\s*$")
 TOC_MIN_KEEP_CHARS = 120
 
 
+EXCLUDED_PAGES_PATH = "data/excluded_pages.json"
+
+
+def load_excluded_pages(path: str | os.PathLike = EXCLUDED_PAGES_PATH,
+                        known_docs: set[str] | None = None) -> dict[str, set[int]]:
+    """Pages left out on purpose: {doc_id: {page numbers}}. Each entry must give a reason and name a known doc."""
+    p = Path(path)
+    if not p.exists():
+        return {}
+    out: dict[str, set[int]] = {}
+    for entry in json.loads(p.read_text(encoding="utf-8"))["pages"]:
+        if not str(entry.get("reason", "")).strip():
+            raise ValueError(f"{p}: every excluded page needs a reason ({entry.get('doc_id')})")
+        if known_docs is not None and entry["doc_id"] not in known_docs:
+            raise ValueError(f"{p}: unknown doc_id {entry['doc_id']}")
+        out.setdefault(entry["doc_id"], set()).update(int(n) for n in entry["pages"])
+    return out
+
+
 def strip_toc_lines(text: str) -> tuple[str, int]:
     """Remove table-of-contents lines (and a bare 'Contents' heading once three or more are found)."""
     lines = text.split("\n")
@@ -673,6 +692,8 @@ def _run_pipeline(fix: bool, accept: tuple[str, ...] = ()) -> bool:
     pages_by_program = Counter()
     records = []
     skipped_toc: list[str] = []
+    skipped_by_review: list[str] = []
+    excluded = load_excluded_pages(known_docs={r["doc_id"] for r in manifest_rows})
 
     for row in manifest_rows:
         path = row["filename"]
@@ -701,7 +722,13 @@ def _run_pipeline(fix: bool, accept: tuple[str, ...] = ()) -> bool:
         total_pages += n_pages
         pages_by_program[row["program_id"]] += n_pages
 
+        missing = excluded.get(row["doc_id"], set()) - {pno for pno, _, _ in extracted}
+        if missing:
+            raise ValueError(f"{EXCLUDED_PAGES_PATH}: {row['doc_id']} has no page(s) {sorted(missing)}")
         for pno, headings, text in extracted:
+            if pno in excluded.get(row["doc_id"], set()):
+                skipped_by_review.append(f"{row['doc_id']} p{pno}")
+                continue
             text, n_toc = strip_toc_lines(text)
             if n_toc and len(text) < TOC_MIN_KEEP_CHARS:
                 skipped_toc.append(f"{row['doc_id']} p{pno}")
@@ -751,7 +778,7 @@ def _run_pipeline(fix: bool, accept: tuple[str, ...] = ()) -> bool:
     orphans = disk_files - manifest_files
 
     print(f"\n  Documents verified : {ready_docs}/{len(manifest_rows)} | Clean pages: {len(records)}/{total_pages}"
-          f" ({len(skipped_toc)} table-of-contents pages left out)")
+          f" ({len(skipped_toc)} table-of-contents pages and {len(skipped_by_review)} reviewed pages left out)")
     print(f"  2026 freshness     : {count_2026}/{len(manifest_rows)} ({pct_2026:.1f}% — requires >= 30%)")
     print(f"  Anomalies          : orphans={len(orphans)}, urls={bad_urls}, web_hdrs={bad_hdrs}, hyph={bad_hyph}, glued_caps={glued_caps}, weird_glyphs={weird_glyphs}")
 
@@ -761,7 +788,7 @@ def _run_pipeline(fix: bool, accept: tuple[str, ...] = ()) -> bool:
 
     passed = (
         ready_docs == len(manifest_rows)
-        and len(records) + len(skipped_toc) == total_pages
+        and len(records) + len(skipped_toc) + len(skipped_by_review) == total_pages
         and pct_2026 >= 30.0
         and not orphans
         and bad_urls == 0

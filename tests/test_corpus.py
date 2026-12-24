@@ -90,6 +90,7 @@ def _corpus_copy(tmp_path):
     shutil.copytree(REPO_ROOT / "data" / "raw_calls", root / "data" / "raw_calls")
     shutil.copytree(REPO_ROOT / "data" / "processed", root / "data" / "processed")
     shutil.copy(MANIFEST, root / "data" / "corpus_manifest.csv")
+    shutil.copy(REPO_ROOT / "data" / "excluded_pages.json", root / "data" / "excluded_pages.json")
     return root
 
 
@@ -178,3 +179,37 @@ def test_accept_of_a_file_not_on_disk_is_an_error(tmp_path):
     (tmp_path / "data" / "raw_calls").mkdir(parents=True)
     with pytest.raises(ValueError, match="not in data/raw_calls: Missing.pdf"):
         run_pipeline(fix=True, root=tmp_path, accept=["Missing.pdf"])
+
+
+# ---------- pages left out on purpose (24 Dec: Egypt Chevening news pages) ----------
+
+
+def test_excluded_pages_are_listed_with_a_reason_and_exist():
+    from src.rag.ingest_pipeline import load_excluded_pages
+
+    excluded = load_excluded_pages()
+    assert excluded == {"CHEVENING_EGYPT_2027_28": {5, 6, 7}}
+
+
+def test_excluded_pages_never_reach_the_clean_text():
+    import json
+    from pathlib import Path
+
+    pages = [json.loads(line) for line in
+             (Path(__file__).resolve().parents[1] / "data" / "processed" / "clean_pages.jsonl").open(encoding="utf-8")]
+    egypt = sorted(p["page_number"] for p in pages if p["doc_id"] == "CHEVENING_EGYPT_2027_28")
+    assert egypt == [1, 2, 3, 4, 8]
+
+
+def test_an_exclusion_without_a_reason_or_for_an_unknown_document_is_an_error(tmp_path):
+    import json
+
+    from src.rag.ingest_pipeline import load_excluded_pages
+
+    bad = tmp_path / "excluded.json"
+    bad.write_text(json.dumps({"pages": [{"doc_id": "CHEVENING_EGYPT_2027_28", "pages": [5], "reason": ""}]}))
+    with pytest.raises(ValueError, match="reason"):
+        load_excluded_pages(bad)
+    bad.write_text(json.dumps({"pages": [{"doc_id": "NO_SUCH_DOC", "pages": [5], "reason": "news"}]}))
+    with pytest.raises(ValueError, match="NO_SUCH_DOC"):
+        load_excluded_pages(bad, known_docs={"CHEVENING_EGYPT_2027_28"})

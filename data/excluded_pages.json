@@ -1,0 +1,11 @@
+{
+  "about": "Pages left out of the cleaned corpus on purpose. The PDF itself is never changed (its checksum stays). The gate counts these like table-of-contents pages, so every page is still accounted for.",
+  "pages": [
+    {
+      "doc_id": "CHEVENING_EGYPT_2027_28",
+      "pages": [5, 6, 7],
+      "reason": "News items on the captured country page (a 'Local news' header, an alumni awards story, productivity tips). No eligibility content; left out so a free-text search cannot return them. Agreed with Mahmoud on 24 Dec 2026.",
+      "decided_on": "2026-12-24"
+    }
+  ]
+}

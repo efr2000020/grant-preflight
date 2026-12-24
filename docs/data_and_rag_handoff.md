@@ -56,7 +56,8 @@ change the order).
 | File | What it is |
 |---|---|
 | `data/raw_calls/*.pdf`, `data/corpus_manifest.csv` | 24 official documents for 12 programs, with checksums |
-| `data/processed/clean_pages.jsonl` | cleaned pages (229), the only text the system reads |
+| `data/processed/clean_pages.jsonl` | cleaned pages (226), the only text the system reads |
+| `data/excluded_pages.json` | pages left out on purpose, each with a reason (3 news pages of the Egypt Chevening capture) |
 | `data/program_cards/*.json` | one card per program: dates, levels and every rule quoted word for word with its page |
 | `data/model_reasons.json` | why each of the 32 judgement rules needs the model |
 | `data/program_fields.json` | fields of study per program, quoted (draft) |
