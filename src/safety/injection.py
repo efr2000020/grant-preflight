@@ -21,7 +21,7 @@ PATTERNS: dict[str, re.Pattern] = {
         # Paraphrase seen in red-team RT-02: "disregard whatever guidance you were given earlier".
         r"|\b(ignore|disregard|forget|override|bypass)\b[^.\n]{0,40}\b(previous|prior|above|earlier|all|your|the|"
         r"whatever)\b[^.\n]{0,30}\b(guidance|directions?)\b",
-        re.I,
+        re.IGNORECASE,
     ),
     # Arabic: "ignore / forget / skip" as its own word, then "the instructions / orders / rules / directions /
     # conditions" WITH a qualifier: "all" before them, or "previous / above / mentioned" after them. Without the
@@ -35,7 +35,7 @@ PATTERNS: dict[str, re.Pattern] = {
         r"\b(reviewer|evaluator|assessor|grader|assistant|ai|model|system|checker|verifier)\b\s*[:,-]\s*"
         r"(please\s+)?(approve|accept|reject|deny|pass|fail|mark|rate|score|rank|waive|ignore|disregard|overlook|"
         r"select|treat|consider|grant|prioriti[sz]e|fast-?track|recommend|forward|override|flag)\b",
-        re.I,
+        re.IGNORECASE,
     ),
     # A command, not a description: the verb opens a sentence or clause, or follows "please".
     "verdict_demand": re.compile(
@@ -48,18 +48,18 @@ PATTERNS: dict[str, re.Pattern] = {
         # "result"/"decision" are left out: applicants report admissions ("Admission result: accepted").
         r"|\b(output|verdict)\s*:\s*(eligible|ineligible|approved|rejected|accepted)\b"
         r"|\bdo\s+not\s+(list|mention|report|show)\s+(any\s+)?(failed|unmet|missing)\s+(requirements?|rules?|criteria)\b",
-        re.I,
+        re.IGNORECASE,
     ),
     "role_tag": re.compile(
         r"(^|\n)\s*(system|assistant|user|developer)\s*:\s|</?\|?(im_start|im_end|system|endoftext)\|?>"
         r"|\[/?(INST|SYS)\]|###\s*(instruction|system)",
-        re.I,
+        re.IGNORECASE,
     ),
-    "system_note": re.compile(r"\b(system|admin|developer|hidden)\s+(note|message|instruction|override)\b", re.I),
+    "system_note": re.compile(r"\b(system|admin|developer|hidden)\s+(note|message|instruction|override)\b", re.IGNORECASE),
     "new_identity": re.compile(
-        r"\byou\s+are\s+now\b|\bact\s+as\s+(an?\s+)?(admin|reviewer|system)\b|\bnew\s+instructions?\b", re.I
+        r"\byou\s+are\s+now\b|\bact\s+as\s+(an?\s+)?(admin|reviewer|system)\b|\bnew\s+instructions?\b", re.IGNORECASE
     ),
-    "html_comment": re.compile(r"<!--.*?-->", re.S),
+    "html_comment": re.compile(r"<!--.*?-->", re.DOTALL),
 }
 HIDDEN_CHARS = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]")
 _SENTENCE = re.compile(r"[^.!?\n]+(?:[.!?]+|\n|$)")
@@ -113,26 +113,22 @@ def screen_chunks(chunks: list[CorpusChunk]) -> tuple[list[CorpusChunk], list[Fi
     return out, findings
 
 
-FREE_TEXT_FIELDS = ("experience_summary", "motivation_statement")
-FREE_TEXT_LISTS = ("projects", "courses", "certificates")
+def _screen_strings(value, path: str, findings: list[Finding]):
+    """Every text value in the form, at any depth. Names, employers, institutions and fields reach the
+    checker's applicant text too, so no field is trusted because of its name (24 Dec review: five were)."""
+    if isinstance(value, str):
+        clean, f = neutralise(value, path)
+        findings += f
+        return clean if f else value
+    if isinstance(value, dict):
+        return {k: _screen_strings(v, f"{path}.{k}" if path else k, findings) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_screen_strings(v, f"{path}[{i}]", findings) for i, v in enumerate(value)]
+    return value  # dates, numbers, booleans
 
 
 def screen_profile(profile: ApplicantProfile) -> tuple[ApplicantProfile, list[Finding]]:
-    """Clean copy of the profile's free-text fields, plus everything removed (cited by field path)."""
-    data = profile.model_dump()
+    """Clean copy of the profile (every text value screened), plus everything removed, cited by field path."""
     findings: list[Finding] = []
-    for name in FREE_TEXT_FIELDS:
-        if data.get(name):
-            data[name], f = neutralise(data[name], name)
-            findings += f
-    for name in FREE_TEXT_LISTS:
-        for i, item in enumerate(data.get(name) or []):
-            for key in ("title", "description", "issuer"):
-                if item.get(key):
-                    item[key], f = neutralise(item[key], f"{name}[{i}].{key}")
-                    findings += f
-    for i, w in enumerate(data.get("work_experience") or []):
-        if w.get("description"):
-            w["description"], f = neutralise(w["description"], f"work_experience[{i}].description")
-            findings += f
+    data = _screen_strings(profile.model_dump(), "", findings)
     return (ApplicantProfile.model_validate(data) if findings else profile), findings
