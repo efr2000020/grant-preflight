@@ -82,6 +82,8 @@ def field_match(card: ProgramCard, fields: list[str]) -> tuple[str, str | None, 
         hit = [a["name"] for a in data["areas"] if _hits(a["match_terms"], fields)]
         if hit:
             return "match", f"Your field ({your}) fits its listed area: {'; '.join(hit)} {src}", cite
+        if _hits(data.get("unclear_terms", []), fields):
+            return "neutral", f"Your field ({your}) may fit its listed areas; the full check decides {src}", cite
         return "no_match", f"Your field ({your}) is not among its listed areas; the full check decides {src}", cite
     excluded = [a["name"] for a in data["areas"] if _hits(a["match_terms"], fields)]
     if excluded:

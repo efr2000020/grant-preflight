@@ -167,3 +167,27 @@ def test_field_data_quotes_its_pages_and_covers_every_program():
             continue
         assert d["doc_id"] in CARDS[pid].source_doc_ids, pid
         assert " ".join(d["quote"].split()) in text[(d["doc_id"], d["page"])], pid
+
+
+# Reviewed with Mahmoud on 24 Dec: words that matched the wrong area, and fields the page leaves unclear.
+@pytest.mark.parametrize("field, eiffel, daad", [
+    ("Civil engineering", "match", "neutral"),
+    ("Software design", "match", "neutral"),
+    ("Art history", "no_match", "neutral"),        # "history" alone is not French history
+    ("Islamic history", "no_match", "neutral"),
+    ("French literature", "match", "neutral"),
+    ("Digital arts", "no_match", "neutral"),       # "digital" alone is not digital technology
+    ("Digital marketing", "match", "neutral"),     # via marketing (Economics and Management)
+    ("Graphic design", "no_match", "no_match"),    # DAAD: "Fine Art/Design/Film" programmes
+    ("Interior design", "no_match", "no_match"),
+    ("Urban planning", "no_match", "neutral"),     # DAAD names Urban Design, not planning
+    ("Chemistry", "neutral", "neutral"),           # exact science, but none of Eiffel's named areas
+    ("Physics", "neutral", "neutral"),
+    ("Agriculture", "neutral", "neutral"),
+    ("Psychology", "no_match", "neutral"),
+])
+def test_reviewed_field_matches(field, eiffel, daad):
+    from src.programs.recommend import field_match
+
+    assert field_match(CARDS["france_eiffel"], [field])[0] == eiffel
+    assert field_match(CARDS["daad"], [field])[0] == daad

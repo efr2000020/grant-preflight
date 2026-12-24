@@ -77,7 +77,9 @@ def _required_citizenship(p: ApplicantProfile, r: RequiredCitizenshipRule) -> Ou
     if not r.list_complete:
         return (
             "unknown",
-            (f"The documents only confirm {_countries(r.any_of)}; {_countries(p.personal.citizenships)} is not "
+            (f"The documents only confirm "
+             f"{_countries(r.any_of) if len(r.any_of) <= 5 else f'{len(r.any_of)} listed countries'}; "
+             f"{_countries(p.personal.citizenships)} is not "
              "listed in them, so check the official country list."),
             ["personal.citizenships"],
         )

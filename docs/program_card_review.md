@@ -90,7 +90,7 @@ accepted as verified citations, so the 11 test cases that reach these rules fail
 
 | Rule | Before | Now | Evidence |
 |---|---|---|---|
-| `gks_korea-designated-country` | model: "NIIED designated countries" (p. 8), list not used | code: `required_citizenship`, the 74 countries of the Embassy Track quota table | `GKS_U_GUIDELINES_2027` p. 4, row "19 Egypt 2 1 - 3" (Egypt: 2 General + 1 R-GKS places). 74 rows read from the page, matching its "156 scholars from 74 countries" line |
+| `gks_korea-designated-country` | model: "NIIED designated countries" (p. 8), list not used | code: `required_citizenship`, the 74 countries of the Embassy Track quota table, `list_complete: false` because p. 8 says the UIC program "is open to all countries around the world" | `GKS_U_GUIDELINES_2027` p. 4, row "19 Egypt 2 1 - 3" (Egypt: 2 General + 1 R-GKS places). 74 rows read from the page, matching its "156 scholars from 74 countries" line |
 | `chevening_scholarship-eligible-country` | model: the eligible-country list was not in the corpus | code: `required_citizenship` EG with `list_complete: false` | New document `CHEVENING_EGYPT_2027_28` (chevening.org/scholarship/egypt/, captured 23 Dec 2026), p. 1 "Chevening in Egypt ... Applications for 2027-2028 Chevening Scholarships are now closed." |
 
 - `list_complete: false` (new field, needs team review) means the documents prove only Egypt: an Egyptian
@@ -100,3 +100,12 @@ accepted as verified citations, so the 11 test cases that reach these rules fail
   page, is the evidence.
 - Every remaining judgement rule now has a written reason in `data/model_reasons.json` (32 rules:
   19 need interpretation, 5 hedged wording, 4 information not in the form, 4 date not in the corpus).
+
+Review fixes, 24 December 2026 (before approval):
+- GKS: a citizenship outside the 74-country table is now `unknown`, not `fail` (UIC is open to all countries, p. 8).
+  Egyptians are unaffected: Egypt is row 19.
+- `data/program_fields.json`: Eiffel's French area matched any "history" (Art history, Islamic history) and its
+  digital area matched "Digital arts"; both now need "french" / "digital technology". Chemistry, physics, geology,
+  materials science and agriculture are "may fit" (neutral): the page lists area names only. DAAD's arts list now
+  follows the page's "Fine Art/Design/Film" (graphic, interior, fashion, product and industrial design). Urban
+  planning stays unmatched: the page names Urban Design only.

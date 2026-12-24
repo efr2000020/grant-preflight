@@ -335,9 +335,17 @@ def test_citizenship_missing_from_a_complete_list_fails():
 def test_gks_designated_countries_are_checked_exactly():
     assert outcome(profile(), "gks_korea", "designated-country") == "pass"
     assert outcome(profile(personal__citizenships=["JO"]), "gks_korea", "designated-country") == "pass"
-    assert outcome(profile(personal__citizenships=["FR"]), "gks_korea", "designated-country") == "fail"
+    # p. 8: the UIC program "is open to all countries around the world", so a country missing from the
+    # Embassy-track table is unknown, never a fail.
+    assert outcome(profile(personal__citizenships=["FR"]), "gks_korea", "designated-country") == "unknown"
 
 
 def test_chevening_eligible_country_passes_egyptians_and_never_fails_others():
     assert outcome(profile(), "chevening_scholarship", "eligible-country") == "pass"
     assert outcome(profile(personal__citizenships=["JO"]), "chevening_scholarship", "eligible-country") == "unknown"
+
+
+def test_a_long_partial_list_is_summarised_in_the_reason():
+    r = req({"kind": "required_citizenship", "any_of": ["EG", "JO", "MA", "SA", "IQ", "YE"], "list_complete": False})
+    reason = check_requirement(profile(personal__citizenships=["FR"]), r).reason
+    assert "6 listed countries" in reason and len(reason) < 160

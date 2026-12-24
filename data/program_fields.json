@@ -42,13 +42,17 @@
             "mathematics",
             "statistics",
             "computer science",
+            "computer engineering",
             "computing",
             "data science",
             "artificial intelligence",
             "machine learning",
             "informatics",
+            "information technology",
+            "information systems",
+            "cybersecurity",
             "software",
-            "digital"
+            "digital technology"
           ]
         },
         {
@@ -61,8 +65,7 @@
           "name": "French History, Language, and Civilization",
           "match_terms": [
             "french",
-            "history",
-            "linguistics"
+            "francophone"
           ]
         },
         {
@@ -87,13 +90,25 @@
           ]
         }
       ],
-      "page_label": "p. 2"
+      "page_label": "p. 2",
+      "unclear_terms": [
+        "chemistry",
+        "physics",
+        "geology",
+        "earth science",
+        "earth sciences",
+        "materials science",
+        "agriculture",
+        "agronomy",
+        "food science"
+      ],
+      "unclear_note": "Exact or applied sciences that are not one of the four named technical areas; the page lists area names only, so the full check decides."
     },
     "daad": {
       "status": "all_fields_except",
       "doc_id": "DAAD_MASTERS_ALL_2026",
       "page": 1,
-      "quote": "For applicants from artistic disciplines and the field of architecture (including Urban",
+      "quote": "For applicants from artistic disciplines and the field of architecture (including Urban Design), the DAAD offers the following scholarship programmes:",
       "note": "The page title is 'Master Studies for All Academic Disciplines'; artistic disciplines and architecture are sent to other DAAD programmes.",
       "areas": [
         {
@@ -103,9 +118,19 @@
             "urban design",
             "fine art",
             "fine arts",
+            "graphic design",
+            "interior design",
+            "fashion design",
+            "product design",
+            "industrial design",
+            "visual communication",
             "film",
+            "cinema",
             "performing art",
             "performing arts",
+            "theatre",
+            "theater",
+            "dance",
             "music"
           ]
         }
