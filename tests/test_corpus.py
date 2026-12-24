@@ -213,3 +213,41 @@ def test_an_exclusion_without_a_reason_or_for_an_unknown_document_is_an_error(tm
     bad.write_text(json.dumps({"pages": [{"doc_id": "NO_SUCH_DOC", "pages": [5], "reason": "news"}]}))
     with pytest.raises(ValueError, match="NO_SUCH_DOC"):
         load_excluded_pages(bad, known_docs={"CHEVENING_EGYPT_2027_28"})
+
+
+# ---------- page headers and footers (24 Dec review: DAAD footer leaked into 11 pages) ----------
+
+
+def _clean_pages():
+    import json
+
+    return [json.loads(line) for line in (REPO_ROOT / "data" / "processed" / "clean_pages.jsonl").open(encoding="utf-8")]
+
+
+def test_no_running_footer_with_a_page_counter_is_left_in_the_clean_text():
+    import re
+
+    leaked = [(p["doc_id"], p["page_number"]) for p in _clean_pages()
+              if re.search(r"Deutscher Akademischer Austauschdienst\s+\d+ of \d+", p["clean_text"])]
+    assert leaked == []
+
+
+def test_footer_removal_keeps_the_body_sentence_around_it():
+    page = next(p for p in _clean_pages() if p["doc_id"] == "DAAD_MASTERS_ALL_2026" and p["page_number"] == 1)
+    assert "You can apply if you have completed your first degree" in " ".join(page["clean_text"].split())
+
+
+def test_lines_differing_only_in_digits_count_as_the_same_margin_line():
+    from src.rag.ingest_pipeline import margin_key
+
+    assert margin_key("Updated 2026-12-13 Research Grants 3 of 6") == margin_key("Updated 2026-12-13 Research Grants 4 of 6")
+    assert margin_key("Section D, point 4") != margin_key("Section E, point 4")
+
+
+def test_header_removal_never_breaks_a_link_and_swallows_text():
+    # DAAD Research p. 2 starts with a link split over two lines; dropping its closing piece once made the link
+    # stripper delete everything up to the next "]" (3 sentences, 24 Dec review).
+    page = next(p for p in _clean_pages() if p["doc_id"] == "DAAD_RESEARCH_2026" and p["page_number"] == 2)
+    text = " ".join(page["clean_text"].split())
+    assert "monthly allowance for accompanying members of family" in text
+    assert "section F, point 9" in text

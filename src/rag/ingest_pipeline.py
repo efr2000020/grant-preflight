@@ -179,8 +179,7 @@ def sync_manifest_with_disk(
         if fname not in by_file:
             full_path = os.path.join(RAW_DIR, fname)
             if fix and fname in accept:
-                for c_note in compress_bloated_pdf(full_path, fix=True):  # before hashing: compression rewrites
-                    notes.append(c_note)
+                notes.extend(compress_bloated_pdf(full_path, fix=True))  # before hashing: compression rewrites
                 doc = pymupdf.open(full_path)
                 new_row = infer_program_metadata(full_path, doc)
                 doc.close()
@@ -238,17 +237,37 @@ def repair_hyphens(text: str) -> str:
     return re.sub(r"\b([A-Za-z]{2,})-\n([a-z]{2,})\b", _repl, text)
 
 
+MARGIN_BAND = 0.08  # top and bottom 8% of the page height
+
+
+def margin_key(line: str) -> str:
+    """A line with every digit replaced, so a running footer matches on every page ("3 of 6", "4 of 6")."""
+    return re.sub(r"\d", "#", re.sub(r"\s+", " ", line).strip())
+
+
 def detect_repeated_margin_lines(doc: pymupdf.Document) -> set[str]:
+    """margin_key of lines that repeat on at least 65% of pages (and at least 3): page headers and footers.
+
+    Two kinds: (1) the same text anywhere on the page, without a year in it (titles, breadcrumbs), as before;
+    (2) text in the top or bottom band of the page, compared with digits ignored, so footers that carry a date
+    and a page counter ("Updated 2026-12-13 ... 3 of 6") are found too.
+    """
     if len(doc) < 3:
         return set()
     line_counts = Counter()
     for page in doc:
-        h = page.rect.height
+        height = page.rect.height or 1.0
         seen_on_page = set()
         for line in page.get_text("text").splitlines():
             s = re.sub(r"\s+", " ", line).strip()
             if 3 <= len(s) <= 90 and not re.search(r"\d{4}", s):
-                seen_on_page.add(s)
+                seen_on_page.add(margin_key(s))
+        for block in page.get_text("dict")["blocks"]:
+            for ln in block.get("lines", []):
+                y0, y1 = ln["bbox"][1] / height, ln["bbox"][3] / height
+                s = " ".join("".join(sp["text"] for sp in ln.get("spans", [])).split())
+                if 3 <= len(s) <= 160 and (y1 <= MARGIN_BAND or y0 >= 1 - MARGIN_BAND):
+                    seen_on_page.add(margin_key(s))
         for s in seen_on_page:
             line_counts[s] += 1
     threshold = max(3, int(len(doc) * 0.65))
@@ -279,7 +298,7 @@ def clean_prose_text(text: str, repeated_lines: set[str] | None = None) -> str:
     if repeated_lines:
         filtered = []
         for line in text.splitlines():
-            norm = re.sub(r"\s+", " ", line).strip()
+            norm = margin_key(line)
             if norm in repeated_lines and not norm.startswith("##"):
                 continue
             filtered.append(line)
@@ -301,9 +320,8 @@ def render_span_text(span: dict) -> str:
     for ch in chars:
         c = " " if ch["c"] in ("\xa0", "\u202f") else ch["c"]
         x0, _, x1, _ = ch["bbox"]
-        if prev_x1 is not None and (x0 - prev_x1) > gap_thresh:
-            if out and not out[-1].endswith(" ") and c != " ":
-                out.append(" ")
+        if prev_x1 is not None and (x0 - prev_x1) > gap_thresh and out and not out[-1].endswith(" ") and c != " ":
+            out.append(" ")
         out.append(c)
         prev_x1 = x1
     return "".join(out)
@@ -328,15 +346,16 @@ def classify_heading(text: str, max_sz: float, all_alpha_bold: bool, body_size: 
         return False
     if re.match(r"^(?:[a-z]\)|[ivx]+\)|o\s+)\S*", text):
         return False
-    if re.match(r"^(?:page\s*)?\d+(?:\s*/\s*\d+)?$", text, re.I):
+    if re.match(r"^(?:page\s*)?\d+(?:\s*/\s*\d+)?$", text, re.IGNORECASE):
         return False
     if "=" in text or "@" in text or text.endswith((".", ",", ";")):
         return False
 
     words = text.split()
-    if text.endswith(":"):
-        if not (all_alpha_bold and (max_sz >= body_size + 1.5 or text[:-1].isupper()) and len(words) <= 13):
-            return False
+    if text.endswith(":") and not (
+        all_alpha_bold and (max_sz >= body_size + 1.5 or text[:-1].isupper()) and len(words) <= 13
+    ):
+        return False
 
     if words[-1].lower().strip("():") in TRAILING_CONNECTORS:
         return False
@@ -348,10 +367,7 @@ def classify_heading(text: str, max_sz: float, all_alpha_bold: bool, body_size: 
     if is_numbered and all_alpha_bold:
         return len(words) <= 22
 
-    if all_alpha_bold and max_sz >= body_size - 0.2 and len(words) <= 13:
-        return True
-
-    return False
+    return all_alpha_bold and max_sz >= body_size - 0.2 and len(words) <= 13
 
 
 def point_in_rects(xc: float, yc: float, rects: list[tuple[float, float, float, float]]) -> bool:
@@ -382,7 +398,7 @@ def extract_checklist_pages(doc: pymupdf.Document) -> list[tuple[int, list[str],
                     elif "partial" in btxt.lower():
                         mode = "Partial (exchange) studies"
                 if 130 <= b[0] < 205 or "on a " in btxt.lower() or "non-degree" in btxt.lower():
-                    m = re.search(r"(on a [^.…]+level|for non-degree studies)", btxt, re.I)
+                    m = re.search(r"(on a [^.…]+level|for non-degree studies)", btxt, re.IGNORECASE)
                     if m:
                         level = m.group(1).strip()
 
@@ -457,6 +473,20 @@ def extract_checklist_pages(doc: pymupdf.Document) -> list[tuple[int, list[str],
     return results
 
 
+def _is_margin_line(line: dict, page_height: float, repeated: set[str]) -> bool:
+    """A PDF line in the top or bottom band whose text (digits ignored) repeats on most pages."""
+    y0, y1 = line["bbox"][1] / (page_height or 1.0), line["bbox"][3] / (page_height or 1.0)
+    if not (y1 <= MARGIN_BAND or y0 >= 1 - MARGIN_BAND):
+        return False
+    plain = "".join(ch["c"] for sp in line.get("spans", []) for ch in sp.get("chars", []))
+    if any(mark in plain for mark in ("[", "]", "http")):
+        # Pieces of a bracketed link are left for the link stripper: dropping one half of "[https://...]" would
+        # make the stripper delete everything up to the next "]".
+        return False
+    rendered = "".join(render_span_text(sp) for sp in line.get("spans", []))
+    return margin_key(plain) in repeated or margin_key(rendered) in repeated
+
+
 def extract_standard_pages(doc: pymupdf.Document, doc_id: str) -> list[tuple[int, list[str], str]]:
     repeated_lines = detect_repeated_margin_lines(doc)
     size_counts = Counter()
@@ -486,7 +516,7 @@ def extract_standard_pages(doc: pymupdf.Document, doc_id: str) -> list[tuple[int
             if len(b_lines) == 1:
                 txt = "".join(render_span_text(s) for s in b_lines[0].get("spans", [])).strip()
                 if txt in BULLET_CHARS:
-                    bx0, by0, bx1, by1 = b_lines[0]["bbox"]
+                    _, by0, bx1, by1 = b_lines[0]["bbox"]
                     orphan_bullets.append(((by0 + by1) / 2, bx1, txt, id(b_lines[0])))
 
         headings = []
@@ -498,6 +528,8 @@ def extract_standard_pages(doc: pymupdf.Document, doc_id: str) -> list[tuple[int
             for l in b.get("lines", []):
                 if any(id(l) == bid for _, _, _, bid in orphan_bullets):
                     continue
+                if _is_margin_line(l, page.rect.height, repeated_lines):
+                    continue  # a running header/footer piece, dropped before lines are joined
                 spans = []
                 for s in l.get("spans", []):
                     stxt = render_span_text(s)
@@ -522,9 +554,11 @@ def extract_standard_pages(doc: pymupdf.Document, doc_id: str) -> list[tuple[int
                 prev_sx1 = None
                 for s, stxt in ml["spans"]:
                     sx0, _, sx1, _ = s["bbox"]
-                    if prev_sx1 is not None and (sx0 - prev_sx1) > s.get("size", 10.0) * 0.14:
-                        if parts and not parts[-1].endswith(" ") and not stxt.startswith((" ", ",", ".", ";", ":", ")", "?")):
-                            parts.append(" ")
+                    gap = prev_sx1 is not None and (sx0 - prev_sx1) > s.get("size", 10.0) * 0.14
+                    if gap and parts and not parts[-1].endswith(" ") and not stxt.startswith(
+                        (" ", ",", ".", ";", ":", ")", "?")
+                    ):
+                        parts.append(" ")
                     parts.append(stxt)
                     prev_sx1 = sx1
                 ltxt = re.sub(r"\s+", " ", "".join(parts)).strip()
@@ -757,8 +791,7 @@ def _run_pipeline(fix: bool, accept: tuple[str, ...] = ()) -> bool:
             w.writerows(manifest_rows)
 
         with open(CLEAN_JSONL_PATH, "w", encoding="utf-8") as out_f:
-            for rec in records:
-                out_f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            out_f.writelines(json.dumps(rec, ensure_ascii=False) + "\n" for rec in records)
 
     # Dynamic quality checks across every document and record
     count_2026 = sum(1 for r in manifest_rows if r["is_2026"].strip().lower() == "true")

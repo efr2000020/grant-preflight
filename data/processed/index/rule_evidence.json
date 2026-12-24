@@ -1,7 +1,7 @@
 {
- "key": "437be77659206667e71d39069aaefcd411b37bcbb1fd6e3bf1662204907fc5f3",
+ "key": "9afd75db0e096366abe60a967ccfd983f2cec5136606c1974fa2a3fac20606fb",
  "k": 5,
- "built_at": "2026-12-24T18:32:06+00:00",
+ "built_at": "2026-12-24T18:53:39+00:00",
  "rules": {
   "chevening_fellowship-citizenship": [
    {
@@ -497,7 +497,7 @@
     "doc_id": "DAAD_MASTERS_ALL_2026",
     "page": 1,
     "page_label": "p. 1",
-    "score": -2.7138
+    "score": -2.8342
    },
    {
     "chunk_id": "DAAD_RESEARCH_2026-p4-s2",
@@ -518,7 +518,7 @@
     "doc_id": "DAAD_MASTERS_ALL_2026",
     "page": 3,
     "page_label": "p. 3",
-    "score": -3.8167
+    "score": -3.4719
    }
   ],
   "daad-degree-recency": [
@@ -527,7 +527,7 @@
     "doc_id": "DAAD_MASTERS_ALL_2026",
     "page": 3,
     "page_label": "p. 3",
-    "score": 8.5719
+    "score": 8.5759
    },
    {
     "chunk_id": "DAAD_RESEARCH_2026-p4-s2",
@@ -555,7 +555,7 @@
     "doc_id": "DAAD_MASTERS_ALL_2026",
     "page": 4,
     "page_label": "p. 4",
-    "score": -2.8925
+    "score": -2.8953
    }
   ],
   "daad-research-who": [
@@ -615,7 +615,7 @@
     "doc_id": "DAAD_MASTERS_ALL_2026",
     "page": 3,
     "page_label": "p. 3",
-    "score": 2.5809
+    "score": 2.6574
    },
    {
     "chunk_id": "DAAD_RESEARCH_2026-p4-s2",
@@ -638,14 +638,14 @@
     "doc_id": "ERASMUS_MUNDUS_2027",
     "page": 4,
     "page_label": "p. 293",
-    "score": 7.9128
+    "score": 7.7397
    },
    {
     "chunk_id": "ERASMUS_MUNDUS_2027-p4-s1",
     "doc_id": "ERASMUS_MUNDUS_2027",
     "page": 4,
     "page_label": "p. 293",
-    "score": 7.3876
+    "score": 7.3998
    },
    {
     "chunk_id": "ERASMUS_MUNDUS_2027-p1-s2",
@@ -666,7 +666,7 @@
     "doc_id": "ERASMUS_MUNDUS_2027",
     "page": 5,
     "page_label": "p. 294",
-    "score": 1.256
+    "score": 1.0953
    }
   ],
   "erasmus_mundus-not-resident-in-russia": [
@@ -682,14 +682,14 @@
     "doc_id": "ERASMUS_MUNDUS_2027",
     "page": 4,
     "page_label": "p. 293",
-    "score": 2.8598
+    "score": 3.1526
    },
    {
     "chunk_id": "ERASMUS_MUNDUS_2027-p4-s1",
     "doc_id": "ERASMUS_MUNDUS_2027",
     "page": 4,
     "page_label": "p. 293",
-    "score": 2.4548
+    "score": 2.5293
    },
    {
     "chunk_id": "ERASMUS_MUNDUS_2027-p11-s2",
@@ -703,7 +703,7 @@
     "doc_id": "ERASMUS_MUNDUS_2027",
     "page": 10,
     "page_label": "p. 299",
-    "score": 1.8222
+    "score": 1.8714
    }
   ],
   "erasmus_mundus-no-previous-emjm": [
@@ -712,7 +712,7 @@
     "doc_id": "ERASMUS_MUNDUS_2027",
     "page": 4,
     "page_label": "p. 293",
-    "score": 4.9254
+    "score": 4.9278
    },
    {
     "chunk_id": "ERASMUS_MUNDUS_2027-p11-s2",
@@ -733,7 +733,7 @@
     "doc_id": "ERASMUS_MUNDUS_2027",
     "page": 2,
     "page_label": "p. 291",
-    "score": 3.281
+    "score": 3.2276
    },
    {
     "chunk_id": "ERASMUS_MUNDUS_2027-p10-s2",
@@ -749,14 +749,28 @@
     "doc_id": "ERASMUS_MUNDUS_2027",
     "page": 4,
     "page_label": "p. 293",
-    "score": 2.6504
+    "score": 2.377
    },
    {
     "chunk_id": "ERASMUS_MUNDUS_2027-p4-s1",
     "doc_id": "ERASMUS_MUNDUS_2027",
     "page": 4,
     "page_label": "p. 293",
-    "score": -2.1983
+    "score": -2.1186
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p2-s1",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 2,
+    "page_label": "p. 291",
+    "score": -4.2391
+   },
+   {
+    "chunk_id": "ERASMUS_MUNDUS_2027-p4-s3",
+    "doc_id": "ERASMUS_MUNDUS_2027",
+    "page": 4,
+    "page_label": "p. 293",
+    "score": -4.3186
    },
    {
     "chunk_id": "ERASMUS_MUNDUS_2027-p3-s3",
@@ -764,20 +778,6 @@
     "page": 3,
     "page_label": "p. 292",
     "score": -4.3762
-   },
-   {
-    "chunk_id": "ERASMUS_MUNDUS_2027-p2-s1",
-    "doc_id": "ERASMUS_MUNDUS_2027",
-    "page": 2,
-    "page_label": "p. 291",
-    "score": -4.552
-   },
-   {
-    "chunk_id": "ERASMUS_MUNDUS_2027-p4-s3",
-    "doc_id": "ERASMUS_MUNDUS_2027",
-    "page": 4,
-    "page_label": "p. 293",
-    "score": -4.6544
    }
   ],
   "france_eiffel-nominated": [
@@ -1977,28 +1977,28 @@
     "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
     "page": 2,
     "page_label": "p. 2",
-    "score": -0.7007
+    "score": -0.5703
    },
    {
     "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p3-s2",
     "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
     "page": 3,
     "page_label": "p. 3",
-    "score": -0.9515
+    "score": -1.8606
    },
    {
     "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p3-s1",
     "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
     "page": 3,
     "page_label": "p. 3",
-    "score": -2.031
+    "score": -2.1838
    },
    {
     "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s2",
     "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
     "page": 2,
     "page_label": "p. 2",
-    "score": -3.028
+    "score": -2.9978
    }
   ],
   "mext_japan-research-grade": [
@@ -2010,20 +2010,6 @@
     "score": 6.966
    },
    {
-    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p4-s1",
-    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
-    "page": 4,
-    "page_label": "p. 4",
-    "score": -8.3678
-   },
-   {
-    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s1",
-    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
-    "page": 2,
-    "page_label": "p. 2",
-    "score": -8.3696
-   },
-   {
     "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p3-s1",
     "doc_id": "MEXT_EGYPT_RESEARCH_2027",
     "page": 3,
@@ -2036,6 +2022,20 @@
     "page": 1,
     "page_label": "p. 1",
     "score": -8.6814
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p10-s2",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 10,
+    "page_label": "p. 10",
+    "score": -9.0402
+   },
+   {
+    "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p1-s2",
+    "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -9.4915
    }
   ],
   "mext_japan-research-grade-doctorate": [
@@ -2047,20 +2047,6 @@
     "score": 6.966
    },
    {
-    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p4-s1",
-    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
-    "page": 4,
-    "page_label": "p. 4",
-    "score": -8.3678
-   },
-   {
-    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s1",
-    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
-    "page": 2,
-    "page_label": "p. 2",
-    "score": -8.3696
-   },
-   {
     "chunk_id": "MEXT_EGYPT_RESEARCH_2027-p3-s1",
     "doc_id": "MEXT_EGYPT_RESEARCH_2027",
     "page": 3,
@@ -2073,6 +2059,20 @@
     "page": 1,
     "page_label": "p. 1",
     "score": -8.6814
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p10-s2",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 10,
+    "page_label": "p. 10",
+    "score": -9.0402
+   },
+   {
+    "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p1-s2",
+    "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
+    "page": 1,
+    "page_label": "p. 1",
+    "score": -9.4915
    }
   ],
   "mext_japan-research-affiliation": [
@@ -2095,21 +2095,21 @@
     "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
     "page": 1,
     "page_label": "p. 1",
-    "score": -2.252
+    "score": -2.4387
    },
    {
     "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p3-s2",
     "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
     "page": 3,
     "page_label": "p. 3",
-    "score": -3.0945
+    "score": -2.8561
    },
    {
     "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s1",
     "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
     "page": 2,
     "page_label": "p. 2",
-    "score": -3.7622
+    "score": -3.7804
    }
   ],
   "mext_japan-research-english": [
@@ -2125,7 +2125,7 @@
     "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
     "page": 3,
     "page_label": "p. 3",
-    "score": -2.52
+    "score": -2.1817
    },
    {
     "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p7-s4",
@@ -2146,7 +2146,7 @@
     "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
     "page": 8,
     "page_label": "p. 8",
-    "score": -3.4892
+    "score": -3.7747
    }
   ],
   "mext_japan-undergraduate-age": [
@@ -2155,7 +2155,7 @@
     "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
     "page": 2,
     "page_label": "p. 2",
-    "score": 1.48
+    "score": 1.7641
    },
    {
     "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p3-s2",
@@ -2183,7 +2183,7 @@
     "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
     "page": 2,
     "page_label": "p. 2",
-    "score": -0.3562
+    "score": -0.2392
    }
   ],
   "mext_japan-undergraduate-schooling": [
@@ -2195,18 +2195,18 @@
     "score": 8.0125
    },
    {
-    "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p3-s1",
-    "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
-    "page": 3,
-    "page_label": "p. 3",
-    "score": 7.5495
-   },
-   {
     "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s1",
     "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
     "page": 2,
     "page_label": "p. 2",
-    "score": 7.471
+    "score": 7.4787
+   },
+   {
+    "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p3-s1",
+    "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 7.3924
    },
    {
     "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p1-s4",
@@ -2229,35 +2229,35 @@
     "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
     "page": 3,
     "page_label": "p. 3",
-    "score": 9.6718
+    "score": 9.6467
    },
    {
     "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p4-s2",
     "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
     "page": 4,
     "page_label": "p. 4",
-    "score": 7.2457
-   },
-   {
-    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p3-s3",
-    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
-    "page": 3,
-    "page_label": "p. 3",
-    "score": 6.6963
+    "score": 6.7299
    },
    {
     "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p4-s2",
     "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
     "page": 4,
     "page_label": "p. 4",
-    "score": 6.5107
+    "score": 6.4575
    },
    {
     "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p3-s2",
     "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
     "page": 3,
     "page_label": "p. 3",
-    "score": 6.4974
+    "score": 6.4436
+   },
+   {
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p3-s3",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 3,
+    "page_label": "p. 3",
+    "score": 6.3431
    }
   ],
   "mext_japan-kosen-egyptian": [
@@ -2310,28 +2310,28 @@
     "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
     "page": 8,
     "page_label": "p. 8",
-    "score": 6.1976
-   },
-   {
-    "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p7-s3",
-    "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
-    "page": 7,
-    "page_label": "p. 7",
-    "score": 5.7071
+    "score": 6.2425
    },
    {
     "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p9-s1",
     "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
     "page": 9,
     "page_label": "p. 9",
-    "score": 5.6272
+    "score": 5.7321
    },
    {
-    "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p8-s4",
+    "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p7-s3",
+    "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
+    "page": 7,
+    "page_label": "p. 7",
+    "score": 5.6613
+   },
+   {
+    "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p8-s3",
     "doc_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027",
     "page": 8,
     "page_label": "p. 8",
-    "score": 5.0125
+    "score": 4.9558
    }
   ],
   "mext_japan-kosen-age": [
@@ -2340,7 +2340,7 @@
     "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
     "page": 2,
     "page_label": "p. 2",
-    "score": 1.8912
+    "score": 2.1624
    },
    {
     "chunk_id": "MEXT_UNDERGRADUATE_GUIDELINES_2027-p3-s2",
@@ -2364,11 +2364,11 @@
     "score": 0.519
    },
    {
-    "chunk_id": "MEXT_KOSEN_GUIDELINES_2027-p3-s1",
-    "doc_id": "MEXT_KOSEN_GUIDELINES_2027",
-    "page": 3,
-    "page_label": "p. 3",
-    "score": -0.2436
+    "chunk_id": "MEXT_RESEARCH_GUIDELINES_2027-p2-s2",
+    "doc_id": "MEXT_RESEARCH_GUIDELINES_2027",
+    "page": 2,
+    "page_label": "p. 2",
+    "score": -0.4489
    }
   ],
   "stipendium_hungaricum-egypt-sending-partner": [
